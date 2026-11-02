@@ -64,6 +64,11 @@
       "permanent": true
     },
     {
+      "source": "/articles/brick-front-wall-approvals",
+      "destination": "/articles/brick-front-wall-approvals/",
+      "permanent": true
+    },
+    {
       "source": "/gallery/",
       "destination": "/gallery",
       "permanent": true

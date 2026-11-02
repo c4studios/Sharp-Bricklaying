@@ -211,6 +211,13 @@ function resolvesOnVercel(href) {
   );
 }
 
+// Article pages are served too. Register each new one here; a check below
+// fails if a directory under articles/ is missing from this list.
+const articleFiles = [
+  'articles/wa-brick-shortage/index.html',
+  'articles/brick-front-wall-approvals/index.html'
+];
+
 const linkSources = {
   home: pages.home,
   gallery: pages.gallery,
@@ -220,6 +227,7 @@ const linkSources = {
   careers: read('careers/index.html'),
   services: read('services/index.html')
 };
+articleFiles.forEach((file) => { linkSources[file] = read(file); });
 
 Object.entries(linkSources).forEach(([name, html]) => {
   const hrefs = [...html.matchAll(/href="(\/[^"]*)"/g)].map((m) => m[1]);
@@ -235,6 +243,35 @@ const sitemap = read('sitemap.xml');
   .forEach((route) => {
     assert(resolvesOnVercel(route), `sitemap lists ${route}, which does not resolve to a served file`);
   });
+
+// Every article is listed on /articles/ and in the sitemap, carries its own
+// canonical, and every image it points at exists, srcset and og:image included.
+fs.readdirSync(path.join(root, 'articles'), { withFileTypes: true })
+  .filter((entry) => entry.isDirectory())
+  .forEach((entry) => {
+    assert(
+      articleFiles.includes(`articles/${entry.name}/index.html`),
+      `articles/${entry.name}/ is not registered in the validator's articleFiles list`
+    );
+  });
+articleFiles.forEach((file) => {
+  const route = `/${file.replace(/index\.html$/, '')}`;
+  const html = linkSources[file];
+  assert(linkSources.articles.includes(`href="${route}"`), `/articles/ does not list ${route}`);
+  assert(sitemap.includes(`<loc>https://sharpbricklaying.com.au${route}</loc>`), `sitemap is missing ${route}`);
+  assert(
+    html.includes(`<link rel="canonical" href="https://sharpbricklaying.com.au${route}">`),
+    `${file} is missing canonical https://sharpbricklaying.com.au${route}`
+  );
+  assertLocalMediaExists(file, html);
+  const srcsetFiles = [...html.matchAll(/srcset="([^"]+)"/g)]
+    .flatMap((m) => m[1].split(',').map((candidate) => candidate.trim().split(/\s+/)[0]));
+  const ogImage = html.match(/property="og:image" content="https:\/\/sharpbricklaying\.com\.au(\/[^"]+)"/);
+  assert(ogImage, `${file} has no og:image on the live domain`);
+  srcsetFiles.concat(ogImage[1]).forEach((src) => {
+    assert(fs.existsSync(path.join(root, src.replace(/^\//, ''))), `${file}: missing local media ${src}`);
+  });
+});
 
 // Drafts stay in the repo but must never reach production. Anything under
 // _drafts is unapproved client-facing copy.
@@ -270,7 +307,7 @@ const servedFiles = [
 ];
 // A visible [PLACEHOLDER] marks copy or media we are still waiting on from
 // the client. It is fine in a working tree and never fine in production.
-servedFiles.concat(['articles/wa-brick-shortage/index.html']).forEach((file) => {
+servedFiles.concat(articleFiles).forEach((file) => {
   const full = path.join(root, file);
   if (!fs.existsSync(full)) return;
   assert(
@@ -279,7 +316,7 @@ servedFiles.concat(['articles/wa-brick-shortage/index.html']).forEach((file) => 
   );
 });
 
-servedFiles.forEach((file) => {
+servedFiles.concat(articleFiles).forEach((file) => {
   const full = path.join(root, file);
   if (!fs.existsSync(full)) return;
   assert(
