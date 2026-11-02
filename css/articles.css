@@ -34,6 +34,9 @@ img { max-width: 100%; height: auto; }
   outline-offset: 3px;
   border-radius: 2px;
 }
+/* A green ring vanishes on the green CTA panel and the charcoal footer. */
+.articles-page .post__cta :focus-visible,
+.articles-page .site-footer :focus-visible { outline-color: var(--white); }
 html { scrollbar-color: var(--green) var(--sand); }
 
 /* ---- Top bar ------------------------------------------------ */
