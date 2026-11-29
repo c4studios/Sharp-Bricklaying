@@ -148,7 +148,7 @@ const requiredDescriptions = [
   'Alice St, Doubleview captures residential brickwork through progress photography and site footage, documenting the set-out, wall progression, and clean execution across the build.',
   'Small rear renovation and addition to the existing home, improving layout, functionality, and connection to the alfresco.',
   'Three side-by-side three-storey residences in Cottesloe, each with 3 bedrooms, private internal lift access, cellar, and rooftop entertaining, delivered across a complex sloping coastal site.',
-  'Subiaco addition - a boundary wall adjoining the laneway, built solid to eye height for privacy before transitioning into an in-and-out bond to introduce airflow, filtered natural light, and visual interest. Turning a practical boundary wall into a well thought out feature.',
+  'Subiaco addition - a boundary wall adjoining the laneway, built solid to eye height for privacy before transitioning into a hit-and-miss bond to introduce airflow, filtered natural light, and visual interest. Turning a practical boundary wall into a well thought out feature.',
   'A refined addition completed using signature heritage red clay bricks, introducing a new family room and cellar to this home. Every detail was carefully considered to ensure the extension respects the character of the original residence.',
   'Boundary front wall featuring Carnaval Breeze Blocks. A striking architectural feature that proves sometimes, simplicity makes the biggest impact.',
   'A feature wall 62 courses high, using crystal venetian glass bricks. A project that is certainly one of a kind. $32,000 worth of bricks shipped over, 2.5+ tonnes of weight purely in the bricks and all stack bond with white mortex.'
@@ -325,6 +325,17 @@ servedFiles.concat(articleFiles).forEach((file) => {
   );
 });
 
+// Luke's term is "hit and miss". He asked on 28 Nov 2026 for "in and out" to
+// be changed everywhere on the site, so it must not come back in new copy.
+servedFiles.concat(articleFiles).forEach((file) => {
+  const full = path.join(root, file);
+  if (!fs.existsSync(full)) return;
+  assert(
+    !/in[- ]and[- ]out/i.test(fs.readFileSync(full, 'utf8')),
+    `${file} says "in and out"; Luke's term is "hit and miss" (hit-and-miss bond)`
+  );
+});
+
 assert(pages.contact.includes('id="contact-form"'), '/contact is missing the enquiry form');
 assert(!pages.home.includes('id="contact-form"'), 'Home page should link to /contact, not duplicate the form');
 
@@ -354,8 +365,8 @@ Object.entries(pages).forEach(([name, html]) => {
 // ── Master Builders WA member badge in every footer (Luke asked 17 Nov 2026)
 [
   'index.html', 'gallery/index.html', 'contact/index.html', 'partners/index.html',
-  'careers/index.html', 'services/index.html', 'articles/index.html', 'articles/wa-brick-shortage/index.html'
-].forEach((file) => {
+  'careers/index.html', 'services/index.html', 'articles/index.html'
+].concat(articleFiles).forEach((file) => {
   const html = read(file);
   const footer = html.slice(html.indexOf('<footer'));
   assert(
