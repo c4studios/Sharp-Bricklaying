@@ -84,7 +84,11 @@ html { scrollbar-color: var(--green) var(--sand); }
 }
 .site-topbar__nav a:not(.site-topbar__cta):hover::after,
 .site-topbar__nav a[aria-current="page"]::after { transform: scaleX(1); }
-.site-topbar__cta {
+/* Two classes deep so the button keeps its padding: ".site-topbar__nav a"
+   above sets padding 4px 0 and used to win, leaving the words touching the
+   edges of the green box (fixed 29 Nov 2026). */
+.site-topbar__nav .site-topbar__cta {
+  white-space: nowrap;
   background: var(--green);
   color: var(--white) !important;
   padding: 10px 20px;
