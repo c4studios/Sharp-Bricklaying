@@ -348,6 +348,8 @@ body.loading-active { overflow: hidden; }
 #hero {
   position: relative;
   display: grid;
+  /* minmax(0, …): the column may not grow to fit the button row on a 320px phone */
+  grid-template-columns: minmax(0, 1fr);
   grid-template-rows: minmax(240px, 1fr) auto;
   min-height: 600px;
   min-height: max(600px, 100vh);
@@ -365,8 +367,9 @@ body.loading-active { overflow: hidden; }
 }
 
 /* Before main.js runs (and with JavaScript off) the slides are bare children
-   of the stage: the first fills it and the rest stay out of the page, so the
-   browser never fetches them (they are loading="lazy"). */
+   of the stage: the first fills it and the rest stay out of the page. Being
+   loading="lazy" they are not fetched until main.js asks for them. (With
+   JavaScript switched off Chrome ignores lazy loading and fetches them all.) */
 .hero-stage > .hero-slide {
   position: absolute;
   inset: 0;
@@ -3150,6 +3153,8 @@ textarea:focus-visible,
 #footer :focus-visible {
   outline-color: var(--sand);
 }
+/* The Affiliates dropdown is a light panel even while the menu is see-through. */
+#nav:not(.scrolled) .nav-dropdown :focus-visible { outline-color: var(--green); }
 input, textarea, select { caret-color: var(--green); }
 
 /* ---- Current page in the nav ------------------------------- */

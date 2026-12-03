@@ -144,6 +144,14 @@ Measured on 3 Dec 2026, on this branch served locally (nothing here is live):
 - Keyboard: skip link, menu, pause button, then the two buttons, each with a visible
   ring. Enter on the pause button stops the photos.
 - `npm test` passes.
+- A separate reviewer with no part in the build went through the commit. Five of its
+  findings were real and are fixed and re-tested: one photo failing to load stopped
+  the slideshow for good; the outgoing photo jumped in size at each change; the
+  focus ring vanished on the Affiliates dropdown on every page; pausing did not
+  hold a photo that was already moving; the first screen was 1.4 px too wide at 320.
+  Left as they are: a regroup after resizing the window can show a panel a moment
+  before its photo arrives, and a page opened in a background tab can change photo
+  before the wall lifts (the old slideshow did the same).
 
 Not checked: a real phone, a screen reader, the live site (this is not on it), and
 how the first screen feels in motion at full speed on a slow connection.

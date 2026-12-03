@@ -729,14 +729,18 @@
       f.el.classList.add('is-ready');
       f.imgs.forEach(function (img) {
         var set = img.getAttribute('data-srcset');
-        if (set && !img.getAttribute('srcset')) {
+        if (set) {
           var box = img.parentNode.getBoundingClientRect();
           // Screens sharper than 2x are asked for the 2x file: a 3x phone
           // would otherwise skip the small copies and fetch the full JPEG.
           var dpr = window.devicePixelRatio || 1;
-          var need = Math.max(box.width, box.height * ratio(img)) * Math.min(dpr, 2) / dpr;
-          img.sizes = Math.ceil(need) + 'px';
-          img.srcset = set;
+          var need = Math.ceil(Math.max(box.width, box.height * ratio(img)) * Math.min(dpr, 2) / dpr);
+          if (!img.getAttribute('srcset')) {
+            img.sizes = need + 'px';
+            img.srcset = set;
+          } else if (need > (parseFloat(img.sizes) || 0)) {
+            img.sizes = need + 'px'; // the window grew: ask for the larger copy
+          }
         }
         img.loading = 'eager';
       });
@@ -746,29 +750,69 @@
       return f.imgs.every(function (img) { return img.complete && img.naturalWidth > 0; });
     }
 
+    // A photo that finished loading with nothing in it (a 404, a dropped
+    // request). Its frame is passed over so one bad file cannot stop the rest.
+    function failed(f) {
+      return f.imgs.some(function (img) { return img.complete && !img.naturalWidth; });
+    }
+
+    // The frame after i that is worth showing, or -1 if there is none.
+    function following(i) {
+      for (var step = 1; step < frames.length; step++) {
+        var n = (i + step) % frames.length;
+        load(frames[n]);
+        if (!frames[n].skip && !failed(frames[n])) return n;
+      }
+      return -1;
+    }
+
     function show(i) {
       if (i === current) return;
       var prev = frames[current], next = frames[i];
       load(next);
+      thaw(next);
       void next.el.offsetWidth; // so the panels fade in from hidden
-      prev.el.classList.remove('is-active', 'is-drifting', 'is-instant');
+      // The outgoing frame keeps is-drifting until it is hidden, so its photo
+      // does not snap back to full size while it is still in view.
+      prev.el.classList.remove('is-active', 'is-instant');
       prev.el.classList.add('is-leaving');
       next.el.classList.add('is-active', 'is-drifting');
       current = i;
       setTimeout(function () {
-        if (frames[current] !== prev) prev.el.classList.remove('is-leaving', 'is-ready');
+        if (frames[current] !== prev) prev.el.classList.remove('is-leaving', 'is-ready', 'is-drifting');
       }, SWAP);
     }
 
+    var waits = 0;
     function tick() {
       timer = setTimeout(tick, INTERVAL);
       if (paused || !inView || document.hidden || frames.length < 2) return;
-      var n = (current + 1) % frames.length;
-      load(frames[n]);
-      if (!loaded(frames[n])) { clearTimeout(timer); timer = setTimeout(tick, 600); return; }
+      var n = following(current);
+      if (n === -1) return;
+      if (!loaded(frames[n])) {
+        // Still downloading: look again shortly. After 15 seconds give up on
+        // this frame for the rest of the visit and move to the one after.
+        if (++waits > 25) { frames[n].skip = true; waits = 0; }
+        clearTimeout(timer);
+        timer = setTimeout(tick, 600);
+        return;
+      }
+      waits = 0;
       show(n);
       // fetch the frame after this one while this one is on screen
-      setTimeout(function () { load(frames[(n + 1) % frames.length]); }, SWAP);
+      setTimeout(function () { following(n); }, SWAP);
+    }
+
+    // Pausing holds the photo where it is, mid-drift, and resuming lets it go on.
+    function freeze(f) {
+      f.imgs.forEach(function (img) {
+        var t = window.getComputedStyle(img).transform;
+        img.style.transition = 'none';
+        img.style.transform = t;
+      });
+    }
+    function thaw(f) {
+      f.imgs.forEach(function (img) { img.style.transition = ''; img.style.transform = ''; });
     }
 
     build();
@@ -788,7 +832,7 @@
 
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (entries) {
-        inView = entries[0].isIntersecting;
+        inView = entries[entries.length - 1].isIntersecting;
       }).observe(stage);
     }
 
@@ -797,10 +841,11 @@
       pauseBtn.addEventListener('click', function () {
         paused = !paused;
         pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+        if (paused) freeze(frames[current]); else thaw(frames[current]);
       });
     }
 
-    setTimeout(function () { load(frames[(current + 1) % frames.length]); }, 2500);
+    setTimeout(function () { following(current); }, 2500);
     timer = setTimeout(tick, FIRST_DELAY);
   }());
 
