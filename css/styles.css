@@ -904,10 +904,12 @@ section[id] { scroll-margin-top: 80px; }
   z-index: -1;
 }
 
+/* Bottom right, over the ground beside the sign. On the left it covered the
+   lower lines of Luke's sign. */
 .about-years {
   position: absolute;
   bottom: 24px;
-  left: 24px;
+  right: 24px;
   background: var(--green);
   color: #fff;
   padding: 20px 24px;
@@ -928,6 +930,14 @@ section[id] { scroll-margin-top: 80px; }
   letter-spacing: 0.2em;
   text-transform: uppercase;
   opacity: 0.8;
+}
+
+/* On a phone the photo is too narrow for the badge to sit beside the sign, so
+   it moves up into the sky above it. */
+@media (max-width: 600px) {
+  .about-years { top: 12px; right: 12px; bottom: auto; padding: 10px 14px; }
+  .about-years strong { font-size: 34px; }
+  .about-years span { font-size: 9px; }
 }
 
 .about-text h2 {

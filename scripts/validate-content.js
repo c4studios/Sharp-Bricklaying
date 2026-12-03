@@ -426,19 +426,26 @@ hiddenPanelIds.forEach((panelId) => {
   });
 });
 assert(
-  !/<video\s/.test(pages.gallery),
+  // comments on the page mention the tag by name, so they are left out of the search
+  !/<video\b/i.test(pages.gallery.replace(/<!--[\s\S]*?-->/g, '')),
   '/gallery has an inline <video> player; footage opens from a poster tile (data-lightbox-video) so no clip downloads with the page'
 );
 
 // Every srcset candidate on /gallery (the WebP copies in images/gallery-w/ and
 // the original) must be a real file. Candidates are "url 480w", separated by
-// ", "; spaces inside a url are written %20.
+// ", "; spaces inside a url are written %20. The widths must rise from the
+// smallest copy to the original, which catches a copy listed under the wrong
+// width (the files are not opened, so a wrong figure that still rises passes).
 [...pages.gallery.matchAll(/srcset="([^"]+)"/g)].forEach((match) => {
+  let lastWidth = 0;
   match[1].split(/,\s+/).forEach((candidate) => {
     const [url, descriptor, extra] = candidate.trim().split(/\s+/);
     assert(/^\d+w$/.test(descriptor || '') && extra === undefined, `/gallery srcset candidate is malformed: ${candidate}`);
     const file = decodeURIComponent(url).replace(/^\//, '');
     assert(fs.existsSync(path.join(root, file)), `/gallery srcset points at a missing file: ${url}`);
+    const width = parseInt(descriptor, 10);
+    assert(width > lastWidth, `/gallery srcset widths do not rise from smallest to largest: ${match[1]}`);
+    lastWidth = width;
   });
 });
 
