@@ -222,8 +222,19 @@
     <div class="section-label">What We Do</div>
     <h2 class="section-heading">Our Services</h2>
   </div>
+  <!-- Each service is a photo then its card. Wider than 900px the services
+       stand side by side, and from 1280px the four blocks form a checker
+       (styles.css). The card markup, links and data-service are as they were.
+       Photos below the first screen are copies in images/home/ (3 Dec 2026).
+       Their sizes give the real slot widths, except that on a 3x phone they
+       ask for a 2x copy, the same cap the first screen's slideshow uses:
+       Chromium fetches lazy photos this close to the first screen straight
+       away, and the full 3x copies added 130 KB to the phone's first load. -->
   <div class="services-grid">
-    <div class="service-card">
+    <div class="service-photo service-photo--builds">
+      <img src="images/home/new-builds-tribute-st.jpeg" srcset="images/home/new-builds-tribute-st-640.webp 640w, images/home/new-builds-tribute-st-1100.webp 1100w, images/home/new-builds-tribute-st.jpeg 1600w" sizes="(max-width: 900px) and (min-resolution: 2.5dppx) calc(65vw - 42px), (max-width: 900px) calc(100vw - 64px), (max-width: 1279px) calc(50vw - 81px), (max-width: 1660px) calc(56vw - 96px), 770px" alt="Aerial view of brick walls going up on a custom home at Tribute St, Shelley" width="1600" height="900" loading="lazy" decoding="async">
+    </div>
+    <div class="service-card service-card--builds">
       <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
         <path d="M6 38h36M6 38V22l18-14 18 14v16"/>
         <rect x="18" y="28" width="12" height="10" rx="0"/>
@@ -233,7 +244,10 @@
       <p>Sharp Bricklaying delivers residential brickwork across a range of new builds, from bespoke architectural homes to larger residential developments. Working alongside boutique builders, developers, and owner-builders throughout Perth. Focused on building strong relationships with our growing network of architects &amp; builders who value a high standard of work.</p>
       <a href="/contact?service=New%20Home" class="service-link" data-service="New Home">Enquire Now <span aria-hidden="true">&rarr;</span></a>
     </div>
-    <div class="service-card">
+    <div class="service-photo service-photo--extension">
+      <img src="images/home/extension-cyandi-ct.jpeg" srcset="images/home/extension-cyandi-ct-640.webp 640w, images/home/extension-cyandi-ct-1100.webp 1100w, images/home/extension-cyandi-ct.jpeg 1600w" sizes="(max-width: 900px) and (min-resolution: 2.5dppx) calc(65vw - 42px), (max-width: 900px) calc(100vw - 64px), (max-width: 1279px) calc(50vw - 81px), (max-width: 1660px) calc(56vw - 96px), 770px" alt="The Sharp Bricklaying crew laying red brick on the Cyandi Court extension in Thornlie" width="1600" height="900" loading="lazy" decoding="async">
+    </div>
+    <div class="service-card service-card--extension">
       <svg class="service-icon" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
         <rect x="6" y="28" width="20" height="14" rx="0"/>
         <path d="M26 42V20l16-6v28"/>
@@ -249,7 +263,12 @@
 
   <!-- Luke's own copy, supplied 22 Sep 2026 -->
   <div class="provide">
-    <h3 class="provide__heading">What We Can Provide</h3>
+    <div class="provide__aside">
+      <h3 class="provide__heading">What We Can Provide</h3>
+      <div class="provide__photo">
+        <img src="images/home/round-window-broome-st.jpeg" srcset="images/home/round-window-broome-st-640.webp 640w, images/home/round-window-broome-st-1100.webp 1100w, images/home/round-window-broome-st.jpeg 1200w" sizes="(max-width: 524px) and (min-resolution: 2.5dppx) calc(65vw - 42px), (max-width: 524px) calc(100vw - 64px), (max-width: 900px) 460px, (max-width: 1285px) calc(32vw - 51px), 360px" alt="Circular window opening formed in brickwork at Broome St, Cottesloe" width="1200" height="1600" loading="lazy" decoding="async">
+      </div>
+    </div>
     <div class="provide__body">
       <p>Sharp Bricklaying accommodates a wide range of clients and projects, with a particular focus on bespoke and architectural brickwork.</p>
       <p>We specialise in projects where brickwork is an intentional part of the architectural design, contributing to the character and identity of a build. From curved walls and intricate bonding patterns to archways and other architectural features, our work extends beyond conventional bricklaying.</p>
@@ -264,16 +283,23 @@
 <!--  ABOUT                                             -->
 <!-- ═══════════════════════════════════════════════════ -->
 <section id="about">
+  <!-- The sign photo, then the crew photo under it. On a phone the crew photo
+       moves to after the story and before the quote (styles.css, 900px rule).
+       The faint grid over the sign photo came off on 3 Dec 2026. -->
   <div class="about-image-col">
-    <div class="about-photo-wrap">
-      <img src="images/about-onsite-2026.jpeg" alt="Sharp Bricklaying site signage reading Bespoke and Architectural Bricklaying, on a Perth job" loading="lazy" width="1536" height="2048">
-      <div class="about-brick-watermark" aria-hidden="true"></div>
-      <div class="about-years">
-        <strong>15+</strong>
-        <span>Yrs Experience</span>
+    <div class="about-sign">
+      <div class="about-photo-wrap">
+        <img src="images/about-onsite-2026.jpeg" srcset="images/home/about-onsite-2026-640.webp 640w, images/home/about-onsite-2026-1100.webp 1100w, images/about-onsite-2026.jpeg 1536w" sizes="(max-width: 900px) and (min-resolution: 2.5dppx) calc(65vw - 42px), (max-width: 900px) calc(100vw - 64px), (max-width: 1660px) calc(50vw - 120px), 710px" alt="Sharp Bricklaying site signage reading Bespoke and Architectural Bricklaying, on a Perth job" loading="lazy" decoding="async" width="1536" height="2048">
+        <div class="about-years">
+          <strong>15+</strong>
+          <span>Yrs Experience</span>
+        </div>
       </div>
+      <div class="about-accent-block" aria-hidden="true"></div>
     </div>
-    <div class="about-accent-block" aria-hidden="true"></div>
+    <div class="about-crew">
+      <img src="images/home/crew-cyandi-ct.jpeg" srcset="images/home/crew-cyandi-ct-640.webp 640w, images/home/crew-cyandi-ct-1100.webp 1100w, images/home/crew-cyandi-ct.jpeg 1600w" sizes="(max-width: 900px) and (min-resolution: 2.5dppx) calc(65vw - 42px), (max-width: 900px) calc(100vw - 64px), (max-width: 1660px) calc(50vw - 120px), 710px" alt="Two of the Sharp Bricklaying crew on site at the Cyandi Court extension in Thornlie" width="1600" height="900" loading="lazy" decoding="async">
+    </div>
   </div>
   <div class="about-text">
     <div class="section-label">Luke's Story</div>

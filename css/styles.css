@@ -720,10 +720,65 @@ section[id] { scroll-margin-top: 80px; }
 
 .services-header { margin-bottom: 56px; }
 
+/* Each service is a photo and its card (3 Dec 2026). From 901px the two
+   services stand side by side, photos on top at their own 16:9 shape. From
+   1280px the four blocks form a checker in which each ROW is one service:
+   new builds is photo then words, extensions is words then photo, and both
+   rows take the height of the taller card. A photo must sit beside its own
+   words: a visitor pairs what is side by side. The checker waits until
+   1280px because a narrower card is so tall that the photo beside it would
+   be cropped below 4:3, cutting the ends off the floor plan in the aerial
+   (measured 1.28 at 1180px). The one top rule belongs to the whole block. */
 .services-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 2px;
+  max-width: 1500px;
+  border-top: 3px solid var(--terracotta);
+}
+
+.services-grid .service-card { border-top: 0; }
+
+.service-photo {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: var(--charcoal);
+}
+
+.service-photo img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* the whole floor plan sits in the top two thirds of the aerial */
+.service-photo--builds img { object-position: 50% 25%; }
+/* keeps the pointing bricklayer and the Sharp shirt in frame */
+.service-photo--extension img { object-position: 88% 55%; }
+
+.service-photo--builds { grid-column: 1; grid-row: 1; }
+.service-card--builds { grid-column: 1; grid-row: 2; }
+.service-photo--extension { grid-column: 2; grid-row: 1; }
+.service-card--extension { grid-column: 2; grid-row: 2; }
+
+@media (min-width: 1280px) {
+  .services-grid { grid-auto-rows: 1fr; }
+  .service-photo { aspect-ratio: auto; }
+  .service-card--builds { grid-column: 2; grid-row: 1; }
+  .service-card--extension { grid-column: 1; grid-row: 2; }
+  .service-photo--extension { grid-column: 2; grid-row: 2; }
+  /* a little less air above and below so the photo beside stays wide */
+  .services-grid .service-card { padding: clamp(32px, 2.4vw, 44px) clamp(36px, 2.8vw, 52px); }
+  .service-card .service-icon { margin-bottom: 16px; }
+}
+
+/* From 1366px the paragraph is held to about 64 characters a line. */
+@media (min-width: 1366px) {
+  .service-card p { max-width: 28em; }
 }
 
 .service-card {
@@ -743,10 +798,14 @@ section[id] { scroll-margin-top: 80px; }
   color: var(--green);
 }
 
+/* Type steps up on wide screens so a card holds its half of the checker:
+   heading 22px to 30px, paragraph 14px to 16px. The line is held from 1366px
+   (rule above) so a wide card does not turn the photo beside it into a
+   strip. */
 .service-card h3 {
   font-family: 'Barlow Condensed', sans-serif;
   font-weight: 800;
-  font-size: 22px;
+  font-size: clamp(22px, calc(8px + 1.1vw), 30px);
   text-transform: uppercase;
   letter-spacing: 0.04em;
   color: var(--charcoal);
@@ -754,7 +813,7 @@ section[id] { scroll-margin-top: 80px; }
 }
 
 .service-card p {
-  font-size: 14px;
+  font-size: clamp(14px, calc(9.6px + 0.33vw), 16px);
   line-height: 1.7;
   color: var(--mortar);
   margin-bottom: 24px;
@@ -777,13 +836,18 @@ section[id] { scroll-margin-top: 80px; }
 .service-link:hover { gap: 14px; color: var(--terracotta); }
 
 /* ─── ABOUT ─── */
+/* The two columns stop growing at 1500px in total and keep the page's left
+   edge. The photo column starts level with the text. On desktop the corner
+   block sits at the foot of the photo column (the crew photo); on a phone,
+   where the crew photo moves below the story, it stays with the sign photo
+   (see the 900px rule). */
 #about {
   padding: 96px 80px;
   background: var(--white);
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 710px));
   gap: 80px;
-  align-items: center;
+  align-items: start;
 }
 
 .about-image-col { position: relative; isolation: isolate; }
@@ -796,22 +860,38 @@ section[id] { scroll-margin-top: 80px; }
 }
 
 .about-photo-wrap img {
+  position: absolute;
+  inset: 0;
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.about-brick-watermark {
+/* From 1500px the columns are wide and the text short, so the sign photo is
+   shown square, cropped from the sky above it, to keep the photo column about
+   the height of the text. The whole banner stays in frame. */
+@media (min-width: 1500px) {
+  .about-photo-wrap { aspect-ratio: 1 / 1; }
+  .about-photo-wrap img { object-position: 50% 90%; }
+}
+
+.about-crew {
+  position: relative;
+  margin-top: 16px;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: #d4c9b8;
+}
+
+.about-crew img {
   position: absolute;
   inset: 0;
-  opacity: 0.06;
-  background-image: repeating-linear-gradient(
-    0deg, transparent, transparent 18px, var(--charcoal) 18px, var(--charcoal) 20px
-  ),
-  repeating-linear-gradient(
-    90deg, transparent, transparent 38px, var(--charcoal) 38px, var(--charcoal) 40px
-  );
-  pointer-events: none;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 38% 50%;
 }
 
 .about-accent-block {
@@ -2849,8 +2929,23 @@ body.lightbox-open {
   .hero-lede { padding: 0 24px 56px; }
   .hero-sub { font-size: 17px; padding-top: 32px; }
   #services { padding: 64px 32px; }
-  .services-grid { grid-template-columns: 1fr; gap: 2px; }
-  #about { padding: 64px 32px; grid-template-columns: 1fr; gap: 40px; }
+  /* one column in reading order: photo, card, photo, card */
+  .services-grid { grid-template-columns: 1fr; gap: 0; }
+  .service-photo,
+  .service-card { grid-column: auto; grid-row: auto; }
+  .service-card--builds { margin-bottom: 28px; }
+  /* the second service starts with the same rule the block starts with */
+  .service-photo--extension { border-top: 3px solid var(--terracotta); }
+  /* Phone and tablet: sign photo, the story, the crew photo, then the quote.
+     The two wrappers step aside so their children can be put in that order. */
+  #about { padding: 64px 32px; display: flex; flex-direction: column; align-items: stretch; gap: 0; }
+  .about-image-col,
+  .about-text { display: contents; }
+  .about-sign { position: relative; isolation: isolate; order: 1; margin-bottom: 40px; }
+  .about-text > * { order: 2; }
+  .about-crew { order: 3; margin-top: 16px; }
+  .about-text > .about-pullquote { order: 4; }
+  .about-text > .btn-primary { order: 5; align-self: flex-start; }
   #portfolio { padding: 64px 32px; }
   .portfolio-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 280px; }
   .portfolio-item--tall { grid-row: span 1; }
@@ -3598,10 +3693,31 @@ body.inner-page #nav.scrolled .nav-logo__on-light { display: block; }
   padding-top: 48px;
   border-top: 1px solid rgba(27, 67, 50, 0.15);
   display: grid;
-  grid-template-columns: 0.8fr 1.2fr;
+  /* The heading column holds the round-window photo (3 Dec 2026). It stops
+     at 360px so the photo stays about the height of Luke's words beside it. */
+  grid-template-columns: min(32%, 360px) minmax(0, 1fr);
   gap: 56px;
   align-items: start;
   max-width: 1500px;
+}
+
+.provide__photo {
+  position: relative;
+  margin-top: 24px;
+  /* 4:5 keeps the whole ring of brick; the photo is 3:4 */
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #d4c9b8;
+}
+
+.provide__photo img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 40%;
 }
 
 .provide__heading {
@@ -3641,6 +3757,7 @@ body.inner-page #nav.scrolled .nav-logo__on-light { display: block; }
     margin-top: 48px;
     padding-top: 36px;
   }
+  .provide__photo { margin-top: 20px; max-width: 460px; }
 }
 
 /* ---- Partners page ----------------------------------------- */

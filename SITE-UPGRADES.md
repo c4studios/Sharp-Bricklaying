@@ -155,3 +155,79 @@ Measured on 3 Dec 2026, on this branch served locally (nothing here is live):
 
 Not checked: a real phone, a screen reader, the live site (this is not on it), and
 how the first screen feels in motion at full speed on a slow connection.
+
+Caleb's answer on 3 Dec 2026, word for word: "Yes, keep going".
+
+## Slice 3: the home page below the first screen (build plan)
+
+The first screen set the rule for this site: a photo is shown as Luke shot it, and
+the words sit on a solid surface beside or under it. This slice carries that rule
+down the home page. No copy changes. Every photo is Luke's, already published in
+the gallery. Nothing is sticky and nothing follows the scroll.
+
+### The photos (chosen by looking at them, 3 Dec 2026)
+
+| Slot | File | Why this one | Alt text |
+|---|---|---|---|
+| Residential New Builds | `images/Tribute St, Shelley/WhatsApp Image 2026-05-07 at 10.36.11 PM (3).jpeg` (2048x1152) | The gallery calls Tribute St a custom home. The drone shot shows the whole floor plan in red brick. | Aerial view of brick walls going up on a custom home at Tribute St, Shelley |
+| Renovations & Extensions | `images/Cyandi Extension/WhatsApp Image 2026-07-16 at 9.04.01 PM (2).jpeg` (2048x1152) | The gallery names this job an extension. The crew is on the scaffold under a hard blue sky, a Sharp shirt in the foreground. | The Sharp Bricklaying crew laying red brick on the Cyandi Court extension in Thornlie |
+| What We Can Provide | `images/Broome St/WhatsApp Image 2026-05-11 at 9.43.06 PM.jpeg` (1536x2048) | His paragraph talks about curved work and architectural features. This is the round window, seen through the brick. | Circular window opening formed in brickwork at Broome St, Cottesloe |
+| Our Name, Our Story (second photo) | `images/Cyandi Extension/WhatsApp Image 2026-07-15 at 11.17.27 PM (1).jpeg` (2048x1152) | His story talks about the team. Two of the crew in Sharp shirts, on site. | Two of the Sharp Bricklaying crew on site at the Cyandi Court extension in Thornlie |
+
+Copies go in `images/home/` (a new folder, served, not a registered gallery folder):
+a JPEG at 1600 on the long edge plus WebP at 640 and 1100, all re-saved without
+metadata. The originals in the job folders are not touched.
+
+### Our Services
+
+- The two cards become a two-by-two checker on wide screens. Each row is one
+  service: new builds is photo then words, extensions is words then photo. Both
+  rows are the same height. (The first build paired them by column, which put the
+  new-build photo beside the extensions words. Corrected the same day: a visitor
+  pairs what is side by side.) As built, the checker starts at 1280 px. Between
+  901 and 1279 the two services stand side by side with each photo above its own
+  words, because a narrower checker cropped the photos below 4:3.
+- The words block is the card as it is now (icon, heading, Luke's paragraph, Enquire
+  Now), on the same white, with the same top rule. The link, its `href` and its
+  `data-service` do not change.
+- On a phone and a tablet (900 px and under) it is one column in reading order:
+  photo, words, photo, words.
+- A photo block is never a strip. At every width from 375 to 2560 its shape stays
+  between 4:3 and 2:1. The words block never has more than a few lines of dead space.
+- The section's content (header, cards, "See all our services", What We Can Provide)
+  stops growing at 1500 px wide and keeps the page's left edge, the way
+  `.provide` and `.featured` already do. Today the cards run to 1,199 px each at
+  2560 with two lines of 14 px text in them.
+- Card type steps up on wide screens so the words block holds its half: heading
+  22 px to about 30 px, paragraph 14 px to 16 px, lines no longer than about 60
+  characters.
+
+### What We Can Provide
+
+- The left column is empty under the heading today. The round-window photo goes
+  there, under the heading, the full width of that column.
+- Its height should sit close to the height of the words beside it at 1280
+  (within about a fifth). Crop with `object-fit: cover` and pick the
+  `object-position` by looking: the ring of brick has to stay whole.
+- On a phone: heading, photo, words.
+
+### Our Name, Our Story
+
+- The grid of faint lines over the sign photo comes off (`.about-brick-watermark`).
+  It is a wash over his photo, the thing the first screen stopped doing. The green
+  "15+" badge and the corner block stay.
+- The photo column starts level with the top of the text column, not centred
+  beside it.
+- The crew photo goes under the sign photo in the same column, so the column is
+  close to the height of the text beside it. On a phone it comes after the text
+  and before the quote, so the story is not pushed further down.
+- The two columns stop growing at 1500 px in total and keep the left edge. Today
+  the sign photo is about 1,050 by 1,400 px at 2560.
+- `about-onsite-2026.jpeg` is 352 KB and loads lazily already. Give it and the
+  new photos `srcset` copies.
+
+### Not in this slice
+
+The featured work block, the contact band, the footer, the menu and the loader.
+Section motion and the small capital labels are step 7. The word "Navigate" in the
+footer and its markup stay as they are.
