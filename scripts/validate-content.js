@@ -406,6 +406,41 @@ assertPanelHasVideoFolder('job-panel-subiaco-glass', 'images/Subiaco Glass');
 assertPanelHasVideoFolder('job-panel-coolbinia', 'images/Coolbinia');
 assertPanelHasVideoFolder('job-panel-ccm', 'images/Mt Hawthorn CCM');
 assertPanelHasVideoFolder('job-panel-robinson', 'images/Robinson, Cloverdale');
+assertPanelHasVideoFolder('job-panel-04', 'images/Additional photos for rhonda');
+assertPanelHasVideoFolder('job-panel-06', 'images/additional huon');
+assertPanelHasVideoFolder('job-panel-avonmore', 'images/Avonmore');
+
+// ── Gallery first load ───────────────────────────────────────
+// On 3 Dec 2026 the gallery pulled 41 MB before any scrolling: browsers fetch
+// an eager image even inside a closed (hidden) tab, and six inline players
+// started downloading with the page.
+const hiddenPanelIds = [...pages.gallery.matchAll(/<article class="gallery-job-panel[^"]*" id="([^"]+)"[^>]*\shidden[\s>]/g)]
+  .map((match) => match[1]);
+assert(hiddenPanelIds.length > 0, '/gallery has no closed job panels to check');
+hiddenPanelIds.forEach((panelId) => {
+  (getPanel(panelId).match(/<img\b[^>]*>/g) || []).forEach((tag) => {
+    assert(
+      tag.includes('loading="lazy"'),
+      `${panelId} has a photo without loading="lazy", so it downloads with the page even though its tab is closed: ${tag.slice(0, 140)}`
+    );
+  });
+});
+assert(
+  !/<video\s/.test(pages.gallery),
+  '/gallery has an inline <video> player; footage opens from a poster tile (data-lightbox-video) so no clip downloads with the page'
+);
+
+// Every srcset candidate on /gallery (the WebP copies in images/gallery-w/ and
+// the original) must be a real file. Candidates are "url 480w", separated by
+// ", "; spaces inside a url are written %20.
+[...pages.gallery.matchAll(/srcset="([^"]+)"/g)].forEach((match) => {
+  match[1].split(/,\s+/).forEach((candidate) => {
+    const [url, descriptor, extra] = candidate.trim().split(/\s+/);
+    assert(/^\d+w$/.test(descriptor || '') && extra === undefined, `/gallery srcset candidate is malformed: ${candidate}`);
+    const file = decodeURIComponent(url).replace(/^\//, '');
+    assert(fs.existsSync(path.join(root, file)), `/gallery srcset points at a missing file: ${url}`);
+  });
+});
 
 assert(!getPanel('job-panel-branksome').includes('images/number 6/'), 'Branksome panel still uses old number 6 photos');
 

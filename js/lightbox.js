@@ -70,7 +70,9 @@
       activeVideo = video;
     } else {
       lightboxImage.hidden = false;
-      lightboxImage.src = item.imgEl.currentSrc || item.imgEl.src;
+      // The tile may be showing a small srcset copy; the viewer always shows
+      // the full-size original named in src.
+      lightboxImage.src = item.imgEl.src;
       lightboxImage.alt = item.alt;
     }
     updateNav();
