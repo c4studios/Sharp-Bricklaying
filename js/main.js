@@ -142,8 +142,6 @@
     });
   }
 
-  // ─── PARALLAX HERO ────────────────────────────────────
-
   // ─── SERVICE CARD → PRE-FILL CONTACT FORM ─────────────
   document.querySelectorAll('.service-link[data-service]').forEach(function (link) {
     link.addEventListener('click', function (e) {
@@ -206,15 +204,6 @@
       messageField.placeholder = '';
     }
   })();
-
-  // ─── PARALLAX HERO (continued) ────────────────────────
-  var heroBg = document.getElementById('hero-bg');
-  if (heroBg && !prefersReducedMotion) {
-    window.addEventListener('scroll', function () {
-      if (window.innerWidth < 900) return;
-      heroBg.style.transform = 'translateY(' + (window.scrollY * 0.35) + 'px)';
-    }, { passive: true });
-  }
 
   // ─── SCROLL REVEAL ────────────────────────────────────
   if (!prefersReducedMotion) {
@@ -423,6 +412,12 @@
     });
     try { sessionStorage.setItem('sharp_visited', '1'); } catch(e) {}
   } else if (loader && canvas && pctEl && wallPanel) {
+    // Hold the home page's first screen in its starting position behind the
+    // wall, so it can arrive in order when the wall lifts (see .hero-prep in
+    // styles.css). Other pages have no #hero and skip this.
+    var heroIntro = document.getElementById('hero');
+    if (heroIntro) heroIntro.classList.add('hero-prep');
+
     var ctx = canvas.getContext('2d');
     var BRICK_W = 76;
     var BRICK_H = 26;
@@ -509,6 +504,15 @@
           canvas.style.display = 'none';
           loader.style.background = 'transparent';
           loader.classList.add('reveal');
+
+          if (heroIntro) {
+            heroIntro.classList.add('hero-in');
+            // Once everything has arrived, drop both classes so the slideshow's
+            // own motion is not held back by the intro's rules.
+            setTimeout(function () {
+              heroIntro.classList.remove('hero-prep', 'hero-in');
+            }, 3600);
+          }
 
           setTimeout(function () {
             loader.classList.add('done');
@@ -638,35 +642,166 @@
   var yearEl = document.getElementById('footer-year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  // ─── AERIAL HERO IMAGE CAROUSEL ───────────────────────
-  // Crossfades through all .hero-slide images every INTERVAL ms.
-  // First slide gets a longer delay (FIRST_DELAY) to account for the
-  // loader animation — ensures the opening photo is visible for a full
-  // 5 seconds after the hero becomes visible.
+  // ─── HOME HERO SLIDESHOW ──────────────────────────────
+  // Luke's 16 photos are 4 wide and 12 tall. Stretching a tall photo across a
+  // desktop showed a band through its middle, and a wide photo on a phone
+  // showed a quarter of its width. So the slides are grouped into frames that
+  // fit the picture area: tall photos stand side by side when the area is
+  // wide, wide photos stack when it is tall, and everything else shows alone.
+  // Frames keep Luke's order (a group sits where its first photo was).
+  //
+  // Only the first slide loads with the page. Each later frame is fetched
+  // while the one before it is on screen, in a size that fits its panel.
   (function () {
-    var slides = document.querySelectorAll('.hero-slide');
+    var stage = document.getElementById('hero-stage');
+    if (!stage) return;
+    var slides = Array.prototype.slice.call(stage.querySelectorAll('.hero-slide'));
     if (!slides.length) return;
 
-    var FIRST_DELAY = 8000; // ms before first transition (loader ~3s + 5s visible)
-    var INTERVAL    = 6000; // ms per slide after that
-    var current     = 0;
+    var FIRST_DELAY = 8000;  // loader (about 3s) plus 5s on the opening photo
+    var INTERVAL    = 6000;
+    var SWAP        = 1500;  // longest a change of photos takes, stagger included
+    var pauseBtn    = document.getElementById('hero-pause');
+    var frames = [], current = 0, layoutKey = '', timer = null;
+    var paused = false, inView = true;
 
-    // Show first slide immediately
-    slides[0].classList.add('active');
-
-    if (prefersReducedMotion) return;
-
-    function advance() {
-      slides[current].classList.remove('active');
-      current = (current + 1) % slides.length;
-      slides[current].classList.add('active');
+    function isTall(img) { return img.getAttribute('data-shape') === 'tall'; }
+    function ratio(img) {
+      return (parseInt(img.getAttribute('width'), 10) || 4) / (parseInt(img.getAttribute('height'), 10) || 3);
     }
 
-    // Hold opening photo for FIRST_DELAY, then cycle at INTERVAL
-    setTimeout(function () {
-      advance();
-      setInterval(advance, INTERVAL);
-    }, FIRST_DELAY);
+    // How many tall photos fit side by side, and how many wide ones stack.
+    function plan() {
+      var r = stage.clientWidth / Math.max(stage.clientHeight, 1);
+      return {
+        cols: Math.max(1, Math.min(3, Math.round(r / 0.72))),
+        rows: Math.max(1, Math.min(2, Math.round(1.55 / r)))
+      };
+    }
+
+    function build() {
+      var p = plan();
+      var key = p.cols + 'x' + p.rows;
+      if (key === layoutKey) return;
+      layoutKey = key;
+
+      var keep = frames.length ? frames[current].imgs[0] : slides[0];
+      frames.forEach(function (f) { if (f.el.parentNode) f.el.parentNode.removeChild(f.el); });
+      frames = [];
+
+      var open = { tall: null, wide: null };
+      slides.forEach(function (img) {
+        var shape = isTall(img) ? 'tall' : 'wide';
+        var cap = shape === 'tall' ? p.cols : p.rows;
+        // The opening photo is the one Luke chose to lead with: it shows alone.
+        if (img === slides[0]) cap = 1;
+        var f = open[shape];
+        if (!f) {
+          f = { imgs: [], shape: shape, el: document.createElement('div') };
+          f.el.className = 'hero-frame';
+          f.el.setAttribute('data-shape', shape);
+          frames.push(f);
+        }
+        f.imgs.push(img);
+        open[shape] = f.imgs.length < cap ? f : null;
+      });
+
+      frames.forEach(function (f) {
+        f.imgs.forEach(function (img, i) {
+          var panel = document.createElement('div');
+          panel.className = 'hero-panel';
+          panel.style.setProperty('--i', i);
+          panel.appendChild(img);
+          f.el.appendChild(panel);
+        });
+        stage.insertBefore(f.el, pauseBtn || null);
+      });
+
+      current = 0;
+      frames.forEach(function (f, i) { if (f.imgs.indexOf(keep) !== -1) current = i; });
+      load(frames[current]);
+      // is-instant: the frame already on screen must not fade in again
+      frames[current].el.classList.add('is-active', 'is-instant');
+    }
+
+    // Start a frame's photos downloading, each at the width its panel needs.
+    function load(f) {
+      f.el.classList.add('is-ready');
+      f.imgs.forEach(function (img) {
+        var set = img.getAttribute('data-srcset');
+        if (set && !img.getAttribute('srcset')) {
+          var box = img.parentNode.getBoundingClientRect();
+          // Screens sharper than 2x are asked for the 2x file: a 3x phone
+          // would otherwise skip the small copies and fetch the full JPEG.
+          var dpr = window.devicePixelRatio || 1;
+          var need = Math.max(box.width, box.height * ratio(img)) * Math.min(dpr, 2) / dpr;
+          img.sizes = Math.ceil(need) + 'px';
+          img.srcset = set;
+        }
+        img.loading = 'eager';
+      });
+    }
+
+    function loaded(f) {
+      return f.imgs.every(function (img) { return img.complete && img.naturalWidth > 0; });
+    }
+
+    function show(i) {
+      if (i === current) return;
+      var prev = frames[current], next = frames[i];
+      load(next);
+      void next.el.offsetWidth; // so the panels fade in from hidden
+      prev.el.classList.remove('is-active', 'is-drifting', 'is-instant');
+      prev.el.classList.add('is-leaving');
+      next.el.classList.add('is-active', 'is-drifting');
+      current = i;
+      setTimeout(function () {
+        if (frames[current] !== prev) prev.el.classList.remove('is-leaving', 'is-ready');
+      }, SWAP);
+    }
+
+    function tick() {
+      timer = setTimeout(tick, INTERVAL);
+      if (paused || !inView || document.hidden || frames.length < 2) return;
+      var n = (current + 1) % frames.length;
+      load(frames[n]);
+      if (!loaded(frames[n])) { clearTimeout(timer); timer = setTimeout(tick, 600); return; }
+      show(n);
+      // fetch the frame after this one while this one is on screen
+      setTimeout(function () { load(frames[(n + 1) % frames.length]); }, SWAP);
+    }
+
+    build();
+
+    // Regroup when the picture area changes shape. Watching the stage itself
+    // also catches the headline font arriving late and resizing the base.
+    var resizeTimer = null;
+    function regroup() {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(build, 200);
+    }
+    if ('ResizeObserver' in window) new ResizeObserver(regroup).observe(stage);
+    else window.addEventListener('resize', regroup);
+
+    // With reduced motion the opening photo stays, as it did before.
+    if (prefersReducedMotion) return;
+
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        inView = entries[0].isIntersecting;
+      }).observe(stage);
+    }
+
+    if (pauseBtn) {
+      pauseBtn.hidden = false;
+      pauseBtn.addEventListener('click', function () {
+        paused = !paused;
+        pauseBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      });
+    }
+
+    setTimeout(function () { load(frames[(current + 1) % frames.length]); }, 2500);
+    timer = setTimeout(tick, FIRST_DELAY);
   }());
 
 })();

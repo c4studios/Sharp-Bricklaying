@@ -44,7 +44,7 @@
   <link rel="stylesheet" href="/css/fonts.css">
 
   <!-- Preload hero image -->
-  <link rel="preload" as="image" href="images/hero/hero-01-carnaval-breeze-block.jpeg" fetchpriority="high">
+  <link rel="preload" as="image" href="images/hero/hero-01-carnaval-breeze-block.jpeg" imagesrcset="images/hero/w/hero-01-828.webp 828w, images/hero/w/hero-01-1280.webp 1280w, images/hero/hero-01-carnaval-breeze-block.jpeg 2048w" imagesizes="100vw" fetchpriority="high">
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="css/styles.css">
@@ -160,39 +160,57 @@
 <!--  HERO                                              -->
 <!-- ═══════════════════════════════════════════════════ -->
 <section id="hero" style="opacity:1;transform:none;">
-  <!-- Still image fallback (always present, sits behind slides) -->
-  <div class="hero-bg" id="hero-bg"></div>
-
   <!-- Carousel supplied by Luke, 6 Sep 2026. Order is his: the Carnaval
-       breeze block wall opens the site. main.js crossfades in DOM order. -->
-  <img class="hero-slide" src="images/hero/hero-01-carnaval-breeze-block.jpeg" alt="Carnaval breeze block wall above a red brick base, catching low afternoon sun" loading="eager">
-  <img class="hero-slide" src="images/hero/hero-02-brick-walls-opening.jpeg" alt="Red brick walls with a large square window opening framed against blue sky" loading="lazy">
-  <img class="hero-slide" src="images/hero/hero-03-aerial-new-build.jpeg" alt="Aerial view of brick walls going up on a new build in a Perth suburb" loading="lazy">
-  <img class="hero-slide" src="images/hero/hero-04-aerial-slab-walls.jpeg" alt="Aerial view of brick walls and slab on a build under construction" loading="lazy">
-  <img class="hero-slide" src="images/hero/hero-05-circular-window-former.jpeg" alt="Circular window opening formed in brickwork around a plywood former" loading="lazy">
-  <img class="hero-slide" src="images/hero/hero-06-aerial-floor-framing.jpeg" alt="Aerial view of brickwork and timber floor framing on a two storey build" loading="lazy">
-  <img class="hero-slide" src="images/hero/hero-07-bricklayer-on-site.jpeg" alt="Bricklayer working on site beside a rendered wall and stacked brick packs" loading="lazy">
-  <img class="hero-slide" src="images/hero/hero-08-brick-tank-signage.jpeg" alt="Curved red brick water tank with Sharp Bricklaying signage fixed to it" loading="lazy">
-  <img class="hero-slide" src="images/hero/hero-09-aerial-narrow-site.jpeg" alt="Aerial view of brickwork on a narrow site between neighbouring homes" loading="lazy">
-  <img class="hero-slide" src="images/hero/hero-10-brick-wall-path.jpeg" alt="Long red brick wall running beside a path with a recessed feature panel" loading="lazy">
-  <img class="hero-slide" src="images/hero/hero-11-sharp-ute.jpeg" alt="Sharp Bricklaying branded ute parked at a job" loading="lazy">
-  <img class="hero-slide" src="images/hero/hero-12-aerial-materials.jpeg" alt="Aerial view of a narrow site with brick packs and materials set out" loading="lazy">
-  <img class="hero-slide" src="images/hero/hero-13-aerial-footings.jpeg" alt="Aerial view of footings and the first courses of brickwork" loading="lazy">
-  <img class="hero-slide" src="images/hero/hero-14-site-materials.jpeg" alt="Brick packs and materials set out across a site" loading="lazy">
-  <img class="hero-slide" src="images/hero/hero-15-hit-and-miss-screen.jpeg" alt="Hit and miss brick screen wall laid in a repeating open bond" loading="lazy">
-  <img class="hero-slide" src="images/hero/hero-16-aerial-two-storey.jpeg" alt="Aerial view of brick walls on a two storey residential build" loading="lazy">
+       breeze block wall opens the site. main.js groups the slides to fit the
+       picture area (tall photos side by side on wide screens, wide photos
+       stacked on phones) and shows them in DOM order. Only the first slide
+       loads with the page: the rest are lazy and hidden until main.js needs
+       them, and each has smaller WebP copies in images/hero/w/. -->
+  <div class="hero-stage" id="hero-stage">
+    <img class="hero-slide" src="images/hero/hero-01-carnaval-breeze-block.jpeg" srcset="images/hero/w/hero-01-828.webp 828w, images/hero/w/hero-01-1280.webp 1280w, images/hero/hero-01-carnaval-breeze-block.jpeg 2048w" sizes="100vw" alt="Carnaval breeze block wall above a red brick base, catching low afternoon sun" width="2048" height="1152" data-shape="wide" loading="eager" fetchpriority="high" decoding="async">
+    <img class="hero-slide" src="images/hero/hero-02-brick-walls-opening.jpeg" data-srcset="images/hero/w/hero-02-828.webp 828w, images/hero/w/hero-02-1280.webp 1280w, images/hero/hero-02-brick-walls-opening.jpeg 2048w" alt="Red brick walls with a large square window opening framed against blue sky" width="2048" height="1536" data-shape="wide" loading="lazy" decoding="async">
+    <img class="hero-slide" src="images/hero/hero-03-aerial-new-build.jpeg" data-srcset="images/hero/w/hero-03-640.webp 640w, images/hero/w/hero-03-960.webp 960w, images/hero/hero-03-aerial-new-build.jpeg 1536w" alt="Aerial view of brick walls going up on a new build in a Perth suburb" width="1536" height="2048" data-shape="tall" loading="lazy" decoding="async">
+    <img class="hero-slide" src="images/hero/hero-04-aerial-slab-walls.jpeg" data-srcset="images/hero/w/hero-04-828.webp 828w, images/hero/w/hero-04-1280.webp 1280w, images/hero/hero-04-aerial-slab-walls.jpeg 2048w" alt="Aerial view of brick walls and slab on a build under construction" width="2048" height="1152" data-shape="wide" loading="lazy" decoding="async">
+    <img class="hero-slide" src="images/hero/hero-05-circular-window-former.jpeg" data-srcset="images/hero/w/hero-05-640.webp 640w, images/hero/w/hero-05-960.webp 960w, images/hero/hero-05-circular-window-former.jpeg 1536w" alt="Circular window opening formed in brickwork around a plywood former" width="1536" height="2048" data-shape="tall" loading="lazy" decoding="async">
+    <img class="hero-slide" src="images/hero/hero-06-aerial-floor-framing.jpeg" data-srcset="images/hero/w/hero-06-640.webp 640w, images/hero/w/hero-06-960.webp 960w, images/hero/hero-06-aerial-floor-framing.jpeg 1536w" alt="Aerial view of brickwork and timber floor framing on a two storey build" width="1536" height="2048" data-shape="tall" loading="lazy" decoding="async">
+    <img class="hero-slide" src="images/hero/hero-07-bricklayer-on-site.jpeg" data-srcset="images/hero/w/hero-07-828.webp 828w, images/hero/w/hero-07-1280.webp 1280w, images/hero/hero-07-bricklayer-on-site.jpeg 2048w" alt="Bricklayer working on site beside a rendered wall and stacked brick packs" width="2048" height="1152" data-shape="wide" loading="lazy" decoding="async">
+    <img class="hero-slide" src="images/hero/hero-08-brick-tank-signage.jpeg" data-srcset="images/hero/w/hero-08-640.webp 640w, images/hero/w/hero-08-960.webp 960w, images/hero/hero-08-brick-tank-signage.jpeg 1152w" alt="Curved red brick water tank with Sharp Bricklaying signage fixed to it" width="1152" height="2048" data-shape="tall" loading="lazy" decoding="async">
+    <img class="hero-slide" src="images/hero/hero-09-aerial-narrow-site.jpeg" data-srcset="images/hero/w/hero-09-640.webp 640w, images/hero/w/hero-09-960.webp 960w, images/hero/hero-09-aerial-narrow-site.jpeg 1536w" alt="Aerial view of brickwork on a narrow site between neighbouring homes" width="1536" height="2048" data-shape="tall" loading="lazy" decoding="async">
+    <img class="hero-slide" src="images/hero/hero-10-brick-wall-path.jpeg" data-srcset="images/hero/w/hero-10-640.webp 640w, images/hero/w/hero-10-960.webp 960w, images/hero/hero-10-brick-wall-path.jpeg 1152w" alt="Long red brick wall running beside a path with a recessed feature panel" width="1152" height="2048" data-shape="tall" loading="lazy" decoding="async">
+    <img class="hero-slide" src="images/hero/hero-11-sharp-ute.jpeg" data-srcset="images/hero/w/hero-11-640.webp 640w, images/hero/w/hero-11-960.webp 960w, images/hero/hero-11-sharp-ute.jpeg 1536w" alt="Sharp Bricklaying branded ute parked at a job" width="1536" height="2048" data-shape="tall" loading="lazy" decoding="async">
+    <img class="hero-slide" src="images/hero/hero-12-aerial-materials.jpeg" data-srcset="images/hero/w/hero-12-640.webp 640w, images/hero/w/hero-12-960.webp 960w, images/hero/hero-12-aerial-materials.jpeg 1152w" alt="Aerial view of a narrow site with brick packs and materials set out" width="1152" height="2048" data-shape="tall" loading="lazy" decoding="async">
+    <img class="hero-slide" src="images/hero/hero-13-aerial-footings.jpeg" data-srcset="images/hero/w/hero-13-640.webp 640w, images/hero/w/hero-13-960.webp 960w, images/hero/hero-13-aerial-footings.jpeg 1152w" alt="Aerial view of footings and the first courses of brickwork" width="1152" height="2048" data-shape="tall" loading="lazy" decoding="async">
+    <img class="hero-slide" src="images/hero/hero-14-site-materials.jpeg" data-srcset="images/hero/w/hero-14-640.webp 640w, images/hero/w/hero-14-960.webp 960w, images/hero/hero-14-site-materials.jpeg 1536w" alt="Brick packs and materials set out across a site" width="1536" height="2048" data-shape="tall" loading="lazy" decoding="async">
+    <img class="hero-slide" src="images/hero/hero-15-hit-and-miss-screen.jpeg" data-srcset="images/hero/w/hero-15-640.webp 640w, images/hero/w/hero-15-960.webp 960w, images/hero/hero-15-hit-and-miss-screen.jpeg 1093w" alt="Hit and miss brick screen wall laid in a repeating open bond" width="1093" height="1439" data-shape="tall" loading="lazy" decoding="async">
+    <img class="hero-slide" src="images/hero/hero-16-aerial-two-storey.jpeg" data-srcset="images/hero/w/hero-16-640.webp 640w, images/hero/w/hero-16-960.webp 960w, images/hero/hero-16-aerial-two-storey.jpeg 1536w" alt="Aerial view of brick walls on a two storey residential build" width="1536" height="2048" data-shape="tall" loading="lazy" decoding="async">
+    <button type="button" class="hero-pause" id="hero-pause" aria-pressed="false" hidden>
+      <svg class="hero-pause__pause" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2.5 1.5h3v11h-3zM8.5 1.5h3v11h-3z" fill="currentColor"/></svg>
+      <svg class="hero-pause__play" width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M3 1.5l9 5.5-9 5.5z" fill="currentColor"/></svg>
+      <span class="visually-hidden">Pause the photos</span>
+    </button>
+  </div>
 
-  <div class="hero-gradient"></div>
+  <!-- The headline sits on solid green under the picture, so no photo has to
+       be darkened for it. The spaces before each <br> matter: from 1000px up
+       the breaks are hidden and the headline runs as one line. -->
   <div class="hero-content" id="main-content">
-    <div class="hero-eyebrow">Perth, Western Australia</div>
-    <h1 class="hero-heading">Built to a<br>Higher<br>Standard</h1>
-    <p class="hero-sub">Sharp Bricklaying delivers premium residential brickwork for bespoke homes, architectural builds, and quality residential developments throughout Perth. Known for clean execution, professional delivery, and a meticulous approach to every stage of construction, our work reflects the overall standard of the homes we help create - not just in the finished result, but throughout the build itself. We prioritise projects where brickwork isn&rsquo;t simply structural, it&rsquo;s an integral part of the architectural design. These are the projects we&rsquo;re drawn to. Our standard is the extra 1%. Built to our standard. Built SHARP.</p>
-    <div class="hero-ctas">
-      <a href="/gallery" class="btn-primary">See Our Work</a>
-      <a href="/contact" class="btn-outline">Get in Touch</a>
+    <h1 class="hero-heading"><span class="hero-line" style="--l:0"><span>Built to a</span></span> <br><span class="hero-line" style="--l:1"><span>Higher</span></span> <br><span class="hero-line" style="--l:2"><span>Standard</span></span></h1>
+    <div class="hero-foot">
+      <div class="hero-ctas">
+        <a href="/gallery" class="btn-primary">See Our Work</a>
+        <a href="/contact" class="btn-outline">Get in Touch</a>
+      </div>
+      <p class="hero-place">Perth, Western Australia</p>
     </div>
   </div>
 </section>
+
+<!-- Luke's opening paragraph, word for word. It sat on top of the hero photo
+     until 3 Dec 2026. A div, not a section: styles.css hides every section
+     until main.js reveals it. -->
+<div class="hero-lede">
+  <p class="hero-sub">Sharp Bricklaying delivers premium residential brickwork for bespoke homes, architectural builds, and quality residential developments throughout Perth. Known for clean execution, professional delivery, and a meticulous approach to every stage of construction, our work reflects the overall standard of the homes we help create - not just in the finished result, but throughout the build itself. We prioritise projects where brickwork isn&rsquo;t simply structural, it&rsquo;s an integral part of the architectural design. These are the projects we&rsquo;re drawn to. Our standard is the extra 1%. Built to our standard. Built SHARP.</p>
+</div>
 
 <div class="brick-divider" role="presentation"></div>
 
