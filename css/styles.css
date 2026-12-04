@@ -3679,15 +3679,21 @@ input, textarea, select { caret-color: var(--green); }
   .featured__item:hover .featured__media img { transform: none; }
 }
 
-/* ---- Inner-page nav logo ------------------------------------
-   The wordmark ships in two inks. Inner pages open on the green
-   band, so they lead with the white one and swap to the green
-   one once the nav turns solid. */
+/* ---- Nav logo ------------------------------------------------
+   The wordmark ships in two inks. While the menu is see-through it
+   sits over the green band (inner pages) or over Luke's photos (home
+   page, since 4 Dec 2026), so it leads with the white one and swaps
+   to the green one once the nav turns solid. */
 .nav-logo__on-dark,
 .nav-logo__on-light { display: block; }
-body.inner-page .nav-logo__on-light { display: none; }
-body.inner-page #nav.scrolled .nav-logo__on-dark { display: none; }
-body.inner-page #nav.scrolled .nav-logo__on-light { display: block; }
+.nav-logo .nav-logo__on-light { display: none; }
+/* Over a pale part of a photo (the opening breeze block wall, a white
+   roof seen from the drone) the white ink needs a soft shadow to hold. */
+body:not(.inner-page) #nav:not(.scrolled) .nav-logo__on-dark {
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.55)) drop-shadow(0 0 10px rgba(0, 0, 0, 0.35));
+}
+#nav.scrolled .nav-logo__on-dark { display: none; }
+#nav.scrolled .nav-logo .nav-logo__on-light { display: block; }
 
 /* Luke's intro copy runs to two paragraphs as of 11 Sep 2026. The global
    reset zeroes <p> margins, so the second one needs its own spacing. */
