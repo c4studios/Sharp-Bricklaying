@@ -4351,3 +4351,88 @@ body:not(.inner-page) #nav:not(.scrolled) .nav-logo__on-dark {
   .gallery-pick__photo img { transition: none; }
   .gallery-pick__item:hover .gallery-pick__photo img { transform: none; }
 }
+
+/* ─── BODY TYPE, ONE SCALE (step 7, 4 Dec 2026) ───
+   Body copy had grown six sizes (13 to 16.5 px) and ran 80 to 100
+   characters a line at 1280, because a `ch` in Lato is wider than an
+   average letter. Now there are three sizes: long reading copy at 17px,
+   the intros on green at 16.5px, short card copy at 15.5px. Reading
+   columns stop at about 72 characters (31em). Long copy takes the
+   services page's darker grey, which reads better on sand than --mortar. */
+.svc__body p,
+.partner__body p,
+.role__desc,
+.about-text p,
+.provide__body p,
+.featured__intro,
+.enquiry-guide__lead p {
+  font-size: 17px;
+  line-height: 1.7;
+  max-width: 31em;
+}
+.provide__body p,
+.featured__intro { color: #3d3b37; }
+.about-text p { color: #3d3b37; }
+
+.page-head__intro,
+.contact-band__text p,
+.page-cta__text,
+.contact-text p {
+  font-size: 16.5px;
+  line-height: 1.7;
+  max-width: 32em;
+}
+
+.service-card p,
+.gallery-group-desc { font-size: 15.5px; line-height: 1.7; }
+
+@media (max-width: 640px) {
+  .svc__body p,
+  .partner__body p,
+  .role__desc,
+  .about-text p,
+  .provide__body p,
+  .featured__intro,
+  .enquiry-guide__lead p { font-size: 16.5px; }
+  .page-head__intro,
+  .contact-band__text p,
+  .page-cta__text,
+  .contact-text p { font-size: 16px; }
+}
+
+/* ─── SECTION MOTION (step 7, 4 Dec 2026) ───
+   Sections are no longer hidden until a script shows them (they were set to
+   opacity 0 above). main.js marks the pieces below the first screen with
+   data-rv and adds .rv-in as each comes into view, then removes both. */
+section,
+section.visible { opacity: 1; transform: none; transition: none; }
+
+[data-rv="head"],
+[data-rv="text"] {
+  opacity: 0;
+  transition: opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1), transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+[data-rv="head"] { transform: translateY(22px); }
+[data-rv="text"] { transform: translateY(12px); }
+
+/* A photo opens from its base upward, with a slight settle in scale. */
+[data-rv="photo"] {
+  clip-path: inset(100% 0 0 0);
+  transform: scale(1.06);
+  transform-origin: 50% 100%;
+  transition: clip-path 1.1s cubic-bezier(0.65, 0, 0.25, 1), transform 1.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+[data-rv].rv-in { opacity: 1; transform: none; clip-path: inset(0 0 0 0); }
+
+/* Photo frames are charcoal so a slow photo has somewhere to load into. While
+   a photo is still to come, the frame takes the page's colour instead, so
+   the photo rises out of the page rather than out of a dark hole. */
+:has(> [data-rv="photo"]) { background-color: transparent !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  [data-rv] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+}
+@media print {
+  [data-rv] { opacity: 1 !important; transform: none !important; clip-path: none !important; }
+}

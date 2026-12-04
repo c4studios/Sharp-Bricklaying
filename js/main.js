@@ -205,23 +205,92 @@
     }
   })();
 
-  // ─── SCROLL REVEAL ────────────────────────────────────
-  if (!prefersReducedMotion) {
-    var revealObserver = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (e.isIntersecting) e.target.classList.add('visible');
-      });
-    }, { threshold: 0.08 });
+  // ─── SECTION MOTION ───────────────────────────────────
+  // Step 7 of the site upgrades (4 Dec 2026). Until then every section faded
+  // up 32px as one block, and on the home page every section was switched on
+  // together when the loader lifted, so nothing below the first screen moved.
+  // Now each piece moves in its own way as it comes into view: a photo opens
+  // upward from its base, the way a wall goes up course by course; headings
+  // rise; text follows a beat behind. Sections are no longer hidden by CSS,
+  // so with this script off, or with reduced motion, everything simply shows.
+  // Only pieces below the first screen are marked, so nothing already on
+  // screen blinks out and back in. Gallery tabs, forms and the menu are left
+  // alone. The marker is removed once a piece has arrived, so hover effects
+  // keep their own timing.
+  document.querySelectorAll('section').forEach(function (s) { s.classList.add('visible'); });
+  (function () {
+    if (prefersReducedMotion || !('IntersectionObserver' in window)) return;
+    var leaveAlone = '.gallery-job-panel, .gallery-job-panels, .gallery-group, .gallery-pick, form, nav, footer, #loader';
+    var pieces = [];
+    var viewH = window.innerHeight;
+
+    function mark(el, kind) {
+      if (el.closest(leaveAlone)) return;
+      if (el.parentElement && el.parentElement.closest('[data-rv]')) return;
+      var r = el.getBoundingClientRect();
+      if (!r.width || !r.height) return;          // hidden (closed menu, closed tab)
+      if (r.top < viewH) return;                  // already on the first screen
+      el.setAttribute('data-rv', kind);
+      pieces.push(el);
+    }
 
     document.querySelectorAll('section:not(#hero)').forEach(function (s) {
-      revealObserver.observe(s);
+      s.querySelectorAll('img').forEach(function (img) {
+        var w = parseInt(img.getAttribute('width'), 10) || img.getBoundingClientRect().width;
+        if (w >= 300) mark(img, 'photo');
+      });
+      s.querySelectorAll('h2, h3').forEach(function (h) { mark(h, 'head'); });
+      s.querySelectorAll('p, ul, ol, blockquote, .btn-primary, .btn-outline, .about-years, .featured__meta')
+        .forEach(function (t) { mark(t, 'text'); });
     });
-  } else {
-    // If reduced motion, just show everything immediately
-    document.querySelectorAll('section:not(#hero)').forEach(function (s) {
-      s.classList.add('visible');
+    if (!pieces.length) return;
+
+    function arrive(el, delay) {
+      el.style.transitionDelay = delay + 'ms';
+      el.classList.add('rv-in');
+      setTimeout(function () {
+        el.removeAttribute('data-rv');
+        el.classList.remove('rv-in');
+        el.style.transitionDelay = '';
+      }, delay + 1500);
+    }
+
+    // A fully clipped photo never counts as on screen, so a photo is watched
+    // through its frame (the parent), which is never clipped.
+    var watched = [];
+    var io = new IntersectionObserver(function (entries) {
+      var n = 0;
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        watched.forEach(function (pair) {
+          if (pair[0] !== e.target || pair[1].classList.contains('rv-in')) return;
+          arrive(pair[1], Math.min(n, 5) * 80);
+          n++;
+        });
+      });
+    }, { rootMargin: '0px 0px -6% 0px' });
+    // The browser's lazy loading also treats a clipped photo as off screen
+    // and would not fetch it until it started to open. So each marked photo
+    // is fetched once its frame is within about 1,000px, much as lazy
+    // loading would do for an unclipped photo.
+    var fetchAhead = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        fetchAhead.unobserve(e.target);
+        watched.forEach(function (pair) {
+          if (pair[0] === e.target && pair[1].tagName === 'IMG') pair[1].loading = 'eager';
+        });
+      });
+    }, { rootMargin: '0px 0px 1000px 0px' });
+    pieces.forEach(function (el) {
+      var isPhoto = el.getAttribute('data-rv') === 'photo';
+      var target = isPhoto ? el.parentElement : el;
+      watched.push([target, el]);
+      io.observe(target);
+      if (isPhoto) fetchAhead.observe(target);
     });
-  }
+  })();
 
   // ─── STAT COUNTER ANIMATION ───────────────────────────
   var statsSection = document.getElementById('stats');
