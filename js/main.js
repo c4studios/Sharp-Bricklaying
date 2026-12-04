@@ -749,7 +749,8 @@
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
   // ─── HOME HERO SLIDESHOW ──────────────────────────────
-  // Luke's 16 photos are 4 wide and 12 tall. Stretching a tall photo across a
+  // Luke's 16 photos are a mix of wide and tall (9 and 7 since his 4 Dec 2026
+  // shoot; 4 and 12 before). Stretching a tall photo across a
   // desktop showed a band through its middle, and a wide photo on a phone
   // showed a quarter of its width. So the slides are grouped into frames that
   // fit the picture area: tall photos stand side by side when the area is

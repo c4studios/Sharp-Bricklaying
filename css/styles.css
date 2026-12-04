@@ -415,6 +415,8 @@ body.loading-active { overflow: hidden; }
   object-fit: cover;
   object-position: center;
 }
+/* The bricklayer crouched at the wall base: crop from near the top so his head stays clear of the menu bar. */
+.hero-panel .hero-slide[src*="hero-shoot-07"] { object-position: 50% 12%; }
 
 /* A slow push in on every frame after the first, the way his drone clips move. */
 .hero-frame.is-drifting .hero-slide {
