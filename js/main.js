@@ -575,6 +575,41 @@
     });
   });
 
+  // A link to a job panel (the four jobs in the gallery's page head, or a
+  // shared /gallery/#job-panel-... address) opens that job's tab and brings
+  // its photos into view. Focus moves to the panel so keyboard and screen
+  // reader users land on the job they picked.
+  function openJobPanel(panelId, smooth) {
+    var tab = null;
+    Array.prototype.slice.call(document.querySelectorAll('[data-job-tab]')).forEach(function (t) {
+      if (t.getAttribute('data-job-tab') === panelId) tab = t;
+    });
+    var panel = document.getElementById(panelId);
+    if (!tab || !panel) return false;
+    tab.click();
+    if (!panel.hasAttribute('tabindex')) panel.setAttribute('tabindex', '-1');
+    panel.scrollIntoView({ behavior: smooth && !prefersReducedMotion ? 'smooth' : 'auto', block: 'start' });
+    panel.focus({ preventScroll: true });
+    return true;
+  }
+
+  document.querySelectorAll('[data-open-job]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      var panelId = (link.getAttribute('href') || '').replace(/^#/, '');
+      if (!openJobPanel(panelId, true)) return;
+      e.preventDefault();
+      if (window.history && history.replaceState) history.replaceState(null, '', '#' + panelId);
+    });
+  });
+
+  function openJobFromAddress(smooth) {
+    if (/^#job-panel-/.test(window.location.hash)) {
+      openJobPanel(decodeURIComponent(window.location.hash.slice(1)), smooth);
+    }
+  }
+  openJobFromAddress(false);
+  window.addEventListener('hashchange', function () { openJobFromAddress(true); });
+
   // Sponsor profile modals (one per sponsor, linked via aria-controls)
   var sponsorProfileTriggers = document.querySelectorAll('[data-sponsor-profile-open]');
   var sponsorProfileLastFocus = null;

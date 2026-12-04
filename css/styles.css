@@ -4256,3 +4256,106 @@ body.inner-page #nav.scrolled .nav-logo__on-light { display: block; }
   .gallery-tab-title { font-size: 16px; letter-spacing: 0.08em; }
   .gallery-tab-suburb { letter-spacing: 0.16em; }
 }
+
+/* ---- Gallery page head: four finished jobs (4 Dec 2026) ------
+   The page used to open on a green panel of text with the first photo below
+   the fold. Four of Luke's jobs now sit in the head: each photo shown as he
+   shot it, the job's name on the green under it, and the link opens that
+   job's tab further down (js/main.js, data-open-job). From 1100px the words
+   sit beside the title so the photos rise into the first screen. At 900px and
+   under the photos come straight after the title in a row that scrolls
+   sideways, with the next photo showing at the edge. */
+.page-head--gallery .page-head__inner {
+  max-width: 1500px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "crumb" "title" "text" "pick";
+}
+.page-head--gallery .breadcrumb { grid-area: crumb; }
+.page-head--gallery .page-head__title { grid-area: title; }
+.page-head--gallery .page-head__text { grid-area: text; }
+
+.gallery-pick { grid-area: pick; margin-top: 40px; }
+.gallery-pick__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+.gallery-pick__item { display: block; color: #fff; text-decoration: none; }
+.gallery-pick__photo {
+  display: block;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.06);
+}
+.gallery-pick__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.gallery-pick__item:hover .gallery-pick__photo img { transform: scale(1.04); }
+.gallery-pick__name {
+  display: block;
+  margin-top: 12px;
+  font-family: 'Barlow Condensed', sans-serif;
+  font-weight: 900;
+  font-size: 20px;
+  letter-spacing: 0.08em;
+  line-height: 1.05;
+  text-transform: uppercase;
+}
+.gallery-pick__suburb {
+  display: block;
+  margin-top: 3px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.68);
+}
+.gallery-pick__item:hover .gallery-pick__name { color: var(--sand); }
+.page-head .gallery-pick__item:focus-visible { outline: 2px solid var(--sand); outline-offset: 4px; }
+
+/* A job opened from the head lands below the fixed menu. */
+.gallery-job-panel { scroll-margin-top: 96px; }
+
+@media (min-width: 1100px) {
+  .page-head--gallery { padding-top: 136px; }
+  .page-head--gallery .page-head__inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: "crumb crumb" "title text" "pick pick";
+    column-gap: 64px;
+  }
+  .page-head--gallery .page-head__title { margin-bottom: 0; }
+  .page-head--gallery .page-head__text { padding-top: 4px; }
+}
+
+@media (max-width: 900px) {
+  .page-head--gallery .page-head__inner { grid-template-areas: "crumb" "title" "pick" "text"; }
+  .gallery-pick { margin: 6px -32px 32px; }
+  .gallery-pick__list {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 32px;
+    padding: 4px 32px 6px;
+    scrollbar-width: none;
+  }
+  .gallery-pick__list::-webkit-scrollbar { display: none; }
+  .gallery-pick__list > li { flex: 0 0 300px; scroll-snap-align: start; }
+}
+
+@media (max-width: 640px) {
+  .gallery-pick { margin: 2px -24px 28px; }
+  .gallery-pick__list { padding: 4px 24px 6px; scroll-padding-inline: 24px; }
+  .gallery-pick__list > li { flex-basis: 62vw; }
+  .gallery-pick__name { font-size: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gallery-pick__photo img { transition: none; }
+  .gallery-pick__item:hover .gallery-pick__photo img { transform: none; }
+}
