@@ -439,7 +439,9 @@
     resize();
     window.addEventListener('resize', resize);
 
-    var brickVariants = ['#3A3D42', '#2E3035', '#404449', '#353840', '#3D4046'];
+    // Brick red and mortar sampled from Luke's Patrick St, Sorrento wall photo
+    // (4 Dec 2026, Caleb's pick over the earlier charcoal wall).
+    var brickVariants = ['#9B4A2D', '#934226', '#A55231', '#8B3D24', '#974429'];
 
     function brickColor(row, col, totalRows) {
       var isBlueBrick = col === Math.floor(cols * 0.38);
@@ -476,7 +478,7 @@
 
           var brickXFinal = brickX + slideX;
 
-          ctx.fillStyle = '#d6cfc4';
+          ctx.fillStyle = '#B68864';
           ctx.fillRect(brickXFinal, rowY, BRICK_W + MORTAR, BRICK_H + MORTAR);
 
           ctx.fillStyle = brickColor(r, c, filledRows);
