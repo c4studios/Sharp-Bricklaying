@@ -13,3 +13,9 @@ optimize_images.py
 scripts
 src
 uploads
+
+# Design notes for the 2026 redesign demo (repo-only).
+PRODUCT.md
+DESIGN.md
+research
+.impeccable
