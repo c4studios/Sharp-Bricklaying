@@ -9,20 +9,24 @@
   <link rel="icon" href="/images/favicon.ico">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Saira+Extra+Condensed:wght@800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&family=Saira+Extra+Condensed:wght@800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/redesign/css/redesign.css">
-  <link rel="preload" as="image" href="/redesign/img/home-wall-dusk-720.webp" imagesrcset="/redesign/img/home-wall-dusk-720.webp 720w, /redesign/img/home-wall-dusk-1400.webp 1400w" imagesizes="(max-width: 759px) 100vw, 25vw">
-  <script>document.documentElement.classList.add("js");setTimeout(function(){document.documentElement.classList.add("courses-done")},3000);</script>
+  <script>
+    /* Demo only: three first screens to choose between, picked with ?hero=plan, ?hero=screen or ?hero=courses. */
+    (function () {
+      var h = (new URLSearchParams(location.search).get("hero") || "plan").toLowerCase();
+      if (["plan", "screen", "courses"].indexOf(h) === -1) h = "plan";
+      var d = document.documentElement;
+      d.setAttribute("data-hero", h);
+      d.classList.add("js");
+      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("hero-fallback");
+      /* If the script never runs, show every first screen in its finished state. */
+      setTimeout(function () { d.classList.add("courses-done"); }, 3000);
+      setTimeout(function () { d.classList.add("hero-fallback"); }, 8000);
+    })();
+  </script>
 </head>
 <body>
-<!--
-THESIS: Sharp's work shown the way a brick maker shows its range: the laid brick first, then its name and maker, then the building. Refuses the trade-site hero, service cards and quote form.
-OWN-WORLD: lime-white ground lifted from Jerusalem White brick, Sharp green ink, Cottage Red as each project's flat field, brick red only in photos. Saira Extra Condensed caps against the logo's lettering, Hanken Grotesk text, hairlines, square corners.
-STORY: a builder or architect sees the standard, browses projects by brick, understands how Sharp works, and discusses a project.
-FIRST VIEWPORT: "BUILT" and "SHARP." at about 16vw either side of Luke's tall Cottage Reds wall at dusk, laid course by course on load; under a hairline, one line and two actions, "Discuss your project" solid green.
-FORM: brick range book in an architectural studio frame (Luke's pinned references); grounded list position 4; seed 2800d820.
-FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
--->
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top" data-open="false">
@@ -42,13 +46,80 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
 
 <main id="main">
 
-  <section class="open" aria-labelledby="open-title">
+  <!-- First screen, option 1: the plan. One of Sharp's drone photos, taken straight down over a job,
+       is first drawn as a floor plan and then becomes the real brick walls. -->
+  <section class="hero-opt hero-opt--plan plan" aria-labelledby="plan-title">
+    <div class="wrap plan__top">
+      <h1 class="d plan__title" id="plan-title">Built Sharp.</h1>
+      <div class="plan__side">
+        <p class="plan__lede">Built to a higher standard, for Perth's boutique builders, architects and the homes they create.</p>
+        <a class="arrow-link" href="#projects">See the projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a>
+      </div>
+    </div>
+    <figure class="wrap plan__fig">
+      <div class="plan__frame">
+        <div class="plan__sheet">
+          <img class="plan__site" src="/redesign/img/plan-site-1640.webp" srcset="/redesign/img/plan-site-820.webp 820w, /redesign/img/plan-site-1640.webp 1640w" sizes="100vw" width="1640" height="760" alt="" fetchpriority="high">
+          <img class="plan__walls" src="/redesign/img/plan-walls-1640.webp" srcset="/redesign/img/plan-walls-820.webp 820w, /redesign/img/plan-walls-1640.webp 1640w" sizes="100vw" width="1640" height="760" alt="A Sharp job seen from directly above, its brick walls laid out like a floor plan.">
+          <svg class="plan__lines" viewBox="80 180 1640 760" preserveAspectRatio="none" aria-hidden="true">
+            <g class="plan__dims" fill="none" stroke="#1B4332" stroke-width="1.4">
+              <path d="M545 232 H1222 M545 222 V242 M707 226 V238 M791 226 V238 M917 226 V238 M1048 226 V238 M1222 222 V242"/>
+              <path d="M1407 172 V190 M1407 181 H1673 M1673 172 V190"/>
+              <path d="M70 588 V900 M60 588 H80 M60 753 H80 M60 900 H80"/>
+            </g>
+            <g class="plan__walls-drawn" fill="none" stroke="#1B4332" stroke-width="9" stroke-linecap="square">
+              <path d="M545 277 H1222 V723 H771"/>
+              <path d="M545 277 V520 H740"/>
+              <path d="M707 277 V380 M707 417 V520"/>
+              <path d="M791 277 V517 H870 V453 H993"/>
+              <path d="M917 277 V453 M917 513 V550 H1222"/>
+              <path d="M1048 277 V550"/>
+              <path d="M1048 417 H1222"/>
+              <path d="M999 277 V360 H1048"/>
+              <path d="M707 472 H783"/>
+              <path d="M750 520 V550"/>
+              <path d="M771 717 V887 H390 V900 H110 V588 H267"/>
+              <path d="M385 588 V900"/>
+              <path d="M117 753 H363"/>
+              <path d="M310 900 V800 H385"/>
+              <path d="M385 695 H447"/>
+              <path d="M500 695 H552 V887"/>
+              <path d="M1407 207 H1673 V803 H1407 Z"/>
+              <path d="M1440 347 H1673"/>
+              <path d="M1603 207 V347"/>
+              <path d="M1580 803 V677 M1580 703 H1673"/>
+              <path d="M1593 639 H1673"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+      <figcaption class="plan__cap">A Sharp job from the air, with the walls going up the way they were drawn.</figcaption>
+    </figure>
+  </section>
+
+  <!-- First screen, option 2: hit and miss. Luke's Kershaw St wall, uncovered through a hit and miss bond. -->
+  <section class="hero-opt hero-opt--screen screen" aria-labelledby="screen-title">
+    <div class="screen__stage">
+      <img class="screen__img" src="/redesign/img/kershaw-full-1600.webp" srcset="/redesign/img/kershaw-full-900.webp 900w, /redesign/img/kershaw-full-1600.webp 1600w, /redesign/img/kershaw-full-2048.webp 2048w" sizes="100vw" width="1600" height="1600" alt="A Sharp boundary wall on Kershaw St, Subiaco: solid red brick to eye height, then a hit and miss bond above." loading="lazy">
+      <div class="screen__bond" aria-hidden="true"></div>
+    </div>
+    <div class="wrap screen__foot">
+      <h1 class="d screen__title" id="screen-title">Built Sharp.</h1>
+      <div class="screen__side">
+        <p class="screen__lede">Built to a higher standard, for Perth's boutique builders, architects and the homes they create.</p>
+        <a class="arrow-link" href="#projects">See the projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- First screen, option 3: the first version, kept. The wall is laid course by course between the two words. -->
+  <section class="hero-opt hero-opt--courses open" aria-labelledby="open-title">
     <div class="wrap">
       <h1 class="vh" id="open-title">Built Sharp. Sharp Bricklaying, architectural brickwork in Perth.</h1>
       <div class="open__stage">
         <span class="d open__word open__word--l" aria-hidden="true">Built</span>
         <span class="open__photo" data-courses="14">
-          <img src="/redesign/img/home-wall-dusk-720.webp" srcset="/redesign/img/home-wall-dusk-720.webp 720w, /redesign/img/home-wall-dusk-1400.webp 1400w" sizes="(max-width: 759px) 100vw, 32vw" width="720" height="1080" alt="A free-standing wall of red brick laid by Sharp, standing against an evening sky." fetchpriority="high">
+          <img src="/redesign/img/home-wall-dusk-720.webp" srcset="/redesign/img/home-wall-dusk-720.webp 720w, /redesign/img/home-wall-dusk-1400.webp 1400w" sizes="(max-width: 759px) 100vw, 32vw" width="720" height="1080" alt="A free-standing wall of red brick laid by Sharp, standing against an evening sky." loading="lazy">
         </span>
         <span class="d open__word open__word--r" aria-hidden="true">Sharp.</span>
       </div>
@@ -62,148 +133,130 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
     </div>
   </section>
 
-  <section class="range" id="projects" aria-labelledby="range-title">
+  <section class="work" id="projects" aria-labelledby="work-title">
     <div class="wrap">
-      <div class="range__intro">
-        <h2 class="sec-h" id="range-title">Recent projects and the bricks they're laid in</h2>
-        <p>Turn the list to move through the work. Each project shows the brick as it was laid, then the build.</p>
-      </div>
-      <div class="range__grid">
-        <div class="wheel">
-          <div class="wheel__line" aria-hidden="true"></div>
-          <ul class="wheel__list" aria-label="Projects">
-            <li class="wheel__item"
-              data-name="Elephant, Springs" data-photo="/redesign/img/elephant-wall-dusk" data-alt="A wall of Cottage Reds on the Elephant, Springs home at dusk."
-              data-swatch="/redesign/img/swatch-elephant.webp" data-swatch-alt="Close-up of the Cottage Reds face brick."
-              data-brick="Cottage Reds" data-maker="Elephant Brick Co" data-supplier="Lenco Bricks &amp; Pavers" data-where="Alfresco, front of the home, porch and entry"
-              data-note="A home with plenty of architectural details, but one of our favourite features is the way the brickwork has been incorporated throughout the design."
-              data-href="/redesign/projects/elephant-springs/" data-go="View the project">
-              <button type="button" class="wheel__btn"><span class="wheel__name">Elephant</span><span class="wheel__sub">Springs</span></button>
-            </li>
-            <li class="wheel__item"
-              data-name="Glass Brick, Subiaco" data-photo="/redesign/img/glass-wall" data-alt="Crystal venetian glass bricks laid in stack bond, Subiaco."
-              data-swatch="/redesign/img/swatch-glass.webp" data-swatch-alt="Close-up of the glass bricks and white joints."
-              data-brick="Crystal venetian glass bricks" data-bond="Stack bond, white mortex"
-              data-note="A feature wall 62 courses high, using crystal venetian glass bricks. A project that is certainly one of a kind."
-              data-href="/gallery/" data-go="See the photos">
-              <button type="button" class="wheel__btn"><span class="wheel__name">Glass Brick</span><span class="wheel__sub">Subiaco</span></button>
-            </li>
-            <li class="wheel__item"
-              data-name="Broome St, Cottesloe" data-photo="/redesign/img/broome-round-window" data-alt="A round brick opening on the Broome St job in Cottesloe."
-              data-swatch="/redesign/img/swatch-broome.webp" data-swatch-alt="Close-up of the curved brick ring around the opening."
-              data-detail="Curved openings"
-              data-note="Cottesloe custom brickwork detailing with curved openings, careful set-out, and clean masonry integration into the existing residence."
-              data-href="/gallery/" data-go="See the photos">
-              <button type="button" class="wheel__btn"><span class="wheel__name">Broome St</span><span class="wheel__sub">Cottesloe</span></button>
-            </li>
-            <li class="wheel__item"
-              data-name="Kershaw St, Subiaco" data-photo="/redesign/img/kershaw-screen" data-alt="A brick boundary wall on Kershaw St, solid at the base and hit and miss above."
-              data-swatch="/redesign/img/swatch-kershaw.webp" data-swatch-alt="Close-up of the hit and miss bond."
-              data-bond="Solid to eye height, then hit and miss"
-              data-note="A boundary wall adjoining the laneway, built solid to eye height for privacy before transitioning into a hit-and-miss bond to introduce airflow, filtered natural light, and visual interest."
-              data-href="/gallery/" data-go="See the photos">
-              <button type="button" class="wheel__btn"><span class="wheel__name">Kershaw St</span><span class="wheel__sub">Subiaco</span></button>
-            </li>
-            <li class="wheel__item"
-              data-name="Carnaval, Coolbinia" data-photo="/redesign/img/carnaval-blocks" data-alt="A front boundary wall topped with Carnaval breeze blocks in Coolbinia."
-              data-swatch="/redesign/img/swatch-carnaval.webp" data-swatch-alt="Close-up of the Carnaval breeze blocks."
-              data-brick="Carnaval Breeze Blocks"
-              data-note="Boundary front wall featuring Carnaval Breeze Blocks. A striking architectural feature that proves sometimes, simplicity makes the biggest impact."
-              data-href="/gallery/" data-go="See the photos">
-              <button type="button" class="wheel__btn"><span class="wheel__name">Carnaval</span><span class="wheel__sub">Coolbinia</span></button>
-            </li>
-            <li class="wheel__item"
-              data-name="Branksome Gardens, City Beach" data-photo="/redesign/img/branksome-walls" data-alt="Brick walls and a wide opening taking shape at Branksome Gardens, City Beach."
-              data-swatch="/redesign/img/swatch-branksome.webp" data-swatch-alt="Close-up of the face brick at Branksome Gardens."
-              data-note="Taking shape in the heart of Branksome Gardens, City Beach, this custom residence brings together scale, clean detailing, and expansive openings designed for effortless modern living."
-              data-href="/gallery/" data-go="See the photos">
-              <button type="button" class="wheel__btn"><span class="wheel__name">Branksome</span><span class="wheel__sub">City Beach</span></button>
-            </li>
-            <li class="wheel__item"
-              data-name="Calypso, Hammond Park" data-photo="/redesign/img/calypso-aerial" data-alt="Aerial view of the Calypso job in Hammond Park with the walls up."
-              data-swatch="/redesign/img/swatch-calypso.webp" data-swatch-alt="Close-up of the Bremer Bay brick walls from above."
-              data-brick="Bremer Bay"
-              data-note="A lighter-shade face brick build, and not the typical job for us or the builder. Laid in Bremer Bay brick, chosen for its clean, consistent face: true to size, minimal chipping, and a crisp finish."
-              data-href="/gallery/" data-go="See the photos">
-              <button type="button" class="wheel__btn"><span class="wheel__name">Calypso</span><span class="wheel__sub">Hammond Park</span></button>
-            </li>
-          </ul>
+      <h2 class="d mega work__title" id="work-title" data-rise>Recent projects</h2>
+      <div class="work__grid">
+        <div class="work__index">
+          <p class="work__count" aria-hidden="true"><span data-count>01</span><span class="work__of">/ 07</span></p>
+          <div class="wheel">
+            <div class="wheel__line" aria-hidden="true"></div>
+            <ul class="wheel__list" aria-label="Projects">
+              <li class="wheel__item"
+                data-name="Elephant, Springs" data-photo="/redesign/img/elephant-wall-dusk" data-alt="A wall of Cottage Reds on the Elephant, Springs home at dusk."
+                data-swatch="/redesign/img/swatch-elephant.webp" data-swatch-alt="Close-up of the Cottage Reds face brick."
+                data-brick="Cottage Reds" data-maker="Elephant Brick Co" data-supplier="Lenco Bricks &amp; Pavers" data-where="Alfresco, front of the home, porch and entry"
+                data-note="A home with plenty of architectural details, but one of our favourite features is the way the brickwork has been incorporated throughout the design."
+                data-href="/redesign/projects/elephant-springs/" data-go="View the project">
+                <button type="button" class="wheel__btn"><span class="wheel__name">Elephant</span><span class="wheel__sub">Springs</span></button>
+              </li>
+              <li class="wheel__item"
+                data-name="Glass Brick, Subiaco" data-photo="/redesign/img/glass-wall" data-alt="Crystal venetian glass bricks laid in stack bond, Subiaco."
+                data-swatch="/redesign/img/swatch-glass.webp" data-swatch-alt="Close-up of the glass bricks and white joints."
+                data-brick="Crystal venetian glass bricks" data-bond="Stack bond, white mortex"
+                data-note="A feature wall 62 courses high, using crystal venetian glass bricks. A project that is certainly one of a kind."
+                data-href="/gallery/" data-go="See the photos">
+                <button type="button" class="wheel__btn"><span class="wheel__name">Glass Brick</span><span class="wheel__sub">Subiaco</span></button>
+              </li>
+              <li class="wheel__item"
+                data-name="Broome St, Cottesloe" data-photo="/redesign/img/broome-round-window" data-alt="A round brick opening on the Broome St job in Cottesloe."
+                data-swatch="/redesign/img/swatch-broome.webp" data-swatch-alt="Close-up of the curved brick ring around the opening."
+                data-detail="Curved openings"
+                data-note="Cottesloe custom brickwork detailing with curved openings, careful set-out, and clean masonry integration into the existing residence."
+                data-href="/gallery/" data-go="See the photos">
+                <button type="button" class="wheel__btn"><span class="wheel__name">Broome St</span><span class="wheel__sub">Cottesloe</span></button>
+              </li>
+              <li class="wheel__item"
+                data-name="Kershaw St, Subiaco" data-photo="/redesign/img/kershaw-screen" data-alt="A brick boundary wall on Kershaw St, solid at the base and hit and miss above."
+                data-swatch="/redesign/img/swatch-kershaw.webp" data-swatch-alt="Close-up of the hit and miss bond."
+                data-bond="Solid to eye height, then hit and miss"
+                data-note="A boundary wall adjoining the laneway, built solid to eye height for privacy before transitioning into a hit-and-miss bond to introduce airflow, filtered natural light, and visual interest."
+                data-href="/gallery/" data-go="See the photos">
+                <button type="button" class="wheel__btn"><span class="wheel__name">Kershaw St</span><span class="wheel__sub">Subiaco</span></button>
+              </li>
+              <li class="wheel__item"
+                data-name="Carnaval, Coolbinia" data-photo="/redesign/img/carnaval-blocks" data-alt="A front boundary wall topped with Carnaval breeze blocks in Coolbinia."
+                data-swatch="/redesign/img/swatch-carnaval.webp" data-swatch-alt="Close-up of the Carnaval breeze blocks."
+                data-brick="Carnaval Breeze Blocks"
+                data-note="Boundary front wall featuring Carnaval Breeze Blocks. A striking architectural feature that proves sometimes, simplicity makes the biggest impact."
+                data-href="/gallery/" data-go="See the photos">
+                <button type="button" class="wheel__btn"><span class="wheel__name">Carnaval</span><span class="wheel__sub">Coolbinia</span></button>
+              </li>
+              <li class="wheel__item"
+                data-name="Branksome Gardens, City Beach" data-photo="/redesign/img/branksome-walls" data-alt="Brick walls and a wide opening taking shape at Branksome Gardens, City Beach."
+                data-swatch="/redesign/img/swatch-branksome.webp" data-swatch-alt="Close-up of the face brick at Branksome Gardens."
+                data-note="Taking shape in the heart of Branksome Gardens, City Beach, this custom residence brings together scale, clean detailing, and expansive openings designed for effortless modern living."
+                data-href="/gallery/" data-go="See the photos">
+                <button type="button" class="wheel__btn"><span class="wheel__name">Branksome</span><span class="wheel__sub">City Beach</span></button>
+              </li>
+              <li class="wheel__item"
+                data-name="Calypso, Hammond Park" data-photo="/redesign/img/calypso-aerial" data-alt="Aerial view of the Calypso job in Hammond Park with the walls up."
+                data-swatch="/redesign/img/swatch-calypso.webp" data-swatch-alt="Close-up of the Bremer Bay brick walls from above."
+                data-brick="Bremer Bay"
+                data-note="A lighter-shade face brick build, and not the typical job for us or the builder. Laid in Bremer Bay brick, chosen for its clean, consistent face: true to size, minimal chipping, and a crisp finish."
+                data-href="/gallery/" data-go="See the photos">
+                <button type="button" class="wheel__btn"><span class="wheel__name">Calypso</span><span class="wheel__sub">Hammond Park</span></button>
+              </li>
+            </ul>
+          </div>
+          <a class="arrow-link work__all" href="/gallery/">See every job in the gallery <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a>
         </div>
 
         <article class="entry" aria-live="polite">
           <div class="entry__photo" data-swap>
-            <img src="/redesign/img/elephant-wall-dusk-1400.webp" srcset="/redesign/img/elephant-wall-dusk-720.webp 720w, /redesign/img/elephant-wall-dusk-1400.webp 1400w" sizes="(max-width: 599px) 100vw, (max-width: 1099px) 50vw, 30vw" width="720" height="1080" alt="A wall of Cottage Reds on the Elephant, Springs home at dusk." loading="lazy">
+            <img src="/redesign/img/elephant-wall-dusk-1400.webp" srcset="/redesign/img/elephant-wall-dusk-720.webp 720w, /redesign/img/elephant-wall-dusk-1400.webp 1400w" sizes="(max-width: 1099px) 100vw, 64vw" width="720" height="1080" alt="A wall of Cottage Reds on the Elephant, Springs home at dusk." loading="lazy">
           </div>
-          <div class="entry__card">
-            <img class="entry__swatch" data-swap src="/redesign/img/swatch-elephant.webp" width="480" height="480" alt="Close-up of the Cottage Reds face brick." loading="lazy">
-            <h3 class="entry__name" data-swap>Elephant, Springs</h3>
-            <dl class="entry__facts" data-swap>
-              <dt>Brick</dt><dd>Cottage Reds</dd>
-              <dt>Made by</dt><dd>Elephant Brick Co</dd>
-              <dt>Supplied by</dt><dd>Lenco Bricks &amp; Pavers</dd>
-              <dt>Where</dt><dd>Alfresco, front of the home, porch and entry</dd>
-            </dl>
-            <p class="entry__note" data-swap>A home with plenty of architectural details, but one of our favourite features is the way the brickwork has been incorporated throughout the design.</p>
-            <a class="entry__go" data-swap href="/redesign/projects/elephant-springs/"><span>View the project</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+          <div class="entry__body">
+            <div class="entry__head">
+              <h3 class="entry__name" data-swap>Elephant, Springs</h3>
+              <p class="entry__note" data-swap>A home with plenty of architectural details, but one of our favourite features is the way the brickwork has been incorporated throughout the design.</p>
+            </div>
+            <div class="entry__side">
+              <dl class="entry__facts" data-swap>
+                <div><dt>Brick</dt><dd>Cottage Reds</dd></div>
+                <div><dt>Made by</dt><dd>Elephant Brick Co</dd></div>
+                <div><dt>Supplied by</dt><dd>Lenco Bricks &amp; Pavers</dd></div>
+                <div><dt>Where</dt><dd>Alfresco, front of the home, porch and entry</dd></div>
+              </dl>
+              <div class="entry__foot">
+                <img class="entry__swatch" data-swap src="/redesign/img/swatch-elephant.webp" width="480" height="480" alt="Close-up of the Cottage Reds face brick." loading="lazy">
+                <a class="entry__go" data-swap href="/redesign/projects/elephant-springs/"><span>View the project</span><i class="round" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i></a>
+              </div>
+            </div>
           </div>
         </article>
       </div>
     </div>
   </section>
 
-  <section class="say" id="about" aria-labelledby="about-title">
-    <div class="wrap say__grid">
-      <h2 class="sec-h say__head" id="about-title">Not just another Perth bricklaying team.</h2>
-      <div class="say__body">
-        <p>Sharp Bricklaying works closely with leading boutique builders and architects across Perth, delivering a standard of brickwork and service that is becoming increasingly rare within the industry.</p>
-        <p>We believe every project deserves its own approach. From the initial review of architectural drawings through to material selection, set-out and execution, we take the time to understand the design intent behind each build.</p>
-        <p>Specialising in bespoke residential homes, architectural brickwork and distinctive masonry features, we prioritise projects where brickwork is more than a structural component. It forms an integral part of the architecture, identity and character of the home.</p>
-      </div>
-      <figure class="say__fig">
-        <img src="/redesign/img/about-team-720.webp" srcset="/redesign/img/about-team-720.webp 720w, /redesign/img/about-team-1400.webp 1400w" sizes="(max-width: 899px) 100vw, 42vw" width="720" height="480" alt="A Sharp bricklayer working along a long red brick wall in the evening sun." loading="lazy">
-      </figure>
-    </div>
-  </section>
-
-  <section class="runs" aria-labelledby="runs-title">
+  <section class="about" id="about" aria-labelledby="about-title">
     <div class="wrap">
-      <h2 class="sec-h runs__head" id="runs-title">How a Sharp job runs</h2>
-      <ol class="runs__steps">
-        <li class="runs__step" style="--i:0">
-          <img src="/redesign/img/plans-720.webp" width="720" height="481" alt="Going over the architectural drawings on site." loading="lazy">
-          <h3>Drawings</h3>
-          <p>From the initial review of the architectural drawings, we take the time to understand the design intent behind each build.</p>
-        </li>
-        <li class="runs__step" style="--i:1">
-          <img src="/redesign/img/materials-720.webp" width="720" height="480" alt="Packs of Cottage Reds on site at Elephant, Springs." loading="lazy">
-          <h3>Materials</h3>
-          <p>Working closely with quality brick suppliers and manufacturers, we can facilitate material selection, procurement and supply.</p>
-        </li>
-        <li class="runs__step" style="--i:2">
-          <img src="/redesign/img/setout-former-720.webp" width="720" height="960" alt="A round timber former set into a brick wall before the opening is laid." loading="lazy">
-          <h3>Set-out</h3>
-          <p>Practical design and technical advice, so the wall goes up the way it was drawn.</p>
-        </li>
-        <li class="runs__step" style="--i:3">
-          <img src="/redesign/img/broome-round-window-720.webp" width="720" height="960" alt="The finished round brick opening at Broome St, Cottesloe." loading="lazy">
-          <h3>On site</h3>
-          <p>We take as much pride in how we operate on site as we do in the work we leave behind, for our clients and the trades that follow.</p>
-        </li>
-      </ol>
+      <h2 class="d mega about__title" id="about-title" data-rise>Not just another Perth bricklaying team.</h2>
+      <div class="about__grid">
+        <figure class="about__fig" data-reveal>
+          <img src="/redesign/img/about-team-1400.webp" srcset="/redesign/img/about-team-720.webp 720w, /redesign/img/about-team-1400.webp 1400w" sizes="(max-width: 899px) 100vw, 58vw" width="1400" height="933" alt="A Sharp bricklayer working along a long red brick wall in the evening sun." loading="lazy">
+        </figure>
+        <div class="about__body">
+          <p class="about__lead">Sharp Bricklaying works closely with leading boutique builders and architects across Perth, delivering a standard of brickwork and service that is becoming increasingly rare within the industry.</p>
+          <p>We believe every project deserves its own approach. From the initial review of architectural drawings through to material selection, set-out and execution, we take the time to understand the design intent behind each build.</p>
+          <p>Specialising in bespoke residential homes, architectural brickwork and distinctive masonry features, we prioritise projects where brickwork is more than a structural component. It forms an integral part of the architecture, identity and character of the home.</p>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section class="does" aria-labelledby="does-title">
-    <div class="wrap does__grid">
-      <h2 class="sec-h does__head" id="does-title">What we build</h2>
-      <ul class="does__list">
-        <li><a href="/services/">Bespoke residential homes <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
-        <li><a href="/services/">Architectural brickwork <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
-        <li><a href="/services/">Distinctive masonry features <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
-        <li><a href="/services/">Renovations and extensions <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
-        <li><a href="/services/">Material selection, procurement and supply <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>
-      </ul>
-      <p class="does__more">We're recommended not only for the quality of our brickwork, but for our communication throughout each project, our ability to provide practical design and technical advice, and the genuine care we invest in bringing each home's architectural vision to life.</p>
+  <section class="process" aria-labelledby="process-title">
+    <figure class="process__band" data-reveal>
+      <img src="/redesign/img/plans-wide-1400.webp" srcset="/redesign/img/plans-wide-720.webp 720w, /redesign/img/plans-wide-1400.webp 1400w, /redesign/img/plans-wide-2000.webp 2000w" sizes="100vw" width="2000" height="1336" alt="Two of the Sharp crew going over the architectural drawings on site." loading="lazy">
+    </figure>
+    <div class="wrap process__grid">
+      <h2 class="vh" id="process-title">How we work</h2>
+      <p class="process__lead" data-rise>We're recommended not only for the quality of our brickwork, but for our communication throughout each project, our ability to provide practical design and technical advice, and the genuine care we invest in bringing each home's architectural vision to life.</p>
+      <div class="process__more">
+        <p>Working closely with quality brick suppliers and manufacturers, we can facilitate material selection, procurement and supply.</p>
+        <p>We take as much pride in how we operate on site as we do in the work we leave behind, for our clients and the trades that follow.</p>
+        <a class="arrow-link arrow-link--side" href="/services/">See what we build <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
+      </div>
     </div>
   </section>
 
@@ -211,11 +264,13 @@ FINISH: unreviewed and undocumented is unfinished; this build ends with the fini
     <div class="wrap">
       <p class="close__quote">It's the consideration before the first brick is laid, the attention given to the smallest details and the standards we maintain throughout the build that define our approach.</p>
       <a class="close__cta" href="/contact/">
-        <span class="d" id="close-title">Discuss your project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></span>
+        <span class="d mega" id="close-title">Discuss your project</span>
+        <i class="round round--big" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M4 12h15M13 6l6 6-6 6"/></svg></i>
       </a>
       <div class="close__ways">
         <a href="tel:+61431052354">0431 052 354</a>
         <a href="mailto:luke@sharpbricklaying.com.au">luke@sharpbricklaying.com.au</a>
+        <span>Perth, Western Australia</span>
       </div>
     </div>
   </section>
