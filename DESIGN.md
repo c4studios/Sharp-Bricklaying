@@ -47,6 +47,16 @@ Two Opus agents built A and B, and C. Fable judged every still at full size and 
 - Known weak spot: on a portrait tablet (768 wide) the first screen sits small in the middle of the screen. Unchanged from round 3.
 - Luke needs to confirm he is happy for the Alice St and Mt Hawthorn footage to be used, and who filmed it.
 
+### The first Vercel preview (10 Dec 2026)
+
+Caleb said yes to a preview for Luke. The branch was pushed and the preview opened as a new visitor with a share link. Three things worked locally and failed there:
+
+- The small script in each page's head did not run, because the site's security header does not allow inline scripts. No `?hero=` option worked. Fixed: it is now `redesign/js/head.js` and `redesign/options/head.js`.
+- The header and footer logos 404ed. Their file names have a plus sign. Fixed: the redesign uses copies with plain names in `redesign/img/`.
+- The Google Fonts stylesheet is refused by the same header, so the preview shows fallback fonts. Not fixed yet. The three font files (82 KB, Google Fonts) need to be put in the repo and declared in `redesign.css`, and that download needs Caleb's yes.
+
+The preview is not ready for Luke until the fonts are in. The share link for the branch address lasts 23 hours from when it is made, so make a fresh one on the day the message goes to Luke.
+
 ## Round 3, 10 Dec 2026: Caleb's pick, and the two options cut
 
 Caleb's ruling on round 2: "sharp plan is the best idea you've had. but i think 'built' and 'sharp' on either side of the image is the best hero you've made. we can fuse both into the website." He sent a 21st.dev component (`scroll-expansion-hero`) to build it on and asked for Sharp's name in the title. He also sent a screen recording of a layered parallax (a word between the sky and a person cut out in front of it) for the rest of the site, because Luke wants it to be of very high architectural quality.

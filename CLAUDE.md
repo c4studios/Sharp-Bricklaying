@@ -46,6 +46,8 @@ Serve with `npm run dev` (`npx serve -l 3000`). Root-relative paths break under 
 
 **`npx serve` is more forgiving than Vercel.** It resolves `/foo` to `foo.html`; Vercel does not, and `cleanUrls` is off. An extensionless link can pass locally and 404 in production, which is exactly how the first article shipped broken on 6 Sep 2026. Every route is a directory with an `index.html`, and the validator now checks that every internal link and every sitemap URL resolves to a real file. After any push, curl the live URL rather than trusting the local server.
 
+**`npx serve` also sends none of the security headers in `vercel.json`.** The Content-Security-Policy there is `script-src 'self'`, `style-src 'self' 'unsafe-inline'`, `font-src 'self'`. On Vercel that means an inline `<script>` in a page does nothing (put it in a `.js` file), and a Google Fonts `<link>` is refused, so fonts must be self-hosted as the live site does in `/fonts/`. Both work locally and fail silently on Vercel. The redesign demo hit all of this on its first preview, 10 Dec 2026, along with two logo files that 404ed on Vercel only. Both have a plus sign in the file name, which appears to be the cause. Open the preview in a browser and read the console before calling anything checked.
+
 ## Standing rules that bite here
 Never fabricate a testimonial, review or figure. Use a visible `[PLACEHOLDER]` marker instead.
 Verify in a real browser or with curl before reporting anything as done. Reading the source is not verification.
