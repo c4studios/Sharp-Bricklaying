@@ -2177,6 +2177,11 @@ body.sponsor-profile-open {
   cursor: zoom-in;
 }
 
+/* The home page's featured photos are links to /gallery, not zoomable. */
+#gallery .featured__item img {
+  cursor: pointer;
+}
+
 body.lightbox-open {
   overflow: hidden;
 }

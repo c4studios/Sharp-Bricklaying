@@ -147,6 +147,15 @@
   Array.prototype.slice
     .call(document.querySelectorAll('#gallery .gallery-job-panel'))
     .forEach(collect);
+  // The standalone groups above the job tabs carry the same zoom cursor, so
+  // each opens in the viewer too, as its own group. Groups that hold job
+  // panels are skipped because their panels are already wired above.
+  Array.prototype.slice
+    .call(document.querySelectorAll('#gallery .gallery-group'))
+    .filter(function (group) {
+      return !group.querySelector('.gallery-job-panel') && !group.closest('.gallery-job-panel');
+    })
+    .forEach(collect);
   var beforeAfter = document.getElementById('before-after');
   if (beforeAfter) collect(beforeAfter);
 
