@@ -3262,6 +3262,10 @@ input, textarea, select { caret-color: var(--green); }
 .nav-links a[aria-current="page"]::after { transform: scaleX(1); }
 #nav.scrolled .nav-links a[aria-current="page"] { color: var(--green) !important; }
 .nav-links a.nav-cta[aria-current="page"] { background: var(--terracotta-dark); }
+/* On /contact the quote button is the current page. Once the nav turns solid
+   the rule above would paint its words green on its dark fill (1.03:1), so
+   keep them white there, as they are everywhere else. */
+#nav.scrolled .nav-links a.nav-cta[aria-current="page"] { color: #fff !important; }
 .mobile-menu a[aria-current="page"] { color: var(--white); }
 
 /* ---- Inner page head --------------------------------------- */
