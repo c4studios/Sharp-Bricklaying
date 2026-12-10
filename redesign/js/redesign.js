@@ -1,4 +1,4 @@
-// Sharp Bricklaying redesign demo, December 2026, round 3. No dependencies.
+// Sharp Bricklaying redesign demo, December 2026, round 4. No dependencies.
 (function () {
   "use strict";
   var root = document.documentElement;
@@ -45,66 +45,149 @@
     later(go, 4000);
   }
 
-  // ---------- First screen: Built | the plan | Sharp. ----------
+  // Covers in the ground colour, taken away one course at a time, bottom first, alternating ends (css .courses).
+  function makeCourses(n, gap) {
+    var wrap = document.createElement("div");
+    wrap.className = "courses";
+    wrap.setAttribute("aria-hidden", "true");
+    for (var i = 0; i < n; i++) {
+      var c = document.createElement("i");
+      c.style.transitionDelay = ((n - 1 - i) * gap) + "ms";
+      wrap.appendChild(c);
+    }
+    return wrap;
+  }
+  function layCourses(wrap) {
+    requestAnimationFrame(function () { requestAnimationFrame(function () { wrap.classList.add("is-laid"); }); });
+  }
+
+  // ---------- First screen: Built | the picture | Sharp. ----------
   // The scroll-expansion idea is from the 21st.dev "scroll-expansion-hero" component (ScrollExpandMedia). Here it
   // reads the page's own scroll position instead of capturing the wheel, so nothing about scrolling changes.
   (function () {
     var section = document.querySelector(".xh");
     if (!section) return;
+    var hero = root.getAttribute("data-hero") || "plan"; // set by the head script from ?hero=
     var stage = section.querySelector(".xh__stage");
     var media = section.querySelector(".xh__media");
-    var sheet = media.querySelector(".xh__sheet");
-    var washwrap = media.querySelector(".xh__washwrap");
-    var lines = media.querySelector(".xh__lines");
-    var walls = media.querySelector(".xh__walls");
+    var sheet = media.querySelector('.xh__sheet[data-hero-opt="' + hero + '"]');
     var slot = section.querySelector(".xh__slot");
+    var edge = slot.querySelector(".xh__edge rect");
     var wordL = section.querySelector(".xh__w--l"), wordR = section.querySelector(".xh__w--r");
     var notes = section.querySelectorAll(".xh__note");
-    if (reduce) { root.classList.add("hero-fallback"); return; } // stays as laid out, plan finished
+    // Stays as laid out, finished. The footage is never loaded, so its poster shows.
+    if (reduce) { root.classList.add("hero-fallback"); return; }
 
-    // 1. On load the plan draws itself in Sharp green, the lines become the brick walls, the site shows faintly.
-    var paths = Array.prototype.slice.call(media.querySelectorAll(".xh__drawn path"));
-    var finished = false;
-    var finish = function () {
-      if (finished) return;
-      finished = true;
-      media.classList.add("is-drawing", "is-built", "is-sited");
-    };
-    paths.forEach(function (p, i) {
-      // Hide each line without animating the hiding, then let the drawing animate.
-      var len = Math.ceil(p.getTotalLength()) + 10;
-      p.style.transition = "none";
-      p.style.strokeDasharray = len + " " + len;
-      p.style.strokeDashoffset = String(len);
-      void getComputedStyle(p).strokeDashoffset;
-      p.style.transition = "";
-      p.style.transitionDelay = (i * 75) + "ms";
-    });
-    // The lines need nothing to load, so they start at once. They turn into brick once they're drawn
-    // and the walls photo has arrived, whichever comes later.
-    var t0 = Date.now(), drawn = 800 + paths.length * 75;
-    requestAnimationFrame(function () {
-      if (finished) return;
-      media.classList.add("is-drawing");
-      requestAnimationFrame(function () { paths.forEach(function (p) { p.style.strokeDashoffset = "0"; }); });
-    });
-    whenLoaded(walls, function () {
-      if (finished) return;
-      var wait = Math.max(0, drawn + 250 - (Date.now() - t0));
-      later(function () { media.classList.add("is-built"); }, wait);
-      later(function () { media.classList.add("is-sited"); finished = true; }, wait + 800);
-    });
+    // 1. The opening. The page opens to the two words set together (that is the CSS). Each step after it adds a
+    // class to the section, and a step that needs a picture waits for it as well as for its time.
+    var done = false, timers = [], courses = null;
+    var video = sheet.querySelector("video");
+    var step = function (name) { section.classList.add(name); };
+    function wait(ms, img, fn) {
+      var t = Date.now();
+      whenLoaded(img, function () {
+        if (done) return;
+        timers.push(later(function () { if (!done) fn(); }, Math.max(0, ms - (Date.now() - t))));
+      });
+    }
+    // Scrolling before the opening has finished jumps it to its end.
+    function finish() {
+      if (done) return;
+      done = true;
+      timers.forEach(clearTimeout);
+      section.classList.add("is-skip", "is-parted", "is-framed", "is-drawing", "is-built", "is-sited", "is-done");
+      if (courses) { courses.remove(); courses = null; }
+      play();
+    }
+    var end = function () { step("is-done"); done = true; };
+
+    // The words part after half a second (a 1.1s move); the hairline starts as they settle (0.9s).
+    wait(500, null, function () { step("is-parted"); });
+    wait(1000, null, function () { step("is-framed"); });
+    if (hero === "plan") {
+      // The plan draws in Sharp green, the lines become the brick walls, then the site comes up round them.
+      var walls = sheet.querySelector(".xh__walls"), site = sheet.querySelector(".xh__site");
+      var paths = Array.prototype.slice.call(sheet.querySelectorAll(".xh__drawn path"));
+      var stagger = 55, drawn = 1650 + (paths.length - 1) * stagger + 700; // when the last line is drawn
+      paths.forEach(function (p, i) {
+        // Hide each line without animating the hiding, then let the drawing animate.
+        var len = Math.ceil(p.getTotalLength()) + 10;
+        p.style.transition = "none";
+        p.style.strokeDasharray = len + " " + len;
+        p.style.strokeDashoffset = String(len);
+        void getComputedStyle(p).strokeDashoffset;
+        p.style.transition = "";
+        p.style.transitionDelay = (i * stagger) + "ms";
+      });
+      wait(1600, null, function () {
+        step("is-drawing");
+        requestAnimationFrame(function () { paths.forEach(function (p) { p.style.strokeDashoffset = "0"; }); });
+      });
+      wait(drawn + 150, walls, function () {
+        step("is-built");
+        wait(700, site, function () { step("is-sited"); wait(650, null, end); });
+      });
+    } else if (hero === "wall") {
+      // The photo is laid in the frame a course at a time, from the bottom.
+      var n = 12, gap = 85;
+      courses = makeCourses(n, gap);
+      courses.classList.add("xh__courses");
+      media.appendChild(courses);
+      wait(1900, sheet.querySelector("img"), function () {
+        layCourses(courses);
+        wait(n * gap + 600, null, function () {
+          courses.remove(); courses = null;
+          step("is-sited");
+          wait(500, null, end);
+        });
+      });
+    } else {
+      // The footage fades in over its poster and plays only while it is on screen.
+      video.muted = true;
+      video.src = video.getAttribute("data-src");
+      wait(1900, sheet.querySelector("img"), function () { step("is-sited"); play(); wait(1000, null, end); });
+    }
+
+    var visible = true;
+    function play() {
+      if (!video || !section.classList.contains("is-sited")) return;
+      if (!visible || document.hidden) { video.pause(); return; }
+      var started = video.play();
+      if (started && started.catch) started.catch(function () {});
+    }
+    if (video) {
+      video.addEventListener("playing", function () { video.classList.add("is-playing"); });
+      if ("IntersectionObserver" in window) {
+        new IntersectionObserver(function (en) { visible = en[0].isIntersecting; play(); }).observe(section);
+      }
+      document.addEventListener("visibilitychange", play);
+    }
 
     // 2. As the page scrolls, the picture grows from the gap between the words to the whole screen.
+    // Each sheet carries its picture's size in pixels and two focal points: the one kept in the middle of the
+    // small frame, and the one in the middle once the picture fills the screen.
+    var pair = function (name) { var v = sheet.getAttribute(name).split(" "); return { x: +v[0], y: +v[1] }; };
+    var size = pair("data-size"), F0 = pair("data-f0"), F1 = pair("data-f1");
     section.classList.add("is-live");
+    sheet.style.width = size.x + "px";
+    sheet.style.height = size.y + "px";
     var R, vw, vh, phone, mqPhone = window.matchMedia("(max-width: 759px)"); // the same breakpoint as the CSS
-    var F0 = { x: 900, y: 576 };  // in the drone photo's pixels: the main house, centred while the frame is small
-    var F1 = { x: 1024, y: 576 }; // the photo's centre, once the picture fills the screen
     function measure() {
       vw = stage.clientWidth; vh = stage.clientHeight;
       var s = stage.getBoundingClientRect(), r = slot.getBoundingClientRect();
       R = { x: r.left - s.left, y: r.top - s.top, w: r.width, h: r.height };
       phone = mqPhone.matches;
+      // The hairline runs just inside the frame's edge.
+      edge.setAttribute("x", "0.625");
+      edge.setAttribute("y", "0.625");
+      edge.setAttribute("width", Math.max(0, R.w - 1.25).toFixed(2));
+      edge.setAttribute("height", Math.max(0, R.h - 1.25).toFixed(2));
+      edge.style.setProperty("--len", (2 * (R.w + R.h)).toFixed(1));
+      if (courses) {
+        // A little over the frame's edge on every side, so no sliver of the photo shows round the covers.
+        courses.style.left = (R.x - 2) + "px"; courses.style.top = (R.y - 2) + "px";
+        courses.style.width = (R.w + 4) + "px"; courses.style.height = (R.h + 4) + "px";
+      }
     }
     function paint() {
       var run = section.offsetHeight - vh;
@@ -114,10 +197,10 @@
       var cx = lerp(R.x + R.w / 2, vw / 2, e), cy = lerp(R.y + R.h / 2, vh / 2, e);
       var L = cx - w / 2, T = cy - h / 2;
       media.style.clipPath = "inset(" + T.toFixed(1) + "px " + (vw - L - w).toFixed(1) + "px " + (vh - T - h).toFixed(1) + "px " + L.toFixed(1) + "px)";
-      // The photo always covers the frame, zooming out a little and drifting from the house to the whole site.
-      var s = lerp(Math.max(R.w / 2048, R.h / 1152), Math.max(vw / 2048, vh / 1152), e);
-      var tx = clamp(cx - lerp(F0.x, F1.x, e) * s, L + w - 2048 * s, L);
-      var ty = clamp(cy - lerp(F0.y, F1.y, e) * s, T + h - 1152 * s, T);
+      // The picture always covers the frame, zooming out a little and drifting from F0 to F1.
+      var s = lerp(Math.max(R.w / size.x, R.h / size.y), Math.max(vw / size.x, vh / size.y), e);
+      var tx = clamp(cx - lerp(F0.x, F1.x, e) * s, L + w - size.x * s, L);
+      var ty = clamp(cy - lerp(F0.y, F1.y, e) * s, T + h - size.y * s, T);
       sheet.style.transform = "translate(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px) scale(" + s.toFixed(4) + ")";
       // The words are pushed out by the edges of the picture and carry on off the screen.
       if (phone) {
@@ -134,10 +217,9 @@
         el.style.opacity = n.toFixed(3);
         el.style.transform = "translateX(" + ((i ? 1 : -1) * e * 20) + "vw)";
       });
-      // The drawn lines go first, then the wash lifts so the site comes up in full colour.
-      lines.style.opacity = (1 - smooth(0.02, 0.3, e)).toFixed(3);
-      washwrap.style.opacity = (1 - smooth(0.1, 0.75, e)).toFixed(3);
-      if (e > 0.06) finish();
+      // Any scroll at all ends the opening: the frame is starting to open, and the hairline and the wall's
+      // courses only fit the frame at rest.
+      if (p > 0.004) finish();
     }
     measure();
     paint();
@@ -182,19 +264,12 @@
     if (img) img.loading = "eager";
     if (reduce || !img) { box.classList.add("is-ready"); return; }
     var n = parseInt(box.getAttribute("data-courses"), 10) || 12;
-    var wrap = document.createElement("div");
-    wrap.className = "courses";
-    wrap.setAttribute("aria-hidden", "true");
-    for (var i = 0; i < n; i++) {
-      var c = document.createElement("i");
-      c.style.transitionDelay = ((n - 1 - i) * 70) + "ms";
-      wrap.appendChild(c);
-    }
+    var wrap = makeCourses(n, 70);
     box.appendChild(wrap);
     box.classList.add("is-ready");
     whenLoaded(img, function () {
       later(function () {
-        requestAnimationFrame(function () { requestAnimationFrame(function () { wrap.classList.add("is-laid"); }); });
+        layCourses(wrap);
         later(function () { wrap.remove(); }, n * 70 + 900);
       }, 150);
     });

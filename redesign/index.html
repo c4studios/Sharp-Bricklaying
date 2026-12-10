@@ -15,10 +15,12 @@
     (function () {
       var d = document.documentElement;
       d.classList.add("js");
+      /* Which first screen to show: ?hero=plan (the default), ?hero=wall or ?hero=film. Anything else is the plan. */
+      var m = /[?&]hero=([a-z]+)/.exec(location.search), hero = m ? m[1] : "plan";
+      d.setAttribute("data-hero", hero === "wall" || hero === "film" ? hero : "plan");
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("hero-fallback");
-      /* Safety net. After 8 seconds the plan shows finished whatever happened. If the page script also hasn't
-         finished setting up by then (it adds js-ok), every heading and photo is shown as it stands. */
-      setTimeout(function () { d.classList.add("courses-done"); }, 3000);
+      /* Safety net. After 8 seconds the first screen shows finished whatever happened. If the page script also
+         hasn't finished setting up by then (it adds js-ok), every heading and photo is shown as it stands. */
       setTimeout(function () {
         d.classList.add("hero-fallback");
         if (!d.classList.contains("js-ok")) d.classList.add("no-run");
@@ -50,17 +52,21 @@
        10 Dec 2026: the picture between the two words grows to fill the screen as you scroll and pushes the words out.
        Ported from React to plain HTML, CSS and JS. It runs on the page's own scroll instead of capturing the wheel,
        so the scroll bar, keys and touch all behave normally; with reduced motion it stays still.
-       Inside the picture is the plan: one of Sharp's drone photos, taken straight down over a job, with its walls
-       traced over the photo as a floor plan (a tracing of what was built, not the architect's drawing). The plan draws itself, becomes the brick walls, and the rest of the site comes up in colour
-       as the picture opens. -->
+       The opening runs in Caleb's order (10 Dec 2026): the page opens to BUILT SHARP. set as one title, the words
+       part, a hairline frame and the blueprint draw in green on the bare page, and then the picture comes in.
+       There are three pictures, picked with ?hero=. The head script sets data-hero and only the chosen one loads.
+       plan (the default) is one of Sharp's drone photos, taken straight down over a job, with its walls traced over
+       the photo as a floor plan (a tracing of what was built, not the architect's drawing). The lines become the
+       brick walls, then the site comes up around them in full colour.
+       wall is Luke's photo of a hit and miss wall, laid in the frame a course at a time from the bottom.
+       film is drone footage of the Alice St job, which fades in and plays only while it is on screen. -->
   <section class="xh" aria-labelledby="xh-title">
     <div class="xh__stage">
-      <h1 class="xh__title" id="xh-title"><span class="d xh__w xh__w--l">Built</span> <span class="xh__slot" aria-hidden="true"></span> <span class="d xh__w xh__w--r">Sharp.</span></h1>
+      <h1 class="xh__title" id="xh-title"><span class="d xh__w xh__w--l"><span class="xh__wi">Built</span></span> <span class="xh__slot" aria-hidden="true"><svg class="xh__edge" focusable="false"><rect/></svg></span> <span class="d xh__w xh__w--r"><span class="xh__wi">Sharp.</span></span></h1>
       <figure class="xh__media">
-        <div class="xh__sheet">
-          <img class="xh__site" src="/redesign/img/aerial-site-1400.webp" srcset="/redesign/img/aerial-site-900.webp 900w, /redesign/img/aerial-site-1400.webp 1400w, /redesign/img/aerial-site-2048.webp 2048w" sizes="(max-width: 759px) 1400px, 2048px" width="2048" height="1152" alt="">
-          <div class="xh__washwrap" aria-hidden="true"><div class="xh__wash"></div></div>
-          <img class="xh__walls" src="/redesign/img/aerial-walls-1400.webp" srcset="/redesign/img/aerial-walls-900.webp 900w, /redesign/img/aerial-walls-1400.webp 1400w, /redesign/img/aerial-walls-2048.webp 2048w" sizes="(max-width: 759px) 1400px, 2048px" width="2048" height="1152" alt="A Sharp job seen from directly above, its brick walls laid out like a floor plan." fetchpriority="high">
+        <div class="xh__sheet xh__sheet--plan" data-hero-opt="plan" data-size="2048 1152" data-f0="900 576" data-f1="1024 576">
+          <img class="xh__site" src="/redesign/img/aerial-site-1400.webp" srcset="/redesign/img/aerial-site-900.webp 900w, /redesign/img/aerial-site-1400.webp 1400w, /redesign/img/aerial-site-2048.webp 2048w" sizes="(max-width: 759px) 1400px, 2048px" width="2048" height="1152" alt="" loading="lazy">
+          <img class="xh__walls" src="/redesign/img/aerial-walls-1400.webp" srcset="/redesign/img/aerial-walls-900.webp 900w, /redesign/img/aerial-walls-1400.webp 1400w, /redesign/img/aerial-walls-2048.webp 2048w" sizes="(max-width: 759px) 1400px, 2048px" width="2048" height="1152" alt="A Sharp job seen from directly above, its brick walls laid out like a floor plan." loading="lazy" fetchpriority="high">
           <svg class="xh__lines" viewBox="0 0 2048 1152" preserveAspectRatio="none" aria-hidden="true">
             <g class="xh__dims" fill="none" stroke="#1B4332" stroke-width="1.2">
               <path d="M545 232 H1222 M545 222 V242 M707 226 V238 M791 226 V238 M917 226 V238 M1048 226 V238 M1222 222 V242"/>
@@ -92,15 +98,22 @@
             </g>
           </svg>
         </div>
+        <div class="xh__sheet xh__sheet--wall" data-hero-opt="wall" data-size="2048 2696" data-f0="1024 1348" data-f1="1024 1200">
+          <img class="xh__photo" src="/redesign/img/wall-hit-and-miss-1400.webp" srcset="/redesign/img/wall-hit-and-miss-900.webp 900w, /redesign/img/wall-hit-and-miss-1400.webp 1400w, /redesign/img/wall-hit-and-miss-2048.webp 2048w" sizes="(max-width: 759px) 160vw, 100vw" width="2048" height="2696" alt="A Sharp brick wall, solid at the base with hit and miss panels above." loading="lazy">
+        </div>
+        <div class="xh__sheet xh__sheet--film" data-hero-opt="film" data-size="1024 576" data-f0="450 290" data-f1="512 288">
+          <img class="xh__photo" src="/redesign/img/alice-st-walls-poster.webp" width="1024" height="576" alt="Brick walls going up on the Alice St job in Doubleview, seen from a drone." loading="lazy">
+          <video class="xh__film" muted loop playsinline preload="none" data-src="/redesign/video/alice-st-walls.mp4" aria-hidden="true" tabindex="-1"></video>
+        </div>
       </figure>
-      <p class="xh__note xh__note--l">Architectural brickwork in Perth</p>
-      <p class="xh__note xh__note--r" aria-hidden="true">Scroll to see the job from above</p>
+      <p class="xh__note xh__note--l"><span>Architectural brickwork in Perth</span></p>
+      <p class="xh__note xh__note--r" aria-hidden="true"><span data-hero-opt="plan">Scroll to see the job from above</span><span data-hero-opt="wall">Scroll to see the brickwork up close</span><span data-hero-opt="film">Scroll to see the footage full screen</span></p>
     </div>
   </section>
 
   <section class="intro" aria-label="Introduction">
     <div class="wrap intro__grid">
-      <p class="intro__cap">A Sharp job from the air, with its walls traced as a plan.</p>
+      <p class="intro__cap"><span data-hero-opt="plan">A Sharp job from the air, with its walls traced as a plan.</span><span data-hero-opt="wall">A Sharp wall, solid at the base with hit and miss panels above.</span><span data-hero-opt="film">Drone footage of the walls going up on the Alice St job in Doubleview.</span></p>
       <p class="intro__lede">Built to a higher standard, for Perth's boutique builders, architects and the homes they create.</p>
       <div class="intro__acts">
         <a class="btn" href="#projects">See the projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a>
@@ -208,7 +221,7 @@
   <!-- Layered depth, after the Osmo parallax Caleb recorded on 10 Dec 2026: the word sits between the sky and
        Luke's photo of a job's walls at dusk, the walls rise over it as you scroll, and the ground runs into the
        next section. The sky behind is a gradient sampled from the same photo, which had its sky cut away. -->
-  <div class="depth" aria-hidden="true">
+  <div class="depth" id="sharp-walls" aria-hidden="true">
     <div class="depth__sky"></div>
     <p class="d depth__word">Sharp</p>
     <img class="depth__walls" src="/redesign/img/dusk-walls-1400.webp" srcset="/redesign/img/dusk-walls-900.webp 900w, /redesign/img/dusk-walls-1400.webp 1400w, /redesign/img/dusk-walls-2048.webp 2048w" sizes="(max-width: 759px) 190vw, (max-aspect-ratio: 4/5) 150vw, 106vw" width="2048" height="1366" alt="" loading="lazy">

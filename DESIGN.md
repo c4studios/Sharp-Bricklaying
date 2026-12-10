@@ -2,6 +2,51 @@
 
 Started 10 Dec 2026 from Luke Sharp's brief of 6 Dec 2026 (in PRODUCT.md). The demo lives in `redesign/` on branch `claude/sharp-bricklaying-redesign-433d74`. The live site is untouched until Luke approves the new look.
 
+## Round 4 plan, 10 Dec 2026 (planned on Fable, built by Opus agents)
+
+Caleb on round 3, word for word: "looks alright but we need to compile all this and other ideas to put before luke. i've changed you to fable. maybe play around with some other photos, and then some other ideas. also, i think the page should open to the words 'Built Sharp,' and the drawing (just green lines) is drawn in, and then once the 'blueprint is drawn in, the rest of the animation and image comes about".
+
+### A. The first screen's opening, in Caleb's order (home page, `redesign/index.html`, `css/redesign.css`, `js/redesign.js`)
+
+1. The page opens to the words alone: BUILT SHARP. set together as one title, centred, with no frame, no picture and no panel behind. On a phone the two words are stacked close together.
+2. After about half a second the words part to their resting places either side of the gap (above and below it on a phone). Each word's text sits in an inner span that carries this move, so the scroll script can keep driving the outer span.
+3. The blueprint draws in the gap in green lines only, on the bare page. First a hairline rectangle the size of the frame, like the border of a drawing sheet, so lines that run off the sheet end at a drawn edge. Then the dimension lines and the 21 wall lines, staggered as now.
+4. Once the blueprint is drawn, the image comes about: the lines turn into the real brick walls (the `aerial-walls` cut-out), then the drone photo fades in around them inside the frame to FULL colour. No wash is left at rest. The hairline and dimension lines fade out with the green lines. Only now does "Scroll to see the job from above" appear.
+5. Scrolling then opens the frame to the whole screen exactly as round 3 does. Scrolling early jumps the opening to its end state. Reduced motion, no script and the 8 second safety net all show the end state: words either side, photo in full colour in the frame.
+
+### B. Other photos in the same first screen, picked with `?hero=`
+
+`?hero=plan` is the default (A above). Two more, each with the same words-first opening, hairline frame and scroll opening. Only the chosen option's media loads.
+
+- `?hero=wall`: one of Luke's ground-level photos of finished face brickwork. After the hairline frame is drawn, the photo is laid inside it a course at a time from the bottom (the round 1 courses move, `[data-courses]` already exists in the CSS and JS for the project page). Choose ONE from `images/hero/`: `hero-shoot-03-tall-wall-evening-sky`, `hero-shoot-01-red-wall-blue-sky`, `hero-shoot-13-red-wall-corner`, `hero-15-hit-and-miss-screen`, `hero-shoot-08-arched-entry-scaffold`. Make a contact sheet of the five first. The photo must hold as a tall crop in the frame AND as a full-screen landscape crop at 1280, 1920 and 2560 once open, with near-upright verticals and little site mess. Say which was chosen and why.
+- `?hero=film`: Luke's footage in the frame. A muted, looping, `playsinline` clip of 6 to 8 seconds cut from one of the landscape 1024x576 clips (numbers 3, 4, 6, 9, 10 in `scratchpad/vid/list.txt`, frames in `scratchpad/vid/sheet.png`), the steadiest one that shows bricks being laid or a wall clearly. H.264 MP4 under 1.5 MB plus a WebP poster, no audio track, metadata stripped. It fades in inside the hairline frame, plays only while on screen, and with reduced motion shows the poster only. These are WhatsApp copies and will be soft at full screen. That is expected in the demo and Luke's originals replace them.
+
+### C. A page that puts the ideas before Luke: `/redesign/options/`
+
+Its own files only: `redesign/options/index.html`, `redesign/options/options.css`, `redesign/options/options.js`, `redesign/options/img/`, `redesign/options/video/`. It links `redesign.css` for the tokens, type, header and footer and does not edit it. `noindex`. Written to Luke from C4 Studios in plain sentences. In order:
+
+1. Two or three sentences on what this is: a first look, nothing is live, he picks what he likes.
+2. The first screen, three ways: the plan, the wall, the footage. Each with a rest still and an opened still (files below), one plain sentence on what happens, and a link that opens it live (`/redesign/?hero=plan` and so on).
+3. Further down the page: SHARP behind the walls (still plus a link to `/redesign/#about`).
+4. Two more ideas, built live on this page:
+   - Drawn and built. The drone photo with a handle to drag. One side shows the traced plan in green lines on the page colour, the other the photo. Works by touch, mouse and keyboard (a real range input). The caption says the plan is traced from the photo.
+   - Footage band. A clip of Luke's footage in a wide band that opens from inset to full width as it comes up the screen, the same move as the crew photo on the home page.
+5. What we need from Luke, as a short list of plain questions (from "Not decided yet" below): his original video and drone files, the brick, maker and supplier for Broome St, Kershaw St, Carnaval, Branksome Gardens and Calypso, the builder and architect on each job, whether finished-home photos exist, and what he means by "white mortex".
+
+Stills for section 2 and 3 are made by the home-page builder at the end of its work and saved as `redesign/options/img/first-screen-plan-rest.jpg`, `-plan-open.jpg`, `-wall-rest.jpg`, `-wall-open.jpg`, `-film-rest.jpg`, `-film-open.jpg` and `sharp-behind-walls.jpg`, each 1600px wide, JPEG quality 80, captured at 1280x800.
+
+### What was built and how it was judged (10 Dec 2026)
+
+Two Opus agents built A and B, and C. Fable judged every still at full size and made one fix batch.
+
+- The opening runs in Caleb's order at 1280 and 390: words together, words part, hairline frame, green lines, brick walls, photo in full colour, then the scroll note. It takes about five seconds. Scrolling at any point jumps it to the end.
+- The wall is `hero-15-hit-and-miss-screen`, Luke's hit and miss wall. The footage on the first screen is from the Alice St, Doubleview folder.
+- Fixed after judging: hairline seams that showed between the wall's courses while they laid, a drop shadow on the stills of the page for Luke, the link to the SHARP section (it landed past it, so the section now has its own id, `sharp-walls`), and the footage band, which repeated the Alice St clip and now uses a Mt Hawthorn CCM drone clip instead.
+- Checked: no console errors and no sideways scroll at 390, 768 and 1280 for all three first screens and at 390 and 1280 for the page for Luke, `npm test` passes, reduced motion and a blocked script show the finished state (the agent's test).
+- Not done: a fresh outside review of round 4. The account's weekly usage was at 80% with six days left, so no third agent was started. Not checked on a real phone. Playwright's browser cannot play the clips, so playback was only seen in installed Chrome by the build agent.
+- Known weak spot: on a portrait tablet (768 wide) the first screen sits small in the middle of the screen. Unchanged from round 3.
+- Luke needs to confirm he is happy for the Alice St and Mt Hawthorn footage to be used, and who filmed it.
+
 ## Round 3, 10 Dec 2026: Caleb's pick, and the two options cut
 
 Caleb's ruling on round 2: "sharp plan is the best idea you've had. but i think 'built' and 'sharp' on either side of the image is the best hero you've made. we can fuse both into the website." He sent a 21st.dev component (`scroll-expansion-hero`) to build it on and asked for Sharp's name in the title. He also sent a screen recording of a layered parallax (a word between the sky and a person cut out in front of it) for the rest of the site, because Luke wants it to be of very high architectural quality.
