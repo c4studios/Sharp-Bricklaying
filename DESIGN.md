@@ -53,9 +53,9 @@ Caleb said yes to a preview for Luke. The branch was pushed and the preview open
 
 - The small script in each page's head did not run, because the site's security header does not allow inline scripts. No `?hero=` option worked. Fixed: it is now `redesign/js/head.js` and `redesign/options/head.js`.
 - The header and footer logos 404ed. Their file names have a plus sign. Fixed: the redesign uses copies with plain names in `redesign/img/`.
-- The Google Fonts stylesheet is refused by the same header, so the preview shows fallback fonts. Not fixed yet. The three font files (82 KB, Google Fonts) need to be put in the repo and declared in `redesign.css`, and that download needs Caleb's yes.
+- The Google Fonts stylesheet is refused by the same header, so the preview showed fallback fonts. Fixed on Caleb's yes: the three latin font files (82 KB, from Google Fonts, SIL Open Font Licence with the licence texts beside them) are in `redesign/fonts/` and declared at the top of `redesign.css`.
 
-The preview is not ready for Luke until the fonts are in. The share link for the branch address lasts 23 hours from when it is made, so make a fresh one on the day the message goes to Luke.
+Re-checked as a new visitor through the share link after the fix: every page 200, no missing files, no console errors, both families loaded. The share link is on the branch address, so it always shows the newest build. Each link lasts 23 hours. The first one runs out at 12:55 pm Perth time on Fri 11 Dec 2026. After that, make a new one with the Vercel connector (`get_access_to_vercel_url` on the branch address).
 
 ## Round 3, 10 Dec 2026: Caleb's pick, and the two options cut
 
