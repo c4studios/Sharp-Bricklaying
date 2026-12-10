@@ -11,22 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&family=Saira+Extra+Condensed:wght@800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/redesign/css/redesign.css">
-  <script>
-    (function () {
-      var d = document.documentElement;
-      d.classList.add("js");
-      /* Which first screen to show: ?hero=plan (the default), ?hero=wall or ?hero=film. Anything else is the plan. */
-      var m = /[?&]hero=([a-z]+)/.exec(location.search), hero = m ? m[1] : "plan";
-      d.setAttribute("data-hero", hero === "wall" || hero === "film" ? hero : "plan");
-      if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("hero-fallback");
-      /* Safety net. After 8 seconds the first screen shows finished whatever happened. If the page script also
-         hasn't finished setting up by then (it adds js-ok), every heading and photo is shown as it stands. */
-      setTimeout(function () {
-        d.classList.add("hero-fallback");
-        if (!d.classList.contains("js-ok")) d.classList.add("no-run");
-      }, 8000);
-    })();
-  </script>
+  <script src="/redesign/js/head.js"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -34,7 +19,7 @@
 <header class="top top--over" data-open="false">
   <div class="wrap top__bar">
     <a class="top__logo" href="/redesign/" aria-label="Sharp Bricklaying home">
-      <img src="/images/Transparent%20logo/SharpBricklaying_Logos_Fill+Dog_Light_Transparent.png" alt="Sharp Bricklaying" width="160" height="128">
+      <img src="/redesign/img/sharp-logo-on-light.png" alt="Sharp Bricklaying" width="160" height="128">
     </a>
     <button class="top__menu" type="button" aria-expanded="false" aria-controls="site-nav"><span aria-hidden="true"></span>Menu</button>
     <nav class="top__nav" id="site-nav" aria-label="Main">
@@ -280,7 +265,7 @@
   <div class="wrap">
     <div class="foot__grid">
       <div class="foot__brand">
-        <img class="foot__logo" src="/images/Bottom%20nav%20menu%20logo/SharpBricklaying_Logos_Fill+Dog_Dark_Transparent(1).png" alt="Sharp Bricklaying" width="160" height="128" loading="lazy">
+        <img class="foot__logo" src="/redesign/img/sharp-logo-on-dark.png" alt="Sharp Bricklaying" width="160" height="128" loading="lazy">
         <img class="foot__badge" src="/images/memberships/mbawa-member-reversed.png" alt="Master Builders Western Australia member" width="140" height="56" loading="lazy">
       </div>
       <div>
