@@ -2,6 +2,39 @@
 
 Started 10 Dec 2026 from Luke Sharp's brief of 6 Dec 2026 (in PRODUCT.md). The demo lives in `redesign/` on branch `claude/sharp-bricklaying-redesign-433d74`. The live site is untouched until Luke approves the new look.
 
+## Round 3, 10 Dec 2026: Caleb's pick, and the two options cut
+
+Caleb's ruling on round 2: "sharp plan is the best idea you've had. but i think 'built' and 'sharp' on either side of the image is the best hero you've made. we can fuse both into the website." He sent a 21st.dev component (`scroll-expansion-hero`) to build it on and asked for Sharp's name in the title. He also sent a screen recording of a layered parallax (a word between the sky and a person cut out in front of it) for the rest of the site, because Luke wants it to be of very high architectural quality.
+
+So the first screen is now one design, and the `?hero=` switch, hit and miss and the round 1 courses screen are gone.
+
+**The first screen.** BUILT and SHARP. sit either side of a tall frame. Inside it the drone plan plays as before: the lines draw in Sharp green, become the real brick walls, and the site shows faintly behind a wash. Scrolling then opens the frame out to the whole screen. The words are pushed off by its edges, the wash lifts and the whole job shows in full colour from above. On a phone the words sit above and below the frame and leave the same way.
+
+The scroll idea is the 21st.dev component's, and its source is named in a comment in `index.html` and `js/redesign.js`. It was written for Next.js with framer-motion, shadcn and Tailwind. This site is plain HTML with no build step, so it was rebuilt in plain CSS and JS instead of installing those. One deliberate change: the original stops the page scrolling and reads the mouse wheel until the picture is open. Ours reads the page's own scroll position, so scrolling, the scroll bar, keyboard and touch all behave normally. The stage stays pinned while the picture opens, which is the only pinned element on the page besides the header, and Caleb asked for this hero by name. With reduced motion the frame stays put with the plan finished.
+
+**SHARP behind the walls.** After the projects, the word SHARP sits in dark green between a sky and Luke's photo of a job's walls at dusk (`hero-shoot-05-walls-at-dusk.jpeg`). The photo's sky was cut away, and the sky behind the word is a gradient sampled row by row from that same sky, so the join can't be seen. As you scroll, the sky and the word move slower than the walls, so the walls rise over the word, and the ground fades into the dark green About section. This is the recording's effect, with Sharp's own wall standing where the person stood. The word measures at least 4.9:1 against the sky at every width checked (390 to 2560). It is hidden from screen readers because the heading below it carries the meaning.
+
+**The crew photo** further down now opens from inset to full width as it comes up the screen, the same move as the first screen at a smaller scale.
+
+**About** is now dark green with cream text (7.7:1 for the body text), so the layered section runs straight into it.
+
+### The outside review of round 3
+
+A fresh reviewer with no build history tried to break it. Changed on its findings:
+
+- The caption under the first screen said the walls "went up the way they were drawn". The plan is a tracing of the photo, not the architect's drawing, so it now says the walls are traced as a plan. A source comment calling the tracing hand-drawn was corrected too.
+- If the page script failed, three headings and a photo stayed hidden for good. The script now marks the page when it has set up, and the safety net in the head shows everything after 8 seconds if that mark is missing. Tested with the script blocked.
+- The stage now uses `dvh`, the height that follows a phone browser's toolbar, so the opened photo still reaches the bottom of the screen when the toolbar hides. Not yet checked on a real phone.
+- The sky showed a faint line just above SHARP, and its top colour had been invented. It is now one smooth curve ending on the photo's own top-row blue.
+- The cut-out kept a sliver of the original sky down its left edge and a pale fringe along its top edges. Both are cleaned, and the photo runs 6% wider than the screen, so the right-hand wall's crop falls off screen.
+- The wash at rest went from 86% to 70%, so the job reads in colour before you scroll.
+- The plan's lines now start drawing at once. Only the change to brick waits for the walls photo.
+- A phone on its side, or any short window, now fits the pinned screen.
+- The crew photo's original tops out at 195 of 255, so it was re-exported with its levels stretched, at a normal quality, and left out of the site-wide grade.
+- The projects wheel no longer re-centres when a phone's toolbar shows or hides.
+
+Kept: the condensed capitals on five headings. The reviewer felt the repetition flattens the order of importance, but Caleb chose them in round 2.
+
 ## Round 2, 10 Dec 2026: why the look changed
 
 Caleb's verdict on round 1: "the hero is okay. experiment with other ideas first tho. this isnt nearly premium enough to match the level of the inspo he showed us".
@@ -13,11 +46,11 @@ Round 1 had moved every section heading into the text face in sentence case, on 
 - Round arrow buttons and thin rules, as in Studio Margin and AERIO.
 - A light, even grade on every photo (`saturate(.88) contrast(.97)`) so Luke's phone and drone photos sit together as a set.
 
-## The first screen: three options, picked with `?hero=`
+## Round 2's first screen options, kept for the record
 
-`/redesign/?hero=plan` (the default), `?hero=screen` and `?hero=courses`. Only the chosen one loads its photos. The two not chosen get cut before rollout.
+Round 2 offered three, picked with `?hero=`. Round 3 fused the first and third and cut the second.
 
-1. **The plan.** One of Sharp's drone photos, taken straight down over a job (from `images/Header Aerial Shots/`, the job isn't named in the caption), was traced by hand into a floor plan (`plan.svg`, 21 wall lines, checked against the photo with an overlay). On load the plan draws itself in Sharp green, line by line. The lines then become the real brick walls cut from the photo, and the rest of the site fades up around them, washed back to the page colour. It shows what Sharp does: the walls go up the way they were drawn. Phones show the main house only, so the walls stay big enough to read.
+1. **The plan.** One of Sharp's drone photos, taken straight down over a job (from `images/Header Aerial Shots/`, the job isn't named in the caption), had its walls traced over the photo as a floor plan by Claude (`plan.svg`, 21 wall lines, checked against the photo with an overlay). It is a tracing of what was built, not the architect's drawing, and the page says so. On load the plan draws itself in Sharp green, line by line. The lines then become the real brick walls cut from the photo, and the rest of the site fades up around them, washed back to the page colour. Phones show the main house only, so the walls stay big enough to read.
 2. **Hit and miss.** Luke's Kershaw St wall (solid to eye height, then hit and miss) fills the screen. On load a pale wall in the page colour covers it. The gaps open first in a hit and miss pattern sized to a WA brick (a 230 mm brick, a gap of half a brick, 86 mm courses), then the remaining bricks clear course by course. "BUILT SHARP." sits on the page under the photo, sized to fill most of the content width. The title was first set on the photo in cream. It measured about 3:1 on average with 30% of the pixels behind it under 3:1, because the pale mortar joints make the photo too varied, so it moved off the photo.
 3. **Courses (round 1).** "Built" and "Sharp." either side of Luke's photo of a lone wall at dusk, laid a course at a time. Kept because Caleb said it was okay.
 
@@ -42,9 +75,10 @@ Display: Saira Extra Condensed 800 and 900, chosen in round 1 against the logo's
 
 | Section | The customer's question | Peer that answers it best | What of Sharp's world carries it |
 |---|---|---|---|
-| First screen | Who is this and is the standard high? | Brunsdon Studio, Perth: one picture, the name, almost nothing else | One of the three options above |
+| First screen | Who is this and is the standard high? | Brunsdon Studio, Perth: one picture, the name, almost nothing else | BUILT SHARP. either side of the drone plan, which opens out to the whole job as you scroll. Under it Luke's line about a higher standard and the two ways in |
 | Recent projects | What have they built, and in what? | Petersen Tegl links each brick to every project laid in it; Studio Margin shows one project large beside a list | A picker wheel of seven projects with a large changing number (01 / 07). The centred project shows large beside it with its brick, maker, supplier and a swatch from its own wall. A link to the full gallery under the wheel |
-| Statement | Are they different from other bricklayers? | Capozzi Building speaks to architects and builders first | Luke's heading "Not just another Perth bricklaying team." set large, his photo of a bricklayer along a red wall, his first three paragraphs |
+| SHARP behind the walls | Do they care how the work looks? | The layered parallax Caleb recorded | The firm's name standing behind its own walls at dusk, with the walls rising over it |
+| Statement | Are they different from other bricklayers? | Capozzi Building speaks to architects and builders first | Luke's heading "Not just another Perth bricklaying team." set large in cream on dark green, his photo of a bricklayer along a red wall, his first three paragraphs |
 | How we work | How do they work with an architect or builder? | AERIO's large photo with one statement under it | Luke's photo of two of the crew going over the drawings, full width. Under it his "We're recommended…" paragraph set large, his lines about supply and conduct on site, and a link to the services page |
 | Close | How do I start? | Cast Studio and Grangewood: phone and email in plain view | Luke's line about consideration before the first brick, then "DISCUSS YOUR PROJECT" as one large link with a round arrow, phone and email |
 
@@ -73,11 +107,12 @@ Unchanged in structure from round 1, restyled to match: the project name large, 
 
 ## The one feature from Sharp's own situation
 
-Sharp can source the bricks as well as lay them (Luke: "we can facilitate material selection, procurement and supply"). So the projects are browsed as a range: each entry names the brick, its maker and its supplier where Luke has said them, beside a swatch from the real wall. The plan option on the first screen adds a second: Sharp's own aerial photo turned into a plan.
+Sharp can source the bricks as well as lay them (Luke: "we can facilitate material selection, procurement and supply"). So the projects are browsed as a range: each entry names the brick, its maker and its supplier where Luke has said them, beside a swatch from the real wall. The first screen adds a second: Sharp's own aerial photo turned into a plan, which then opens out to the real job.
 
 ## Not decided yet
 
-- Which first screen. Caleb picks, then the other two come out.
+- Video. Caleb said Luke has a lot of footage. The 25 clips in the repo are WhatsApp copies, 1024x576 at most, which go soft at full screen. With Luke's original files, a drone pass over the same job could play inside the first screen once it opens out. Until then it stays a still.
+- The drone photo and the dusk photo are 2048px wide, so on a 2560px screen they are enlarged by a quarter. Luke's original files would fix that too.
 - Project pages beyond Elephant, Springs. The other wheel entries link to the current gallery until they have pages.
 - The brick, maker and supplier for Broome St, Kershaw St, Carnaval, Branksome Gardens and Calypso, and the builder and architect for each job. Only Luke knows these.
 - Finished-home photography. Most of Luke's photos are mid-build phone shots. Luke's references use finished, professionally shot homes, and that is the gap code can't close. A C4 Lens shoot of two or three finished homes would close most of it.

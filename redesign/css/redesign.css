@@ -1,4 +1,4 @@
-/* Sharp Bricklaying redesign demo, December 2026, round 2.
+/* Sharp Bricklaying redesign demo, December 2026, round 3.
    Direction and colour sources are in DESIGN.md at the repo root. */
 
 :root {
@@ -8,12 +8,10 @@
   --ink-deep: #12301F;
   --text: #1A221D;
   --muted: #565B53;
-  --quiet: #737970;       /* large type only */
   --line: rgba(27, 67, 50, 0.2);
   --brick: #784E47;       /* Cottage Red, sampled from Luke's photo of the Elephant wall */
   --on-brick: #F5ECE8;
   --on-ink: #EFEBE3;
-  --cream: #F4EFE7;
 
   --display: "Saira Extra Condensed", "Arial Narrow", sans-serif;
   --body: "Schibsted Grotesk", "Segoe UI", sans-serif;
@@ -61,7 +59,8 @@ html { scrollbar-color: var(--ink) var(--ground-deep); }
 .mega { font-size: clamp(3.2rem, 12.6vw, 13.6rem); line-height: 0.8; }
 
 /* Photos: one gentle grade across Luke's phone and drone photos so they sit together as a set. */
-.ph, .entry__photo img, .about__fig img, .process__band img, .build__fig img, .screen__img, .plates img, .proj-open__face img, .open__photo img {
+/* The crew photo is left out: it was re-graded on export instead (its original tops out at 195 of 255). */
+.entry__photo img, .about__fig img, .plates img, .proj-open__face img {
   filter: saturate(0.88) contrast(0.97);
 }
 
@@ -122,111 +121,113 @@ html { scrollbar-color: var(--ink) var(--ground-deep); }
   .top[data-open="true"] .top__nav .btn { margin-top: 20px; justify-content: center; }
 }
 
-/* ---------------- First screens (three options for the demo) ---------------- */
-.hero-opt { display: none; }
-html[data-hero="plan"] .hero-opt--plan,
-html[data-hero="screen"] .hero-opt--screen,
-html[data-hero="courses"] .hero-opt--courses,
-html:not([data-hero]) .hero-opt--plan { display: block; }
-
-/* Option 1: the plan. */
-.plan { padding-bottom: clamp(48px, 7vw, 104px); }
-.plan__top { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px 48px; flex-wrap: wrap; }
-.plan__title { font-size: clamp(4.1rem, 8.8vw, 10.4rem); line-height: 0.8; white-space: nowrap; }
-.plan__side { display: grid; justify-items: start; gap: 16px; max-width: 34ch; padding-bottom: 0.2em; }
-.plan__lede { margin: 0; font-size: clamp(1.05rem, 1.3vw, 1.2rem); line-height: 1.45; }
-.plan__fig { margin-top: clamp(14px, 2vw, 28px); margin-bottom: 0; }
-.plan__frame { position: relative; width: 100%; aspect-ratio: 1640 / 760; overflow: hidden; }
-.plan__sheet { position: absolute; inset: 0; }
-.plan__sheet img, .plan__lines { position: absolute; inset: 0; width: 100%; height: 100%; }
-.plan__site {
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 7%, #000 93%, transparent), linear-gradient(transparent, #000 9%, #000 91%, transparent);
-  -webkit-mask-composite: source-in; mask-composite: intersect;
+/* ---------------- First screen: Built | the plan | Sharp., opening up as you scroll ---------------- */
+/* After the 21st.dev scroll-expansion-hero. The base layout below is also what shows with reduced motion or
+   without the script: the two words either side of the picture, with the plan finished inside it.
+   With the script, .is-live pins the stage while the picture grows to fill the screen (js/redesign.js). */
+.top--over { position: absolute; left: 0; right: 0; top: 0; }
+.xh {
+  /* Capped so the words and picture together span about the header's 1440px column on big screens. */
+  --w0: clamp(240px, 28vw, 520px);
+  --h0: max(280px, min(calc(var(--w0) * 1.3), calc(100svh - var(--top-h) - 120px)));
+  --gap: clamp(14px, 1.8vw, 28px);
+  position: relative;
 }
-.plan__cap { margin-top: 14px; font-size: 0.92rem; color: var(--muted); }
-/* The finished plan, which is also what shows without the script or with reduced motion:
-   real brick walls on the washed-back site, with the dimension lines. The drawn lines are gone. */
-.plan__dims { opacity: 0.5; transition: opacity 0.8s var(--ease); }
-.plan__walls-drawn { opacity: 0; }
-.plan__walls { transition: opacity 0.9s var(--ease); }
-.plan__site { transition: opacity 1.6s var(--ease); }
-.plan__walls-drawn path { transition: stroke-dashoffset 0.8s cubic-bezier(0.65, 0, 0.35, 1); }
-/* With the script, it plays: the walls are drawn in Sharp green, become brick, then the site comes up around them. */
-.js .plan__fig .plan__site, .js .plan__fig .plan__walls, .js .plan__fig .plan__dims { opacity: 0; }
-.js .plan__fig.is-drawing .plan__walls-drawn { opacity: 1; }
-.js .plan__fig.is-drawing .plan__dims { opacity: 0.5; }
-.js .plan__fig.is-built .plan__walls { opacity: 1; }
-.js .plan__fig.is-built .plan__walls-drawn { opacity: 0; transition: opacity 1s var(--ease); }
-.js .plan__fig.is-sited .plan__site { opacity: 1; }
-.hero-fallback .plan__fig .plan__walls, .hero-fallback .plan__fig .plan__site { opacity: 1 !important; }
-.hero-fallback .plan__fig .plan__dims { opacity: 0.5 !important; }
-.hero-fallback .plan__fig .plan__walls-drawn { opacity: 0 !important; }
-
-@media (max-width: 759px) {
-  .plan__title { font-size: 20vw; }
-  .plan__side { max-width: none; }
-  /* On a phone the plan crops to the main house, so the walls stay big enough to read. */
-  .plan__frame { aspect-ratio: 800 / 700; }
-  .plan__sheet { inset: auto; left: -45%; top: -7.14%; width: 205%; aspect-ratio: 1640 / 760; }
-  .plan__dims { display: none; }
+.xh__stage {
+  /* dvh follows the phone browser's toolbar, so the opened photo still reaches the bottom when the toolbar hides. */
+  position: relative; height: 100svh; height: 100dvh; min-height: 560px; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: var(--top-h) minmax(0, 1fr) auto;
+  padding-bottom: 22px;
 }
+.xh__title, .xh__media { grid-row: 2; grid-column: 1; align-self: center; }
+.xh__title {
+  display: grid; grid-template-columns: minmax(0, 1fr) var(--w0) minmax(0, 1fr); column-gap: var(--gap); align-items: center;
+  margin: 0; position: relative; z-index: 3; pointer-events: none;
+}
+.xh__w { font-size: clamp(4.6rem, 12.4vw, 14rem); line-height: 0.8; white-space: nowrap; will-change: transform; }
+.xh__w--l { grid-column: 1; grid-row: 1; justify-self: end; }
+.xh__w--r { grid-column: 3; grid-row: 1; justify-self: start; }
+.xh__slot { grid-column: 2; grid-row: 1; width: var(--w0); height: var(--h0); }
+.xh__media { justify-self: center; width: var(--w0); height: var(--h0); margin: 0; position: relative; overflow: hidden; background: var(--ground-deep); }
+/* The sheet is the whole drone photo; in a tall frame it covers by height, centred on the main house. */
+.xh__sheet { position: absolute; left: 50%; top: 0; height: 100%; aspect-ratio: 2048 / 1152; transform: translateX(-44%); }
+.xh__sheet > img, .xh__sheet > svg, .xh__washwrap { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; }
+.xh__site { filter: saturate(0.9) contrast(0.98); }
+.xh__wash { position: absolute; inset: 0; background: var(--ground-deep); opacity: 0.7; }
+.xh__dims path { vector-effect: non-scaling-stroke; }
+.xh__note { grid-row: 3; grid-column: 1; margin: 0; padding: 0 max(var(--gutter), calc((100% - var(--max)) / 2 + var(--gutter))); font-size: 0.95rem; color: var(--muted); will-change: transform, opacity; }
+.xh__note--l { justify-self: start; }
+.xh__note--r { justify-self: end; }
 
-/* Option 2: hit and miss. */
-.screen { position: relative; }
-/* The title sits on the page under the photo: the brick's pale joints are too varied for type laid over it. */
-.screen { --title: clamp(4.4rem, 14.5vw, 15rem); }
-.screen__stage { position: relative; height: calc(100svh - var(--top-h) - var(--title) * 0.8 - 44px); min-height: 400px; max-height: 1000px; overflow: hidden; background: var(--ground-deep); }
-.screen__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 34%; }
-.screen__bond { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
-.screen__bond i { position: absolute; background: var(--ground); transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1); }
-.screen__bond i.h { transform-origin: 50% 0; box-shadow: inset 0 0 0 1px rgba(27, 67, 50, 0.09); }
-.screen__bond.is-miss i.m { transform: scaleX(0); }
-.screen__bond.is-hit i.h { transform: scaleY(0); }
-.js .screen__stage:not(.is-ready)::before { content: ""; position: absolute; inset: 0; z-index: 3; background: var(--ground); }
-.hero-fallback .screen__stage::before { display: none; }
-.screen__foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px 48px; flex-wrap: wrap; padding-top: 18px; padding-bottom: 22px; overflow: hidden; }
-.screen__title { font-size: var(--title); line-height: 0.8; white-space: nowrap; margin-left: -0.03em; transition: transform 1.1s var(--ease), opacity 1.1s var(--ease); }
-.js .screen:not(.is-open) .screen__title { transform: translateY(40%); opacity: 0; }
-.hero-fallback .screen .screen__title { transform: none !important; opacity: 1 !important; }
-.screen__side { display: grid; justify-items: start; gap: 14px; max-width: 34ch; padding-bottom: 0.15em; }
-.screen__lede { margin: 0; font-size: clamp(1.02rem, 1.25vw, 1.18rem); line-height: 1.45; }
+/* The plan finished, which is also what shows without the script or with reduced motion:
+   brick walls on the washed-back site, with the dimension lines. */
+.xh__dims { opacity: 0.5; transition: opacity 0.8s var(--ease); }
+.xh__drawn { opacity: 0; }
+.xh__walls { transition: opacity 0.9s var(--ease); }
+.xh__wash { transition: opacity 1.6s var(--ease); }
+.xh__drawn path { transition: stroke-dashoffset 0.8s cubic-bezier(0.65, 0, 0.35, 1); }
+/* With the script it plays: the walls are drawn in Sharp green, become brick, then the site shows faintly around them. */
+.js .xh__media .xh__walls, .js .xh__media .xh__dims { opacity: 0; }
+.js .xh__media .xh__wash { opacity: 1; }
+.js .xh__media.is-drawing .xh__drawn { opacity: 1; }
+.js .xh__media.is-drawing .xh__dims { opacity: 0.5; }
+.js .xh__media.is-built .xh__walls { opacity: 1; }
+.js .xh__media.is-built .xh__drawn { opacity: 0; transition: opacity 1s var(--ease); }
+.js .xh__media.is-sited .xh__wash { opacity: 0.7; }
+.hero-fallback .xh__media .xh__walls { opacity: 1 !important; }
+.hero-fallback .xh__media .xh__wash { opacity: 0.7 !important; }
+.hero-fallback .xh__media .xh__dims { opacity: 0.5 !important; }
+.hero-fallback .xh__media .xh__drawn { opacity: 0 !important; }
+
+/* Live: the stage pins while the section scrolls past, and the script sizes the picture from the scroll. */
+.xh.is-live { height: 270svh; }
+.xh.is-live .xh__stage { position: sticky; top: 0; min-height: 0; }
+/* Stretch, not centre: a centred absolute box with nothing in flow shrinks to nothing. */
+.xh.is-live .xh__media { position: absolute; left: 0; top: 0; width: 100%; height: 100%; grid-row: auto; justify-self: stretch; align-self: stretch; z-index: 1; }
+.xh.is-live .xh__sheet { left: 0; top: 0; width: 2048px; height: 1152px; aspect-ratio: auto; transform-origin: 0 0; will-change: transform; }
 
 @media (max-width: 759px) {
-  .screen__stage { height: auto; min-height: 0; aspect-ratio: 4 / 5; }
-  .screen { --title: 20vw; }
-  .screen__img { object-position: 50% 40%; }
-  .screen__side { max-width: none; }
+  .xh {
+    --w0: calc(100vw - 2 * var(--gutter));
+    --h0: max(260px, calc(100svh - var(--top-h) - 52vw - 64px));
+    --gap: 10px;
+  }
+  .xh__title { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto var(--h0) auto; row-gap: var(--gap); padding: 0 var(--gutter); }
+  .xh__w { font-size: 26vw; }
+  .xh__w--l { grid-column: 1; grid-row: 1; justify-self: start; }
+  .xh__w--r { grid-column: 1; grid-row: 3; justify-self: end; }
+  .xh__slot { grid-column: 1; grid-row: 2; width: 100%; }
+  .xh__sheet { transform: translateX(-40%); }
+  .xh__note--r { display: none; }
+  .xh__note--l { justify-self: center; }
+  .xh.is-live { height: 230svh; }
+}
+/* A tablet held upright has height to spare: a wider, taller picture between the words. */
+@media (min-width: 760px) and (max-aspect-ratio: 4 / 5) {
+  .xh { --w0: 34vw; --h0: min(calc(var(--w0) * 1.55), calc(100svh - var(--top-h) - 200px)); }
+  .xh__w { font-size: 11.4vw; }
+}
+/* A phone on its side, or any short window: the pinned screen has to fit, so the picture gives up height. */
+@media (min-width: 760px) and (max-height: 600px) {
+  .xh { --h0: max(150px, calc(100svh - var(--top-h) - 76px)); }
+  .xh__w { font-size: min(12.4vw, 30svh); }
 }
 
-/* Option 3: the first version, kept as it was. */
-.open { padding-top: clamp(8px, 2vw, 24px); padding-bottom: clamp(40px, 6vw, 72px); }
-.open__stage {
-  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center;
-  column-gap: clamp(12px, 1.6vw, 24px);
+/* Under the first screen: the caption for the drone photo, the line about Sharp, and the two ways in. */
+.intro { padding-top: clamp(36px, 5vw, 72px); }
+.intro__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; align-items: end; }
+.intro__cap { grid-column: 1 / span 3; margin: 0; font-size: 0.92rem; color: var(--muted); max-width: 30ch; }
+.intro__lede { grid-column: 4 / span 6; margin: 0; font-size: clamp(1.35rem, 2.4vw, 2.2rem); line-height: 1.28; color: var(--ink); max-width: 26ch; }
+.intro__acts { grid-column: 10 / span 3; display: flex; flex-direction: column; gap: 10px; }
+.intro__acts .btn { justify-content: space-between; }
+@media (max-width: 899px) {
+  .intro__cap, .intro__lede, .intro__acts { grid-column: 1 / -1; }
+  .intro__lede { order: -1; }
+  .intro__acts { flex-direction: row; flex-wrap: wrap; }
+  .intro__acts .btn { flex: 1 1 220px; justify-content: center; }
 }
-.open__word { font-size: clamp(5rem, 12.4vw, 11.2rem); line-height: 0.8; white-space: nowrap; }
-.open__word--l { justify-self: end; }
-.open__word--r { justify-self: start; }
-.open__photo { position: relative; width: clamp(230px, 31vw, 450px); aspect-ratio: 4 / 5; overflow: hidden; background: var(--ground-deep); }
-@media (min-width: 900px) { .open__phone-only { display: none; } }
-.open__photo img { width: 100%; height: 100%; object-fit: cover; }
-.open__foot {
-  margin-top: clamp(28px, 4vw, 48px); padding-top: 22px; border-top: 1px solid var(--line);
-  display: flex; justify-content: space-between; align-items: center; gap: 24px 40px; flex-wrap: wrap;
-}
-.open__lede { margin: 0; max-width: 34ch; font-size: clamp(1.125rem, 1.6vw, 1.375rem); line-height: 1.4; color: var(--text); }
-.open__acts { display: flex; gap: 12px; flex-wrap: wrap; }
-@media (max-width: 759px) {
-  .open__stage { grid-template-columns: 1fr; justify-items: stretch; row-gap: 0; }
-  .open__word { font-size: 29vw; }
-  .open__word--l { justify-self: start; margin-bottom: 0.12em; }
-  .open__word--r { justify-self: end; margin-top: 0.14em; }
-  .open__photo { width: 100%; aspect-ratio: 7 / 6; }
-  .open__foot { margin-top: 18px; padding-top: 16px; }
-  .open__acts { width: 100%; }
-  .open__acts .btn { flex: 1 1 100%; justify-content: center; }
-}
-/* Courses: covers in the ground colour taken away one course at a time, bottom first, alternating ends. */
+
+/* Courses (the project page's first photo): covers in the ground colour taken away one course at a time, bottom first, alternating ends. */
 .courses { position: absolute; inset: 0; display: flex; flex-direction: column; pointer-events: none; }
 .courses i { flex: 1; background: var(--ground); transform-origin: right center; transition: transform 0.55s var(--ease); }
 .courses i:nth-child(odd) { transform-origin: left center; }
@@ -241,12 +242,14 @@ html:not([data-hero]) .hero-opt--plan { display: block; }
 .js [data-reveal] { overflow: hidden; }
 .js [data-reveal] img { clip-path: inset(100% 0 0 0); transform: scale(1.08); transition: clip-path 1.2s cubic-bezier(0.65, 0, 0.35, 1), transform 1.6s var(--ease); }
 .js [data-reveal].is-in img { clip-path: inset(0 0 0 0); transform: none; }
+/* The head script adds .no-run if the page script hasn't set up these reveals within 8 seconds. */
+.no-run [data-rise], .no-run [data-reveal] img { transform: none !important; opacity: 1 !important; clip-path: none !important; }
 @media (prefers-reduced-motion: reduce) {
   .js [data-rise], .js [data-reveal] img { transform: none !important; opacity: 1 !important; clip-path: none !important; transition: none !important; }
 }
 
 /* ---------------- Recent projects ---------------- */
-.work { padding: clamp(72px, 11vw, 168px) 0 clamp(80px, 11vw, 160px); }
+.work { padding: clamp(72px, 9vw, 140px) 0 clamp(80px, 11vw, 160px); }
 .work__title { white-space: nowrap; font-size: clamp(3.4rem, 17vw, 15.4rem); margin: 0 0 clamp(28px, 4vw, 56px); margin-left: -0.04em; }
 .work__grid { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(24px, 4vw, 72px); align-items: start; }
 .work__count { display: flex; align-items: baseline; gap: 10px; margin: 0 0 8px; font-family: var(--display); font-weight: 900; font-size: clamp(4.4rem, 8vw, 8.4rem); line-height: 0.8; color: var(--ink); }
@@ -314,21 +317,77 @@ html:not([data-hero]) .hero-opt--plan { display: block; }
   .entry__body { grid-template-columns: minmax(0, 1fr); }
 }
 
+/* ---------------- Layered depth: SHARP between the dusk sky and Luke's walls ---------------- */
+/* After the Osmo layered parallax Caleb recorded. The walls photo (sky cut away) sits at the bottom of the scene;
+   the sky is a gradient sampled from that photo's own sky, row by row (cutout.py in the round 3 notes).
+   --wh is the walls photo's height; the gradient's stops are measured up from the photo's bottom edge. */
+.depth {
+  /* A little wider than the screen, so the right-hand wall's crop at the photo's top edge falls off screen. */
+  --ww: 106vw; --wl: -2vw; --wh: calc(var(--ww) * 0.667);
+  position: relative; height: max(124svh, calc(var(--wh) + 30svh)); overflow: hidden; background: var(--ink-deep);
+}
+.depth__sky, .depth__word, .depth__walls, .depth__ground { position: absolute; }
+.depth__sky {
+  left: 0; right: 0; bottom: 0; height: calc(var(--wh) + 110svh);
+  /* Up to the pier top: rows sampled every 40px of the photo's own sky (the row at 340px caught the steel beam
+     and is left out). Above that the photo's sky was cut away entirely, so the colour only has to agree at the
+     wall edges: it runs from the sampled lavender to the photo's top-row blue on one curve that starts and ends
+     flat. The photo's own sky changes fastest at its top row, and copying that slope left a visible line. */
+  background: linear-gradient(to top,
+    rgb(192, 190, 191) 0,
+    rgb(192, 190, 191) calc(var(--wh) * 0.546),
+    rgb(200, 192, 199) calc(var(--wh) * 0.605),
+    rgb(201, 193, 205) calc(var(--wh) * 0.663),
+    rgb(198, 192, 208) calc(var(--wh) * 0.722),
+    rgb(202, 202, 222) calc(var(--wh) * 0.780),
+    rgb(201, 202, 222) calc(var(--wh) * 0.837),
+    rgb(198, 199, 221) calc(var(--wh) * 0.894),
+    rgb(190, 193, 219) calc(var(--wh) * 0.951),
+    rgb(179, 185, 217) calc(var(--wh) * 1.008),
+    rgb(165, 175, 214) calc(var(--wh) * 1.065),
+    rgb(151, 164, 210) calc(var(--wh) * 1.122),
+    rgb(140, 156, 208) calc(var(--wh) * 1.179),
+    rgb(132, 150, 206) calc(var(--wh) * 1.236),
+    rgb(129, 147, 205) calc(var(--wh) * 1.293),
+    rgb(128, 147, 205) calc(var(--wh) * 1.350));
+  will-change: transform;
+}
+/* The word's foot tucks just behind the top of the pier at the centre of the photo. */
+.depth__word {
+  left: 0; width: 90%; text-align: center; bottom: calc(var(--wh) * 0.8);
+  font-size: clamp(6rem, 25vw, 34rem); line-height: 0.8; color: var(--ink-deep); will-change: transform;
+}
+.depth__walls { left: var(--wl); bottom: 0; width: var(--ww); height: var(--wh); max-width: none; }
+.depth__ground { left: 0; right: 0; bottom: 0; height: calc(var(--wh) * 0.42); background: linear-gradient(rgba(18, 48, 31, 0), rgba(18, 48, 31, 0.86) 62%, var(--ink-deep)); }
+/* Upright tablet: crop in towards the pier so the photo, not the sky, fills the screen. */
+@media (min-width: 760px) and (max-aspect-ratio: 4 / 5) {
+  .depth { --ww: 150vw; --wl: -22vw; height: max(100svh, calc(var(--wh) + 30svh)); }
+}
+@media (max-width: 759px) {
+  /* On a phone the photo is cropped to the centre pier, and the word sits higher so the pier doesn't hide it. */
+  .depth { --ww: 190vw; --wl: -36vw; height: max(96svh, calc(var(--wh) + 40svh)); }
+  .depth__word { width: 100%; font-size: 30vw; bottom: calc(var(--wh) * 0.835); }
+}
+
 /* ---------------- About ---------------- */
-.about { padding: clamp(80px, 11vw, 160px) 0; border-top: 1px solid var(--line); }
-.about__title { font-size: clamp(3rem, 7.4vw, 8.4rem); line-height: 0.82; max-width: 17ch; margin: 0 0 clamp(40px, 5vw, 80px); }
+.about { padding: clamp(24px, 4vw, 64px) 0 clamp(80px, 11vw, 160px); background: var(--ink-deep); color: var(--on-ink); }
+.about :focus-visible { outline-color: var(--on-ink); }
+.about__title { font-size: clamp(3rem, 7.4vw, 8.4rem); line-height: 0.82; max-width: 17ch; margin: 0 0 clamp(40px, 5vw, 80px); color: var(--on-ink); }
 .about__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px 24px; align-items: end; }
 .about__fig { grid-column: 1 / span 7; margin: 0; }
 .about__fig img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
 .about__body { grid-column: 9 / span 4; }
-.about__body p { margin: 0 0 1.1em; color: var(--muted); }
+.about__body p { margin: 0 0 1.1em; color: rgba(239, 235, 227, 0.78); }
 .about__body p:last-child { margin-bottom: 0; }
-.about__body .about__lead { font-size: clamp(1.15rem, 1.5vw, 1.35rem); line-height: 1.45; color: var(--ink); }
+.about__body .about__lead { font-size: clamp(1.15rem, 1.5vw, 1.35rem); line-height: 1.45; color: var(--on-ink); }
 @media (max-width: 899px) { .about__fig, .about__body { grid-column: 1 / -1; } }
 
 /* ---------------- How a job runs ---------------- */
-.process__band { margin: 0; }
+.process { padding-top: clamp(64px, 8vw, 120px); }
+.process__band { margin: 0; overflow: hidden; }
 .process__band img { width: 100%; aspect-ratio: 2 / 1; max-height: 86vh; object-fit: cover; object-position: 50% 30%; }
+/* The crew photo opens out to the full width as it comes up the screen, the same move as the first screen. */
+.js .process__band[data-open] img { clip-path: inset(0 var(--in, 0%)); transform: scale(var(--sc, 1)); will-change: clip-path, transform; }
 .process__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 32px 24px; padding-top: clamp(48px, 6vw, 96px); padding-bottom: clamp(80px, 11vw, 160px); }
 .process__lead { grid-column: 1 / span 7; margin: 0; font-size: clamp(1.45rem, 2.5vw, 2.35rem); line-height: 1.28; color: var(--ink); max-width: 30ch; }
 .process__more { grid-column: 9 / span 4; align-self: end; color: var(--muted); }

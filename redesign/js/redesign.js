@@ -1,10 +1,22 @@
-// Sharp Bricklaying redesign demo, December 2026, round 2. No dependencies.
+// Sharp Bricklaying redesign demo, December 2026, round 3. No dependencies.
 (function () {
   "use strict";
   var root = document.documentElement;
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var hero = root.getAttribute("data-hero"); // only the home page has one
   var later = function (fn, ms) { return setTimeout(fn, ms); };
+  var clamp = function (v, a, b) { return v < a ? a : v > b ? b : v; };
+  var lerp = function (a, b, t) { return a + (b - a) * t; };
+  var smooth = function (a, b, v) { var t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+
+  // Everything that follows the scroll shares one frame loop.
+  var onScroll = [], onResize = [], queued = false;
+  var queue = function () {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(function () { queued = false; onScroll.forEach(function (fn) { fn(); }); });
+  };
+  window.addEventListener("scroll", queue, { passive: true });
+  window.addEventListener("resize", function () { onResize.forEach(function (fn) { fn(); }); queue(); });
 
   // Mobile menu
   var top = document.querySelector(".top");
@@ -33,11 +45,31 @@
     later(go, 4000);
   }
 
-  // ---------- First screen, the plan: lines drawn, then the brick walls, then the site around them ----------
-  if (hero === "plan") (function () {
-    var fig = document.querySelector(".plan__fig");
-    if (!fig || reduce) { root.classList.add("hero-fallback"); return; }
-    var paths = Array.prototype.slice.call(fig.querySelectorAll(".plan__walls-drawn path"));
+  // ---------- First screen: Built | the plan | Sharp. ----------
+  // The scroll-expansion idea is from the 21st.dev "scroll-expansion-hero" component (ScrollExpandMedia). Here it
+  // reads the page's own scroll position instead of capturing the wheel, so nothing about scrolling changes.
+  (function () {
+    var section = document.querySelector(".xh");
+    if (!section) return;
+    var stage = section.querySelector(".xh__stage");
+    var media = section.querySelector(".xh__media");
+    var sheet = media.querySelector(".xh__sheet");
+    var washwrap = media.querySelector(".xh__washwrap");
+    var lines = media.querySelector(".xh__lines");
+    var walls = media.querySelector(".xh__walls");
+    var slot = section.querySelector(".xh__slot");
+    var wordL = section.querySelector(".xh__w--l"), wordR = section.querySelector(".xh__w--r");
+    var notes = section.querySelectorAll(".xh__note");
+    if (reduce) { root.classList.add("hero-fallback"); return; } // stays as laid out, plan finished
+
+    // 1. On load the plan draws itself in Sharp green, the lines become the brick walls, the site shows faintly.
+    var paths = Array.prototype.slice.call(media.querySelectorAll(".xh__drawn path"));
+    var finished = false;
+    var finish = function () {
+      if (finished) return;
+      finished = true;
+      media.classList.add("is-drawing", "is-built", "is-sited");
+    };
     paths.forEach(function (p, i) {
       // Hide each line without animating the hiding, then let the drawing animate.
       var len = Math.ceil(p.getTotalLength()) + 10;
@@ -48,67 +80,104 @@
       p.style.transition = "";
       p.style.transitionDelay = (i * 75) + "ms";
     });
-    var walls = fig.querySelector(".plan__walls");
+    // The lines need nothing to load, so they start at once. They turn into brick once they're drawn
+    // and the walls photo has arrived, whichever comes later.
+    var t0 = Date.now(), drawn = 800 + paths.length * 75;
+    requestAnimationFrame(function () {
+      if (finished) return;
+      media.classList.add("is-drawing");
+      requestAnimationFrame(function () { paths.forEach(function (p) { p.style.strokeDashoffset = "0"; }); });
+    });
     whenLoaded(walls, function () {
-      requestAnimationFrame(function () {
-        fig.classList.add("is-drawing");
-        requestAnimationFrame(function () {
-          paths.forEach(function (p) { p.style.strokeDashoffset = "0"; });
-        });
-      });
-      var drawn = 800 + paths.length * 75;
-      later(function () { fig.classList.add("is-built"); }, drawn + 250);
-      later(function () { fig.classList.add("is-sited"); }, drawn + 1050);
+      if (finished) return;
+      var wait = Math.max(0, drawn + 250 - (Date.now() - t0));
+      later(function () { media.classList.add("is-built"); }, wait);
+      later(function () { media.classList.add("is-sited"); finished = true; }, wait + 800);
     });
-  })();
 
-  // ---------- First screen, hit and miss: a pale wall opens into a hit and miss bond, then clears ----------
-  if (hero === "screen") (function () {
-    var stage = document.querySelector(".screen__stage");
-    if (!stage) return;
-    var img = stage.querySelector(".screen__img");
-    if (img) img.loading = "eager";
-    var section = stage.closest(".screen");
-    if (reduce) { stage.classList.add("is-ready"); section.classList.add("is-open"); return; }
-    var bond = stage.querySelector(".screen__bond");
-    var W = stage.clientWidth, H = stage.clientHeight;
-    // Proportions of a WA standard brick laid hit and miss: a 230 mm brick, a gap about half a brick, 86 mm courses.
-    var per = W >= 1100 ? 9 : W >= 700 ? 6 : 4;          // bricks across
-    var unit = W / (per * 1.5);                           // one brick is 1 unit, its gap half a unit
-    var brick = unit, gap = unit * 0.5, course = unit * 86 / 230;
-    var rows = Math.ceil(H / course) + 1;
-    var frag = document.createDocumentFragment();
-    for (var r = 0; r < rows; r++) {
-      var y = H - (r + 1) * course;                       // laid from the bottom course up
-      var x = r % 2 ? -(brick + gap) / 2 : 0;
-      var k = 0;
-      while (x < W) {
-        var isBrick = k % 2 === 0;
-        var w = isBrick ? brick : gap;
-        var c = document.createElement("i");
-        c.className = isBrick ? "h" : "m";
-        // Whole pixels with a pixel of overlap, so no hairline of the photo shows between pieces.
-        c.style.left = Math.floor(x) + "px"; c.style.top = Math.floor(y) + "px";
-        c.style.width = (Math.ceil(w) + 1) + "px"; c.style.height = (Math.ceil(course) + 1) + "px";
-        c.style.transitionDelay = isBrick ? (r * 45 + (k % 4) * 20) + "ms" : (r * 28 + Math.random() * 120) + "ms";
-        frag.appendChild(c);
-        x += w; k++;
-      }
+    // 2. As the page scrolls, the picture grows from the gap between the words to the whole screen.
+    section.classList.add("is-live");
+    var R, vw, vh, phone, mqPhone = window.matchMedia("(max-width: 759px)"); // the same breakpoint as the CSS
+    var F0 = { x: 900, y: 576 };  // in the drone photo's pixels: the main house, centred while the frame is small
+    var F1 = { x: 1024, y: 576 }; // the photo's centre, once the picture fills the screen
+    function measure() {
+      vw = stage.clientWidth; vh = stage.clientHeight;
+      var s = stage.getBoundingClientRect(), r = slot.getBoundingClientRect();
+      R = { x: r.left - s.left, y: r.top - s.top, w: r.width, h: r.height };
+      phone = mqPhone.matches;
     }
-    bond.appendChild(frag);
-    stage.classList.add("is-ready");
-    whenLoaded(img, function () {
-      later(function () { bond.classList.add("is-miss"); }, 350);
-      later(function () { bond.classList.add("is-hit"); }, 350 + 600 + rows * 28 + 650);
-      later(function () { section.classList.add("is-open"); }, 350 + 600 + rows * 28 + 650 + 350);
-      later(function () { bond.remove(); }, 350 + 600 + rows * 28 + 650 + rows * 45 + 1400);
-    });
+    function paint() {
+      var run = section.offsetHeight - vh;
+      var p = clamp(-section.getBoundingClientRect().top / (run * 0.78), 0, 1); // the rest of the run holds it open
+      var e = smooth(0, 1, p);
+      var w = lerp(R.w, vw, e), h = lerp(R.h, vh, e);
+      var cx = lerp(R.x + R.w / 2, vw / 2, e), cy = lerp(R.y + R.h / 2, vh / 2, e);
+      var L = cx - w / 2, T = cy - h / 2;
+      media.style.clipPath = "inset(" + T.toFixed(1) + "px " + (vw - L - w).toFixed(1) + "px " + (vh - T - h).toFixed(1) + "px " + L.toFixed(1) + "px)";
+      // The photo always covers the frame, zooming out a little and drifting from the house to the whole site.
+      var s = lerp(Math.max(R.w / 2048, R.h / 1152), Math.max(vw / 2048, vh / 1152), e);
+      var tx = clamp(cx - lerp(F0.x, F1.x, e) * s, L + w - 2048 * s, L);
+      var ty = clamp(cy - lerp(F0.y, F1.y, e) * s, T + h - 1152 * s, T);
+      sheet.style.transform = "translate(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px) scale(" + s.toFixed(4) + ")";
+      // The words are pushed out by the edges of the picture and carry on off the screen.
+      if (phone) {
+        var dx = e * vw;
+        wordL.style.transform = "translate(" + (-dx).toFixed(1) + "px," + (T - R.y).toFixed(1) + "px)";
+        wordR.style.transform = "translate(" + dx.toFixed(1) + "px," + (T + h - R.y - R.h).toFixed(1) + "px)";
+      } else {
+        var push = (w - R.w) / 2 + e * 0.1 * vw, dy = cy - (R.y + R.h / 2);
+        wordL.style.transform = "translate(" + (-push).toFixed(1) + "px," + dy.toFixed(1) + "px)";
+        wordR.style.transform = "translate(" + push.toFixed(1) + "px," + dy.toFixed(1) + "px)";
+      }
+      var n = 1 - smooth(0, 0.15, e);
+      notes.forEach(function (el, i) {
+        el.style.opacity = n.toFixed(3);
+        el.style.transform = "translateX(" + ((i ? 1 : -1) * e * 20) + "vw)";
+      });
+      // The drawn lines go first, then the wash lifts so the site comes up in full colour.
+      lines.style.opacity = (1 - smooth(0.02, 0.3, e)).toFixed(3);
+      washwrap.style.opacity = (1 - smooth(0.1, 0.75, e)).toFixed(3);
+      if (e > 0.06) finish();
+    }
+    measure();
+    paint();
+    onResize.push(measure);
+    onScroll.push(paint);
   })();
 
-  // ---------- A photo laid a course at a time (the first home screen, and the project page) ----------
+  // ---------- Layered depth: the sky and the word move slower than the walls, so the walls rise over the word ----------
+  (function () {
+    var scene = document.querySelector(".depth");
+    if (!scene || reduce) return;
+    var sky = scene.querySelector(".depth__sky"), word = scene.querySelector(".depth__word");
+    function paint() {
+      var r = scene.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > window.innerHeight + 100) return;
+      var y = -r.top; // 0 when the top of the scene meets the top of the screen
+      sky.style.transform = "translate3d(0," + (y * 0.55).toFixed(1) + "px,0)";
+      word.style.transform = "translate3d(0," + (y * 0.38).toFixed(1) + "px,0)";
+    }
+    paint();
+    onScroll.push(paint);
+  })();
+
+  // ---------- The crew photo opens out to the full width as it comes up the screen ----------
+  document.querySelectorAll("[data-open]").forEach(function (band) {
+    var img = band.querySelector("img");
+    if (!img || reduce) return;
+    function paint() {
+      var r = band.getBoundingClientRect(), vh = window.innerHeight;
+      if (r.bottom < -100 || r.top > vh + 100) return;
+      var e = smooth(0, 1, (vh - r.top) / (vh * 0.85));
+      img.style.setProperty("--in", (14 * (1 - e)).toFixed(2) + "%");
+      img.style.setProperty("--sc", (1.1 - 0.1 * e).toFixed(4));
+    }
+    paint();
+    onScroll.push(paint);
+  });
+
+  // ---------- A photo laid a course at a time (the project page) ----------
   document.querySelectorAll("[data-courses]").forEach(function (box) {
-    var opt = box.closest(".hero-opt");
-    if (opt && !opt.classList.contains("hero-opt--" + hero)) return; // a first screen that isn't showing
     var img = box.querySelector("img");
     if (img) img.loading = "eager";
     if (reduce || !img) { box.classList.add("is-ready"); return; }
@@ -143,6 +212,8 @@
   } else {
     seen.forEach(function (n) { n.classList.add("is-in"); });
   }
+  // The head script checks for this after 8 seconds. Without it, it shows every heading and photo as they stand.
+  root.classList.add("js-ok");
 
   // ---------- Recent projects: a picker wheel. The centred project shows in the entry beside it ----------
   var wheel = document.querySelector(".wheel");
@@ -224,7 +295,13 @@
     ticking = true;
     requestAnimationFrame(function () { ticking = false; paint(); });
   }, { passive: true });
-  window.addEventListener("resize", function () { centre(active < 0 ? 0 : active, false); paint(); });
+  // Only a change of width moves the wheel; a phone's toolbar showing or hiding changes the height alone.
+  var wheelW = window.innerWidth;
+  window.addEventListener("resize", function () {
+    if (window.innerWidth === wheelW) return;
+    wheelW = window.innerWidth;
+    centre(active < 0 ? 0 : active, false); paint();
+  });
 
   function centre(i, smooth) {
     var li = items[i];

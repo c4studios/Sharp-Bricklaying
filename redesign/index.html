@@ -12,24 +12,24 @@
   <link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600&family=Saira+Extra+Condensed:wght@800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/redesign/css/redesign.css">
   <script>
-    /* Demo only: three first screens to choose between, picked with ?hero=plan, ?hero=screen or ?hero=courses. */
     (function () {
-      var h = (new URLSearchParams(location.search).get("hero") || "plan").toLowerCase();
-      if (["plan", "screen", "courses"].indexOf(h) === -1) h = "plan";
       var d = document.documentElement;
-      d.setAttribute("data-hero", h);
       d.classList.add("js");
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("hero-fallback");
-      /* If the script never runs, show every first screen in its finished state. */
+      /* Safety net. After 8 seconds the plan shows finished whatever happened. If the page script also hasn't
+         finished setting up by then (it adds js-ok), every heading and photo is shown as it stands. */
       setTimeout(function () { d.classList.add("courses-done"); }, 3000);
-      setTimeout(function () { d.classList.add("hero-fallback"); }, 8000);
+      setTimeout(function () {
+        d.classList.add("hero-fallback");
+        if (!d.classList.contains("js-ok")) d.classList.add("no-run");
+      }, 8000);
     })();
   </script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
-<header class="top" data-open="false">
+<header class="top top--over" data-open="false">
   <div class="wrap top__bar">
     <a class="top__logo" href="/redesign/" aria-label="Sharp Bricklaying home">
       <img src="/images/Transparent%20logo/SharpBricklaying_Logos_Fill+Dog_Light_Transparent.png" alt="Sharp Bricklaying" width="160" height="128">
@@ -46,28 +46,28 @@
 
 <main id="main">
 
-  <!-- First screen, option 1: the plan. One of Sharp's drone photos, taken straight down over a job,
-       is first drawn as a floor plan and then becomes the real brick walls. -->
-  <section class="hero-opt hero-opt--plan plan" aria-labelledby="plan-title">
-    <div class="wrap plan__top">
-      <h1 class="d plan__title" id="plan-title">Built Sharp.</h1>
-      <div class="plan__side">
-        <p class="plan__lede">Built to a higher standard, for Perth's boutique builders, architects and the homes they create.</p>
-        <a class="arrow-link" href="#projects">See the projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a>
-      </div>
-    </div>
-    <figure class="wrap plan__fig">
-      <div class="plan__frame">
-        <div class="plan__sheet">
-          <img class="plan__site" src="/redesign/img/plan-site-1640.webp" srcset="/redesign/img/plan-site-820.webp 820w, /redesign/img/plan-site-1640.webp 1640w" sizes="100vw" width="1640" height="760" alt="" fetchpriority="high">
-          <img class="plan__walls" src="/redesign/img/plan-walls-1640.webp" srcset="/redesign/img/plan-walls-820.webp 820w, /redesign/img/plan-walls-1640.webp 1640w" sizes="100vw" width="1640" height="760" alt="A Sharp job seen from directly above, its brick walls laid out like a floor plan.">
-          <svg class="plan__lines" viewBox="80 180 1640 760" preserveAspectRatio="none" aria-hidden="true">
-            <g class="plan__dims" fill="none" stroke="#1B4332" stroke-width="1.4">
+  <!-- First screen. Built on the 21st.dev "scroll-expansion-hero" component (ScrollExpandMedia) that Caleb sent on
+       10 Dec 2026: the picture between the two words grows to fill the screen as you scroll and pushes the words out.
+       Ported from React to plain HTML, CSS and JS. It runs on the page's own scroll instead of capturing the wheel,
+       so the scroll bar, keys and touch all behave normally; with reduced motion it stays still.
+       Inside the picture is the plan: one of Sharp's drone photos, taken straight down over a job, with its walls
+       traced over the photo as a floor plan (a tracing of what was built, not the architect's drawing). The plan draws itself, becomes the brick walls, and the rest of the site comes up in colour
+       as the picture opens. -->
+  <section class="xh" aria-labelledby="xh-title">
+    <div class="xh__stage">
+      <h1 class="xh__title" id="xh-title"><span class="d xh__w xh__w--l">Built</span> <span class="xh__slot" aria-hidden="true"></span> <span class="d xh__w xh__w--r">Sharp.</span></h1>
+      <figure class="xh__media">
+        <div class="xh__sheet">
+          <img class="xh__site" src="/redesign/img/aerial-site-1400.webp" srcset="/redesign/img/aerial-site-900.webp 900w, /redesign/img/aerial-site-1400.webp 1400w, /redesign/img/aerial-site-2048.webp 2048w" sizes="(max-width: 759px) 1400px, 2048px" width="2048" height="1152" alt="">
+          <div class="xh__washwrap" aria-hidden="true"><div class="xh__wash"></div></div>
+          <img class="xh__walls" src="/redesign/img/aerial-walls-1400.webp" srcset="/redesign/img/aerial-walls-900.webp 900w, /redesign/img/aerial-walls-1400.webp 1400w, /redesign/img/aerial-walls-2048.webp 2048w" sizes="(max-width: 759px) 1400px, 2048px" width="2048" height="1152" alt="A Sharp job seen from directly above, its brick walls laid out like a floor plan." fetchpriority="high">
+          <svg class="xh__lines" viewBox="0 0 2048 1152" preserveAspectRatio="none" aria-hidden="true">
+            <g class="xh__dims" fill="none" stroke="#1B4332" stroke-width="1.2">
               <path d="M545 232 H1222 M545 222 V242 M707 226 V238 M791 226 V238 M917 226 V238 M1048 226 V238 M1222 222 V242"/>
               <path d="M1407 172 V190 M1407 181 H1673 M1673 172 V190"/>
               <path d="M70 588 V900 M60 588 H80 M60 753 H80 M60 900 H80"/>
             </g>
-            <g class="plan__walls-drawn" fill="none" stroke="#1B4332" stroke-width="9" stroke-linecap="square">
+            <g class="xh__drawn" fill="none" stroke="#1B4332" stroke-width="9" stroke-linecap="square">
               <path d="M545 277 H1222 V723 H771"/>
               <path d="M545 277 V520 H740"/>
               <path d="M707 277 V380 M707 417 V520"/>
@@ -92,43 +92,19 @@
             </g>
           </svg>
         </div>
-      </div>
-      <figcaption class="plan__cap">A Sharp job from the air, with the walls going up the way they were drawn.</figcaption>
-    </figure>
-  </section>
-
-  <!-- First screen, option 2: hit and miss. Luke's Kershaw St wall, uncovered through a hit and miss bond. -->
-  <section class="hero-opt hero-opt--screen screen" aria-labelledby="screen-title">
-    <div class="screen__stage">
-      <img class="screen__img" src="/redesign/img/kershaw-full-1600.webp" srcset="/redesign/img/kershaw-full-900.webp 900w, /redesign/img/kershaw-full-1600.webp 1600w, /redesign/img/kershaw-full-2048.webp 2048w" sizes="100vw" width="1600" height="1600" alt="A Sharp boundary wall on Kershaw St, Subiaco: solid red brick to eye height, then a hit and miss bond above." loading="lazy">
-      <div class="screen__bond" aria-hidden="true"></div>
-    </div>
-    <div class="wrap screen__foot">
-      <h1 class="d screen__title" id="screen-title">Built Sharp.</h1>
-      <div class="screen__side">
-        <p class="screen__lede">Built to a higher standard, for Perth's boutique builders, architects and the homes they create.</p>
-        <a class="arrow-link" href="#projects">See the projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a>
-      </div>
+      </figure>
+      <p class="xh__note xh__note--l">Architectural brickwork in Perth</p>
+      <p class="xh__note xh__note--r" aria-hidden="true">Scroll to see the job from above</p>
     </div>
   </section>
 
-  <!-- First screen, option 3: the first version, kept. The wall is laid course by course between the two words. -->
-  <section class="hero-opt hero-opt--courses open" aria-labelledby="open-title">
-    <div class="wrap">
-      <h1 class="vh" id="open-title">Built Sharp. Sharp Bricklaying, architectural brickwork in Perth.</h1>
-      <div class="open__stage">
-        <span class="d open__word open__word--l" aria-hidden="true">Built</span>
-        <span class="open__photo" data-courses="14">
-          <img src="/redesign/img/home-wall-dusk-720.webp" srcset="/redesign/img/home-wall-dusk-720.webp 720w, /redesign/img/home-wall-dusk-1400.webp 1400w" sizes="(max-width: 759px) 100vw, 32vw" width="720" height="1080" alt="A free-standing wall of red brick laid by Sharp, standing against an evening sky." loading="lazy">
-        </span>
-        <span class="d open__word open__word--r" aria-hidden="true">Sharp.</span>
-      </div>
-      <div class="open__foot">
-        <p class="open__lede">Built to a higher standard, for Perth's boutique builders, architects and the homes they create.</p>
-        <div class="open__acts">
-          <a class="btn" href="#projects">See the projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a>
-          <a class="btn btn--line open__phone-only" href="/contact/">Discuss your project</a>
-        </div>
+  <section class="intro" aria-label="Introduction">
+    <div class="wrap intro__grid">
+      <p class="intro__cap">A Sharp job from the air, with its walls traced as a plan.</p>
+      <p class="intro__lede">Built to a higher standard, for Perth's boutique builders, architects and the homes they create.</p>
+      <div class="intro__acts">
+        <a class="btn" href="#projects">See the projects <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 4v15M6 13l6 6 6-6"/></svg></a>
+        <a class="btn btn--line" href="/contact/">Discuss your project</a>
       </div>
     </div>
   </section>
@@ -229,6 +205,16 @@
     </div>
   </section>
 
+  <!-- Layered depth, after the Osmo parallax Caleb recorded on 10 Dec 2026: the word sits between the sky and
+       Luke's photo of a job's walls at dusk, the walls rise over it as you scroll, and the ground runs into the
+       next section. The sky behind is a gradient sampled from the same photo, which had its sky cut away. -->
+  <div class="depth" aria-hidden="true">
+    <div class="depth__sky"></div>
+    <p class="d depth__word">Sharp</p>
+    <img class="depth__walls" src="/redesign/img/dusk-walls-1400.webp" srcset="/redesign/img/dusk-walls-900.webp 900w, /redesign/img/dusk-walls-1400.webp 1400w, /redesign/img/dusk-walls-2048.webp 2048w" sizes="(max-width: 759px) 190vw, (max-aspect-ratio: 4/5) 150vw, 106vw" width="2048" height="1366" alt="" loading="lazy">
+    <div class="depth__ground"></div>
+  </div>
+
   <section class="about" id="about" aria-labelledby="about-title">
     <div class="wrap">
       <h2 class="d mega about__title" id="about-title" data-rise>Not just another Perth bricklaying team.</h2>
@@ -246,7 +232,7 @@
   </section>
 
   <section class="process" aria-labelledby="process-title">
-    <figure class="process__band" data-reveal>
+    <figure class="process__band" data-open>
       <img src="/redesign/img/plans-wide-1400.webp" srcset="/redesign/img/plans-wide-720.webp 720w, /redesign/img/plans-wide-1400.webp 1400w, /redesign/img/plans-wide-2000.webp 2000w" sizes="100vw" width="2000" height="1336" alt="Two of the Sharp crew going over the architectural drawings on site." loading="lazy">
     </figure>
     <div class="wrap process__grid">
