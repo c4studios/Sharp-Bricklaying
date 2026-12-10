@@ -48,8 +48,9 @@
 
   <!-- Stylesheet -->
   <link rel="stylesheet" href="css/styles.css">
-  <!-- No-JS fallback: make sections visible if JS is blocked -->
-  <noscript><style>section { opacity: 1 !important; transform: none !important; }</style></noscript>
+  <!-- No-JS fallback: make sections visible and hide the brick loader if JS is blocked
+       (js/main.js is what lifts the loader, so without it the wall would cover the page) -->
+  <noscript><style>section { opacity: 1 !important; transform: none !important; } #loader { display: none !important; }</style></noscript>
 
   <!-- Structured Data: LocalBusiness -->
   <script type="application/ld+json">
