@@ -212,8 +212,8 @@ Two WhatsApps, ready to paste once you've approved the figure.
 > Hey Luke, glad you like where it's heading. Here's the cost and timing for the full redesign.
 >
 > It's every page in the new look: the home page with your footage opening, a projects page, project pages for six of
-> your jobs, then services, contact, affiliates, careers and the articles. The SHARP-behind-the-walls idea carries on
-> through the site, and you get three rounds of changes along the way.
+> your jobs, then services, contact, affiliates, careers and the articles. The big SHARP lettering behind the walls
+> carries on through the site, and you get three rounds of changes along the way.
 >
 > It's $3,750 paid once. Or $149 a month, plus $1,250 for the extra project pages and the effects, paid once it's
 > finished. There's no deposit either way. I only invoice once it's live and you're happy with it. The monthly price
