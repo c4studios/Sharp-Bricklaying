@@ -2,6 +2,36 @@
 
 Started 10 Dec 2026 from Luke Sharp's brief of 6 Dec 2026 (in PRODUCT.md). The demo lives in `redesign/` on branch `claude/sharp-bricklaying-redesign-433d74`. The live site is untouched until Luke approves the new look.
 
+## Luke's reply, 11 Dec 2026 (pasted by Caleb on 12 Dec)
+
+Caleb sent Luke the page of ideas on 10 Dec. Luke has only seen it on his phone ("Also i've only viewed this on mobile").
+
+His own words, WhatsApp 11 Dec:
+
+- 6:36 am: "I will definitely opt for the 3rd home screen." The third on the page of ideas is the footage (`?hero=film`).
+- 6:37 am: "I love the home page, but i just want to make the rest of the navigation and the site more editorial and less clunky with all the text, i want to keep the text we have but make it feel less text here and different text here - i want it to flow"
+- 6:52 am: "Warm, almost paper-like backgrounds rather than stark white. Large, expressive editorial typography. Asymmetrical photography instead of uniform image grids. Generous negative space. Small project captions and understated navigation. Fewer visible buttons, boxes and section boundaries. Slow, subtle transitions between photography, film and text. The entire website should feel like one continuous story, rather than a collection of individually designed sections stacked on top of one another."
+- 6:54 am: "I'd retain your existing Sharp branding but introduce a sophisticated serif typeface for editorial headlines, paired with a clean sans-serif for navigation and technical information. Fonts worth considering are Canela, Tiempos Headline, Neue Haas Grotesk and Instrument Serif." References: https://www.primary.works/cm-studio/ and https://www.oharchitecture.com.au/works
+- 7:00 am: "I'm just going to copy and paste a bunch from chat gpt because the direction it has is exactly what i like. A lot you've already achieved."
+- 7:11 am: "I will send through a bunch of photos in a google drive, we can just select from there and scrap the ones on the other site."
+- 12 Dec, 12:58 pm: "What would turn around be like estimated and cost?" (answered in `PRICE-AND-PLAN-2026-12.md`, waiting on Caleb's approval of the figure).
+
+What he pasted from ChatGPT, in short. He says this is the direction he wants:
+
+- He likes the colours, the branding, the opening footage and SHARP behind the brickwork. It still feels like separate sections, and he wants one continuous, editorial, fluid layout with asymmetric and staggered layouts, photos at different scales, images and type overlapping between sections, more negative space, fewer buttons and headings, understated text links and captions, and slow cinematic scroll transitions.
+- Three levels of type: the heavy condensed capitals for brand statements and big moments only (used too often now), an elegant serif for project titles and editorial statements, and a clean sans for navigation, body copy and technical details.
+- First screen: keep BUILT / SHARP. with the footage, let the footage take more of the screen, let the type partly overlap it as you scroll, remove the two stacked buttons, and use a smaller statement with a plain text link to the projects. "The opening should feel like the opening sequence of an architectural film."
+- Projects: remove the numbered 01 / 07 picker and the specification table from the home page. Replace RECENT PROJECTS with something quieter, such as "Selected works". Each project gets its own moment with different image sizes, a short intro and small material captions. The specification tables move onto the project pages, because architects value them.
+- SHARP behind the walls: expand the idea through the site (text emerging from behind architecture, photos expanding as you scroll, images overlapping the next section), kept "slow and restrained. You want cinematic, not gimmicky."
+- About: keep "Not just another Perth bricklaying team." as the statement, but break the paragraphs up and spread them through the photos and footage, because on a phone it is a wall of text.
+- The closing contact section much larger, "almost like the closing page of a magazine", ending on a large SHARP.
+- Overall: "a combination of modern brutalist branding, The Local Project and a cinematic architectural portfolio." "Not a generic beige luxury website. The green and the bold typography give Sharp a personality that is worth retaining."
+- Magazine spreads he included: a Werk, Bauen + Wohnen spread (Spore Initiative, Berlin), a spread on House in Melides I (Aires Mateus), and Studio KO's Musée Yves Saint Laurent spread. Website shots: AERIO, BRIXZON, Studio Margin, Vaulted, Aureli, Forma.
+
+Two cautions for the build. The ChatGPT mock-ups use other people's photos (marked thelocalproject.com, architectureau and tradepage.com); the site uses only Luke's own photos and footage. And Caleb's standing rule bans a serif italic display face used to signal premium, so the serif goes in upright for project titles and statements.
+
+Not answered yet from the six questions on the page of ideas: the original video and drone files (the Drive may carry some), the brick, maker and supplier for each job, the builders and architects, and "white mortex". He hasn't said in words that the drone footage can be used, though he picked the footage opening.
+
 ## Round 4 plan, 10 Dec 2026 (planned on Fable, built by Opus agents)
 
 Caleb on round 3, word for word: "looks alright but we need to compile all this and other ideas to put before luke. i've changed you to fable. maybe play around with some other photos, and then some other ideas. also, i think the page should open to the words 'Built Sharp,' and the drawing (just green lines) is drawn in, and then once the 'blueprint is drawn in, the rest of the animation and image comes about".

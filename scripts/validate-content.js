@@ -288,7 +288,7 @@ assert(!read('sitemap.xml').includes('_drafts'), 'sitemap lists a draft');
 // Vercel publishes every file not in .vercelignore. These are repo-only and
 // were briefly public (CLAUDE.md carries internal notes).
 const vercelIgnore = read('.vercelignore').split(/\r?\n/).map((l) => l.trim());
-['CLAUDE.md', 'Sharp Bricklaying.html', '_headers', '_redirects', 'optimize_images.py', 'scripts', 'src', 'uploads']
+['CLAUDE.md', 'Sharp Bricklaying.html', '_headers', '_redirects', 'optimize_images.py', 'scripts', 'src', 'uploads', 'PRICE-AND-PLAN-2026-12.md']
   .forEach((entry) => assert(vercelIgnore.includes(entry), `.vercelignore must exclude ${entry}`));
 
 // The dead .net domain must not reappear in anything we serve.
