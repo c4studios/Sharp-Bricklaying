@@ -8,6 +8,27 @@
   var lerp = function (a, b, t) { return a + (b - a) * t; };
   var smooth = function (a, b, v) { var t = clamp((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
 
+  // A pause button for each looping video, so anyone can stop the movement (WCAG 2.2.2). It shows once its
+  // footage starts playing, so with reduced motion or no script it never appears. A pause holds: scrolling
+  // away and back doesn't restart the video. resume() is the video's own play-if-on-screen check.
+  function filmControl(v, btn, resume) {
+    if (!v || !btn) return;
+    var word = btn.querySelector("span"), what = btn.getAttribute("data-film-ctl");
+    function show() {
+      var held = v.hasAttribute("data-held");
+      btn.classList.toggle("is-held", held);
+      word.textContent = held ? "Play" : "Pause";
+      btn.setAttribute("aria-label", (held ? "Play the " : "Pause the ") + what);
+    }
+    v.addEventListener("playing", function () { btn.hidden = false; });
+    btn.addEventListener("click", function () {
+      if (v.hasAttribute("data-held")) { v.removeAttribute("data-held"); resume(); }
+      else { v.setAttribute("data-held", ""); v.pause(); }
+      show();
+    });
+    show();
+  }
+
   // Everything that follows the scroll shares one frame loop.
   var onScroll = [], onResize = [], queued = false;
   var queue = function () {
@@ -158,7 +179,7 @@
     var visible = true;
     function play() {
       if (!video || !section.classList.contains("is-sited")) return;
-      if (!visible || document.hidden) { video.pause(); return; }
+      if (!visible || document.hidden || video.hasAttribute("data-held")) { video.pause(); return; }
       var started = video.play();
       if (started && started.catch) started.catch(function () {});
     }
@@ -169,6 +190,8 @@
       }
       document.addEventListener("visibilitychange", play);
     }
+    var ctl = section.querySelector(".xh__ctl");
+    filmControl(video, ctl, play);
 
     // 2. As the page scrolls, the picture grows from the gap between the words to the whole screen.
     // Each sheet carries its picture's size in pixels and two focal points: the one kept in the middle of the
@@ -209,6 +232,8 @@
       var tx = clamp(cx - lerp(F0.x, F1.x, e) * s, L + w - size.x * s, L);
       var ty = clamp(cy - lerp(F0.y, F1.y, e) * s, T + h - size.y * s, T);
       sheet.style.transform = "translate(" + tx.toFixed(1) + "px," + ty.toFixed(1) + "px) scale(" + s.toFixed(4) + ")";
+      // The pause button keeps to the footage's top right corner as it grows (100% is the button's own width).
+      if (ctl) ctl.style.transform = "translate(calc(" + (L + w - 12).toFixed(1) + "px - 100%)," + (T + 12).toFixed(1) + "px)";
       // The words are pushed out by the edges of the picture and carry on off the screen.
       if (phone) {
         var dx = e * vw;
@@ -308,8 +333,9 @@
     v.addEventListener("playing", function () { v.classList.add("is-playing"); });
     var on = false;
     var go = function () {
-      if (on && !document.hidden) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
+      if (on && !document.hidden && !v.hasAttribute("data-held")) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
     };
+    filmControl(v, v.parentNode.querySelector("[data-film-ctl]"), go);
     new IntersectionObserver(function (en) {
       on = en[0].isIntersecting;
       if (on && !v.src) v.src = v.getAttribute("data-src");

@@ -797,3 +797,19 @@ h2.pgrid__name { margin: 0; font-weight: 400; }
   .chap--b .chap__fig { margin-left: 14%; }
   .chap--c .chap__fig { margin: 0 14% 0 0; }
 }
+
+/* The pause button on each looping video: a small square in Sharp green, like the site's other buttons.
+   The script shows it once the footage plays. The hero's is placed by the scroll script at the footage's corner. */
+.film-ctl {
+  position: absolute; top: 12px; right: 12px; z-index: 4;
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 16px 0 14px;
+  font: 600 0.9rem/1 var(--body); color: var(--on-ink); background: var(--ink-deep);
+  border: 0; cursor: pointer; transition: background-color 0.3s var(--ease);
+}
+.film-ctl[hidden] { display: none; }
+.film-ctl:hover { background: var(--ink); }
+.film-ctl:focus-visible { outline: 2px solid var(--on-ink); outline-offset: -6px; }
+.film-ctl svg { width: 13px; height: 13px; fill: currentColor; flex: none; }
+.film-ctl .film-ctl__play, .film-ctl.is-held .film-ctl__pause { display: none; }
+.film-ctl.is-held .film-ctl__play { display: inline; }
+.xh__ctl { top: 0; left: 0; right: auto; }
