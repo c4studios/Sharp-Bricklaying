@@ -246,7 +246,8 @@ html { scrollbar-color: var(--ink) var(--ground-deep); }
   .xh__w { font-size: 11.4vw; }
 }
 /* A phone on its side, or any short window: the pinned screen has to fit, so the picture gives up height. */
-@media (min-width: 760px) and (max-height: 600px) {
+/* Short windows: laptops with little height, and phones turned sideways (667 x 375). */
+@media (min-width: 560px) and (max-height: 600px) and (orientation: landscape) {
   .xh { --h0: max(150px, calc(100svh - var(--top-h) - 76px)); }
   .xh__w { font-size: min(12.4vw, 30svh); }
 }
@@ -351,7 +352,6 @@ html { scrollbar-color: var(--ink) var(--ground-deep); }
 .feat__media { position: relative; display: block; text-decoration: none; }
 .feat__frame { overflow: hidden; background: var(--ground-deep); }
 .feat__frame img { width: 100%; height: auto; aspect-ratio: var(--ar, 2 / 3); object-fit: cover; filter: saturate(0.88) contrast(0.97); transition: transform 1.6s var(--ease); }
-.feat__media:hover .feat__frame img { transform: scale(1.025); }
 /* The brick, close up, laid over a corner of the photo. */
 .feat__swatch { position: absolute; z-index: 2; width: clamp(76px, 10vw, 168px); height: auto; aspect-ratio: 1; object-fit: cover; box-shadow: 0 18px 40px -18px rgba(18, 48, 31, 0.45); }
 .feat__text { max-width: 38ch; }
@@ -402,7 +402,8 @@ html { scrollbar-color: var(--ink) var(--ground-deep); }
   .feat--e .feat__frame img, .feat--f .feat__frame img { aspect-ratio: 4 / 3; }
   .feat .feat__swatch { width: 84px; top: auto; bottom: -24px; left: auto; right: -10%; }
   .feat:nth-child(even of .feat) .feat__swatch { right: auto; left: -10%; }
-  .feat--f .feat__swatch { right: 4%; left: auto !important; }
+  /* Calypso is an even item, so this has to outrank the even rule above it. */
+  .feat.feat--f:nth-child(n of .feat) .feat__swatch { right: 4%; left: auto; }
   .feat__text { margin-top: 14px; }
 }
 
@@ -478,6 +479,7 @@ html { scrollbar-color: var(--ink) var(--ground-deep); }
 .story--two p { grid-column: 1 / span 3; padding-top: 6%; }
 .story--two figure { grid-column: 5 / span 8; position: relative; }
 .story--two video, .story--two .story__poster { aspect-ratio: 16 / 9; }
+.story--two video { height: auto; }
 .story__poster { position: absolute; inset: 0; height: 100%; }
 .story--two video { position: relative; opacity: 0; transition: opacity 1.2s var(--ease); }
 .story--two video.is-playing { opacity: 1; }
@@ -525,7 +527,7 @@ html { scrollbar-color: var(--ink) var(--ground-deep); }
 .foot { background: var(--ink-deep); color: var(--on-ink); padding: 64px 0 0; font-size: 0.95rem; overflow: hidden; }
 /* SHARP set to the column's width: the word is 2.055em wide in Saira Extra Condensed 900. It rises from the
    bottom edge as the page reaches its end (js), and stands still with reduced motion. */
-.foot__word { margin: clamp(40px, 6vw, 96px) 0 0; font-size: calc((min(100vw, var(--max)) - 2 * var(--gutter)) / 2.075); line-height: 0.74; color: var(--on-ink); text-align: center; white-space: nowrap; transform: translateY(var(--rise, 0)); will-change: transform; user-select: none; }
+.foot__word { pointer-events: none; margin: clamp(40px, 6vw, 96px) 0 0; font-size: calc((min(100vw, var(--max)) - 2 * var(--gutter)) / 2.075); line-height: 0.74; color: var(--on-ink); text-align: center; white-space: nowrap; transform: translateY(var(--rise, 0)); will-change: transform; user-select: none; }
 .foot a { color: var(--on-ink); }
 .foot a:focus-visible { outline-color: var(--on-ink); }
 .foot__grid { display: grid; grid-template-columns: 1.2fr 1fr 1fr 1fr; gap: 32px; }
@@ -539,8 +541,7 @@ html { scrollbar-color: var(--ink) var(--ground-deep); }
 @media (max-width: 899px) { .foot__grid { grid-template-columns: 1fr 1fr; } .foot__brand { grid-column: 1 / -1; } }
 
 /* ---------------- Project page ---------------- */
-.proj-open { padding-top: clamp(8px, 2vw, 24px); padding-bottom: clamp(56px, 8vw, 112px); }
-.proj-open { padding-top: clamp(40px, 7vw, 120px) !important; }
+.proj-open { padding-top: clamp(40px, 7vw, 120px); padding-bottom: clamp(56px, 8vw, 112px); }
 .proj-open__title { display: flex; align-items: baseline; gap: 6px 28px; flex-wrap: wrap; margin: 0 0 clamp(36px, 5vw, 80px); font-weight: 400; }
 .proj-open__title .serif { font-size: clamp(4rem, 11vw, 11.4rem); line-height: 0.9; letter-spacing: -0.025em; color: var(--ink); }
 .proj-open__suburb { font-family: var(--body); font-weight: 400; font-size: clamp(1.2rem, 2.2vw, 1.9rem); line-height: 1; color: var(--muted); }
@@ -724,6 +725,39 @@ html { scrollbar-color: var(--ink) var(--ground-deep); }
 .apply2__lead a { color: var(--ink); overflow-wrap: anywhere; }
 .apply2 .ask { grid-column: 7 / span 6; }
 .ask textarea::placeholder { color: var(--muted); opacity: 1; }
+
+h2.pgrid__name { margin: 0; font-weight: 400; }
+
+/* A phone turned sideways has the taller phone header, so the film frame gives it more room. */
+@media (max-width: 899px) and (max-height: 600px) and (orientation: landscape) {
+  .xh { --h0: max(120px, calc(100svh - var(--top-h) - 132px)); }
+}
+
+/* ── Site Notes list: the two published articles, then what's coming ── */
+.notes-open { padding-top: clamp(40px, 7vw, 120px); }
+.notes-open__title { font-size: clamp(3.6rem, 11vw, 11.4rem); line-height: 0.9; letter-spacing: -0.025em; margin: 0 0 clamp(24px, 3vw, 40px); }
+.notes-open__lede { max-width: 40ch; margin: 0; font-size: clamp(1.08rem, 1.4vw, 1.3rem); line-height: 1.55; color: var(--muted); }
+.note { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 28px; align-items: end; margin-top: clamp(96px, 12vw, 200px); }
+.note__fig { display: block; }
+.note__fig img { display: block; width: 100%; height: auto; }
+.note--a .note__fig { grid-column: 1 / span 7; }
+.note--a .note__text { grid-column: 9 / span 4; }
+.note--b .note__fig { grid-column: 6 / span 7; grid-row: 1; }
+.note--b .note__text { grid-column: 1 / span 4; grid-row: 1; }
+.note__meta { margin: 0 0 14px; font-size: 0.92rem; color: var(--muted); }
+.note__meta span { margin-left: 14px; }
+.note__title { font-size: clamp(1.9rem, 3vw, 3rem); line-height: 1.05; letter-spacing: -0.015em; margin-bottom: 16px; }
+.note__title a { color: var(--ink); text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.6s var(--ease); }
+.note__title a:hover { background-size: 100% 1px; }
+.note__text > p:last-child { margin: 0; color: var(--muted); line-height: 1.6; }
+.notes-next { margin-top: clamp(120px, 14vw, 220px); }
+.notes-next p { max-width: 60ch; }
+.notes-next__title { font-size: clamp(2.2rem, 4vw, 4rem); line-height: 1; margin-bottom: 18px; }
+.notes-next p { margin: 0; color: var(--muted); line-height: 1.6; }
+.notes-next a { color: var(--ink); }
+@media (max-width: 899px) {
+  .note .note__fig, .note .note__text { grid-column: 1 / -1; grid-row: auto; }
+}
 
 /* ── Affiliates page: Luke's write-ups, each brand's photos as a strip of one height ── */
 .brands-open { padding-top: clamp(40px, 7vw, 120px); }

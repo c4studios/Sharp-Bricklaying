@@ -27,6 +27,13 @@
       top.setAttribute("data-open", open ? "false" : "true");
       menu.setAttribute("aria-expanded", open ? "false" : "true");
     });
+    /* A tap on a menu link (such as About, which stays on the page) closes the menu. */
+    [].forEach.call(top.querySelectorAll("nav a"), function (a) {
+      a.addEventListener("click", function () {
+        top.setAttribute("data-open", "false");
+        menu.setAttribute("aria-expanded", "false");
+      });
+    });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && top.getAttribute("data-open") === "true") {
         top.setAttribute("data-open", "false");
