@@ -67,7 +67,7 @@
   (function () {
     var section = document.querySelector(".xh");
     if (!section) return;
-    var hero = root.getAttribute("data-hero") || "plan"; // set by the head script from ?hero=
+    var hero = root.getAttribute("data-hero") || "film"; // set by the head script from ?hero=
     var stage = section.querySelector(".xh__stage");
     var media = section.querySelector(".xh__media");
     var sheet = media.querySelector('.xh__sheet[data-hero-opt="' + hero + '"]');
@@ -208,7 +208,9 @@
         wordL.style.transform = "translate(" + (-dx).toFixed(1) + "px," + (T - R.y).toFixed(1) + "px)";
         wordR.style.transform = "translate(" + dx.toFixed(1) + "px," + (T + h - R.y - R.h).toFixed(1) + "px)";
       } else {
-        var push = (w - R.w) / 2 + e * 0.1 * vw, dy = cy - (R.y + R.h / 2);
+        // The words give way more slowly than the frame grows, so the footage slides further under them before
+        // they leave (Luke, 11 Dec: "let the type partly overlap it as you scroll").
+        var push = (w - R.w) / 2 * 0.6 + smooth(0.45, 1, e) * 0.55 * vw, dy = cy - (R.y + R.h / 2);
         wordL.style.transform = "translate(" + (-push).toFixed(1) + "px," + dy.toFixed(1) + "px)";
         wordR.style.transform = "translate(" + push.toFixed(1) + "px," + dy.toFixed(1) + "px)";
       }
@@ -290,113 +292,52 @@
   // The head script checks for this after 8 seconds. Without it, it shows every heading and photo as they stand.
   root.classList.add("js-ok");
 
-  // ---------- Recent projects: a picker wheel. The centred project shows in the entry beside it ----------
-  var wheel = document.querySelector(".wheel");
-  if (!wheel) return;
-  var list = wheel.querySelector(".wheel__list");
-  var items = Array.prototype.slice.call(list.querySelectorAll(".wheel__item"));
-  var entry = document.querySelector(".entry");
-  var count = document.querySelector("[data-count]");
-  var el = function (sel) { return entry.querySelector(sel); };
-  var active = -1;
-  var horizontal = function () { return getComputedStyle(list).display === "flex"; };
-
-  function fill(i) {
-    if (i === active) return;
-    var first = active === -1;
-    active = i;
-    items.forEach(function (li, k) {
-      var b = li.querySelector("button");
-      b.setAttribute("aria-current", k === i ? "true" : "false");
-      b.tabIndex = k === i ? 0 : -1;
-    });
-    if (count) count.textContent = (i + 1 < 10 ? "0" : "") + (i + 1);
-    var d = items[i].dataset;
-    var swap = function () {
-      var photo = el(".entry__photo img");
-      photo.src = d.photo + "-1400.webp";
-      photo.srcset = d.photo + "-720.webp 720w, " + d.photo + "-1400.webp 1400w";
-      photo.alt = d.alt;
-      photo.style.objectPosition = d.pos || "";
-      var sw = el(".entry__swatch");
-      sw.src = d.swatch;
-      sw.alt = d.swatchAlt;
-      el(".entry__name").textContent = d.name;
-      var facts = el(".entry__facts");
-      facts.innerHTML = "";
-      [["Brick", d.brick], ["Made by", d.maker], ["Supplied by", d.supplier], ["Bond", d.bond], ["Detail", d.detail], ["Where", d.where]].forEach(function (row) {
-        if (!row[1]) return;
-        var div = document.createElement("div");
-        var dt = document.createElement("dt"); dt.textContent = row[0];
-        var dd = document.createElement("dd"); dd.textContent = row[1];
-        div.appendChild(dt); div.appendChild(dd);
-        facts.appendChild(div);
-      });
-      el(".entry__note").textContent = d.note;
-      var go = el(".entry__go");
-      go.href = d.href;
-      go.querySelector("span").textContent = d.go;
-      entry.classList.remove("is-swapping");
+  // ---------- Footage further down the page: loads when it nears the screen, plays only while on it ----------
+  // With reduced motion it never loads, and its poster shows.
+  document.querySelectorAll("video[data-film]").forEach(function (v) {
+    if (reduce || !("IntersectionObserver" in window)) return;
+    v.muted = true;
+    v.addEventListener("playing", function () { v.classList.add("is-playing"); });
+    var on = false;
+    var go = function () {
+      if (on && !document.hidden) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause();
     };
-    if (first || reduce) { swap(); return; }
-    entry.classList.add("is-swapping");
-    clearTimeout(fill.t);
-    fill.t = later(swap, 220);
-  }
-
-  function paint() {
-    var h = horizontal();
-    var r = list.getBoundingClientRect();
-    var mid = h ? r.left + r.width / 2 : r.top + r.height / 2;
-    var span = h ? r.width / 2 : r.height / 2;
-    var best = 0, bestD = Infinity;
-    items.forEach(function (li, k) {
-      var b = li.getBoundingClientRect();
-      var c = h ? b.left + b.width / 2 : b.top + b.height / 2;
-      var d = (c - mid) / span; // -1 .. 1 across the visible wheel
-      if (Math.abs(d) < bestD) { bestD = Math.abs(d); best = k; }
-      var btn = li.firstElementChild;
-      if (reduce) { btn.style.opacity = Math.abs(d) < 0.15 ? 1 : 0.6; return; }
-      var a = Math.max(-1, Math.min(1, d));
-      btn.style.transform = h ? "rotateY(" + (a * -38) + "deg)" : "rotateX(" + (a * -52) + "deg) translateZ(0)";
-      btn.style.opacity = String(Math.max(0.42, 1 - Math.abs(a) * 0.62));
-    });
-    fill(best);
-  }
-
-  var ticking = false;
-  list.addEventListener("scroll", function () {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(function () { ticking = false; paint(); });
-  }, { passive: true });
-  // Only a change of width moves the wheel; a phone's toolbar showing or hiding changes the height alone.
-  var wheelW = window.innerWidth;
-  window.addEventListener("resize", function () {
-    if (window.innerWidth === wheelW) return;
-    wheelW = window.innerWidth;
-    centre(active < 0 ? 0 : active, false); paint();
+    new IntersectionObserver(function (en) {
+      on = en[0].isIntersecting;
+      if (on && !v.src) v.src = v.getAttribute("data-src");
+      go();
+    }, { rootMargin: "200px 0px" }).observe(v);
+    document.addEventListener("visibilitychange", go);
   });
 
-  function centre(i, smooth) {
-    var li = items[i];
-    var how = smooth && !reduce ? "smooth" : "auto";
-    if (horizontal()) list.scrollTo({ left: li.offsetLeft - (list.clientWidth - li.offsetWidth) / 2, behavior: how });
-    else list.scrollTo({ top: li.offsetTop - (list.clientHeight - li.offsetHeight) / 2, behavior: how });
-  }
-
-  items.forEach(function (li, k) {
-    li.querySelector("button").addEventListener("click", function () { centre(k, true); fill(k); });
-  });
-  list.addEventListener("keydown", function (e) {
-    var step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-    if (!step) return;
-    e.preventDefault();
-    var k = Math.max(0, Math.min(items.length - 1, active + step));
-    centre(k, true); fill(k);
-    items[k].querySelector("button").focus({ preventScroll: true });
+  // ---------- The brick close-ups drift a little against their photos as the page scrolls ----------
+  // data-drift is the share of the distance from the middle of the screen that the close-up moves: small, slow.
+  document.querySelectorAll("[data-drift]").forEach(function (el) {
+    if (reduce) return;
+    var k = parseFloat(el.getAttribute("data-drift")) || 0;
+    function paint() {
+      var r = el.getBoundingClientRect(), vh = window.innerHeight;
+      if (r.bottom < -200 || r.top > vh + 200) return;
+      var off = (r.top + r.height / 2) - vh / 2;
+      el.style.transform = "translate3d(0," + (off * k).toFixed(1) + "px,0)";
+    }
+    paint();
+    onScroll.push(paint);
   });
 
-  centre(0, false);
-  paint();
+  // ---------- The page ends on SHARP, rising from the bottom edge as the footer comes up ----------
+  document.querySelectorAll("[data-emerge]").forEach(function (word) {
+    if (reduce) return;
+    var foot = word.closest("footer") || word.parentNode;
+    function paint() {
+      var r = foot.getBoundingClientRect(), vh = window.innerHeight;
+      if (r.top > vh) { word.style.setProperty("--rise", "34%"); return; }
+      var p = clamp((vh - r.top) / r.height, 0, 1);
+      word.style.setProperty("--rise", ((1 - smooth(0.25, 1, p)) * 34).toFixed(2) + "%");
+    }
+    paint();
+    onScroll.push(paint);
+    onResize.push(paint);
+  });
+
 })();

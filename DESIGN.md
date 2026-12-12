@@ -32,6 +32,49 @@ Two cautions for the build. The ChatGPT mock-ups use other people's photos (mark
 
 Not answered yet from the six questions on the page of ideas: the original video and drone files (the Drive may carry some), the brick, maker and supplier for each job, the builders and architects, and "white mortex". He hasn't said in words that the drone footage can be used, though he picked the footage opening.
 
+## Round 5, 12 Dec 2026: Luke's 11 Dec notes, built before his photos arrive
+
+Caleb approved the $2,025 price and sent it to Luke on 12 Dec. While Luke answers and gathers his Drive, the week's
+coordinator asked for everything that needs neither: the shared type and frame, the home page, the project pages and
+the projects page. Built on Opus in this chat, not planned on Fable first. The photos are the current set and get
+swapped for his Drive.
+
+**Three levels of type, as Luke asked.**
+
+- Saira Extra Condensed 900 capitals for the brand moments only: BUILT / SHARP. on the first screen, SHARP behind
+  the walls, and the large SHARP the page ends on. Nothing else.
+- Instrument Serif, upright, for project titles and editorial statements. Luke named it, and it's the free one of
+  his four (SIL Open Font Licence, text beside the file in `redesign/fonts/`). C4's own site uses it too, so this is
+  his pick, not habit. Never italic: Caleb's standing rule bans a serif italic display face.
+- Schibsted Grotesk for navigation, body copy, captions and the brick tables.
+
+**Navigation.** Small text links and no filled button: Projects, Services, About, Site Notes, and "Discuss your
+project" as an underlined link. Affiliates, Careers and the gallery move to the footer. Luke asked for a simplified
+navigation on 6 Dec. Whether his brand partners should stay in the top menu is his call.
+
+**First screen.** The footage is now the default, since Luke picked it. The frame is larger, and the words overlap
+its edges at rest and keep overlapping while it opens, then leave. The words stay green. Only a sliver of each word
+sits over the footage, because the footage is a busy mid-tone (red brick, sand, grey slab) that neither green nor
+cream type would read on.
+
+**Under it.** The statement in the serif and one text link to the projects. The two stacked buttons are gone.
+
+**Selected works.** Six jobs, each with its own moment: the photo at a different size and place each time, a
+close-up of the brick as a small second picture, Luke's short intro, one small line naming the brick, and a text
+link. The numbered picker and the brick table leave the home page, as Luke asked, and the table goes onto each
+project page. This departs from Caleb's rule that a long list goes on a picker wheel. Six jobs aren't a long list,
+and the client asked for the picker to go.
+
+**About.** "Not just another Perth bricklaying team." in the serif. His paragraphs are spread one at a time through
+the team photo, a drone footage band and the crew photo, instead of one block of text. The crew photo straddles the
+green and the paper, so the two sections run into each other with no rule between them.
+
+**Close.** His line about consideration in large serif, "Discuss your project" as a large serif link, phone and
+email, and then the page ends on a large SHARP rising from the bottom of the footer.
+
+**Project pages.** Title in the serif, the brick table on a field in the brick's own colour, Luke's words, and his
+photos at mixed sizes.
+
 ## Round 4 plan, 10 Dec 2026 (planned on Fable, built by Opus agents)
 
 Caleb on round 3, word for word: "looks alright but we need to compile all this and other ideas to put before luke. i've changed you to fable. maybe play around with some other photos, and then some other ideas. also, i think the page should open to the words 'Built Sharp,' and the drawing (just green lines) is drawn in, and then once the 'blueprint is drawn in, the rest of the animation and image comes about".

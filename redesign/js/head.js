@@ -5,9 +5,10 @@
 (function () {
   var d = document.documentElement;
   d.classList.add("js");
-  /* Which first screen the home page shows: ?hero=plan (the default), ?hero=wall or ?hero=film. Anything else is the plan. */
-  var m = /[?&]hero=([a-z]+)/.exec(location.search), hero = m ? m[1] : "plan";
-  d.setAttribute("data-hero", hero === "wall" || hero === "film" ? hero : "plan");
+  /* Which first screen the home page shows: ?hero=film (the default since Luke picked it on 11 Dec 2026),
+     ?hero=plan or ?hero=wall. Anything else is the footage. */
+  var m = /[?&]hero=([a-z]+)/.exec(location.search), hero = m ? m[1] : "film";
+  d.setAttribute("data-hero", hero === "wall" || hero === "plan" ? hero : "film");
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) d.classList.add("hero-fallback");
   /* A project page's first photo shows whole after 3 seconds whatever happened. */
   setTimeout(function () { d.classList.add("courses-done"); }, 3000);
