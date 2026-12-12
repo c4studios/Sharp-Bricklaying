@@ -245,8 +245,9 @@
     onScroll.push(paint);
   })();
 
-  // ---------- The crew photo opens out to the full width as it comes up the screen ----------
-  document.querySelectorAll("[data-open]").forEach(function (band) {
+  // ---------- Wide photos open out to their full width as they come up the screen ----------
+  // (data-widen, kept apart from the header's data-open, which says whether the phone menu is open.)
+  document.querySelectorAll("[data-widen]").forEach(function (band) {
     var img = band.querySelector("img");
     if (!img || reduce) return;
     function paint() {

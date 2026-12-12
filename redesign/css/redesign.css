@@ -498,7 +498,7 @@ html { scrollbar-color: var(--ink) var(--ground-deep); }
 .process__band { margin: 0; overflow: hidden; }
 .process__band img { width: 100%; aspect-ratio: 2 / 1; max-height: 86vh; object-fit: cover; object-position: 50% 30%; }
 /* The crew photo opens out to the full width as it comes up the screen, the same move as the first screen. */
-.js [data-open] img { clip-path: inset(0 var(--in, 0%)); transform: scale(var(--sc, 1)); will-change: clip-path, transform; }
+.js [data-widen] img { clip-path: inset(0 var(--in, 0%)); transform: scale(var(--sc, 1)); will-change: clip-path, transform; }
 .process__grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 40px 24px; padding-top: clamp(64px, 8vw, 128px); }
 .process__lead { grid-column: 1 / span 8; margin: 0; font-family: var(--serif); font-size: clamp(1.9rem, 3.4vw, 3.5rem); line-height: 1.1; letter-spacing: -0.01em; color: var(--ink); max-width: 24ch; text-wrap: balance; }
 .process__more { grid-column: 9 / span 4; align-self: end; color: var(--muted); }
@@ -599,19 +599,28 @@ html { scrollbar-color: var(--ink) var(--ground-deep); }
 .plist { padding: clamp(40px, 7vw, 120px) 0 clamp(96px, 12vw, 200px); }
 .plist__title { font-size: clamp(4rem, 12vw, 12.6rem); line-height: 0.9; letter-spacing: -0.025em; margin: 0 0 clamp(28px, 3vw, 44px); }
 .plist__lede { max-width: 44ch; margin: 0 0 clamp(80px, 10vw, 160px); font-size: clamp(1.05rem, 1.3vw, 1.2rem); color: var(--muted); }
-/* Every other job, as an index: name, suburb and what Luke has said about the brick, one line each. */
-.index { margin-top: clamp(120px, 14vw, 240px); }
-.index__title { font-size: clamp(2.4rem, 4.6vw, 4.6rem); margin: 0 0 clamp(28px, 3vw, 48px); }
-.index__list { list-style: none; margin: 0; padding: 0; }
-.index__list li { border-top: 1px solid var(--line); }
-.index__list li:last-child { border-bottom: 1px solid var(--line); }
-.index__list a { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 3fr) minmax(0, 4fr); gap: 8px 24px; align-items: baseline; padding: 20px 0; text-decoration: none; transition: padding 0.6s var(--ease), color 0.4s; }
-.index__list a:hover { padding-left: 14px; }
-.index__name { font-family: var(--serif); font-size: clamp(1.6rem, 2.4vw, 2.3rem); line-height: 1.05; color: var(--ink); }
-.index__where { color: var(--muted); }
-.index__what { font-size: 0.94rem; color: var(--muted); }
+/* The six jobs with their own pages, two columns with the right-hand one set lower, like prints pinned up in
+   a site office. Each card is the job's photo, its name and the brick. */
+.pgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: clamp(72px, 9vw, 150px); }
+.pgrid li:nth-child(odd) { grid-column: 1 / span 5; }
+.pgrid li:nth-child(even) { grid-column: 7 / span 6; margin-top: clamp(120px, 16vw, 280px); }
+.pgrid a { display: block; text-decoration: none; }
+.pgrid__frame { display: block; position: relative; overflow: hidden; background: var(--ground-deep); }
+.pgrid__frame > img:first-child { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; filter: saturate(0.88) contrast(0.97); transition: transform 1.6s var(--ease); }
+.pgrid li:nth-child(4n + 2) .pgrid__frame > img:first-child, .pgrid li:nth-child(4n + 3) .pgrid__frame > img:first-child { aspect-ratio: 3 / 4; }
+.pgrid a:hover .pgrid__frame > img:first-child { transform: scale(1.03); }
+.pgrid__swatch { display: block; position: absolute; right: 18px; bottom: 18px; width: clamp(64px, 6vw, 96px); aspect-ratio: 1; object-fit: cover; box-shadow: 0 14px 30px -14px rgba(18, 48, 31, 0.5); }
+.pgrid__name { display: block; margin-top: 22px; font-family: var(--serif); font-size: clamp(2.1rem, 3.4vw, 3.4rem); line-height: 1; letter-spacing: -0.015em; color: var(--ink); }
+.pgrid__where { display: block; margin-top: 8px; color: var(--muted); }
+.pgrid__brick { display: block; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 0.92rem; color: var(--muted); max-width: 40ch; }
+.plist__more { margin-top: clamp(120px, 14vw, 240px); display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 24px; align-items: end; }
+.plist__more p { grid-column: 1 / span 7; margin: 0; font-family: var(--serif); font-size: clamp(1.9rem, 3.4vw, 3.5rem); line-height: 1.1; letter-spacing: -0.01em; color: var(--ink); max-width: 24ch; text-wrap: balance; }
+.plist__more .go { grid-column: 9 / span 4; justify-self: start; }
 @media (max-width: 759px) {
-  .index__list a { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .pgrid li:nth-child(odd), .pgrid li:nth-child(even) { grid-column: 1 / -1; margin-top: 0; }
+  .pgrid li:nth-child(odd) { margin-right: 12%; }
+  .pgrid li:nth-child(even) { margin-left: 12%; }
+  .plist__more p, .plist__more .go { grid-column: 1 / -1; }
 }
 .next svg { width: clamp(32px, 4vw, 64px); height: clamp(32px, 4vw, 64px); color: var(--ink); flex: none; transition: transform 0.5s var(--ease); }
 .next a:hover svg { transform: translateX(8px); }
