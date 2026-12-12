@@ -363,28 +363,42 @@
         if (bad && !missing) missing = el;
       });
       if (missing) {
-        say(missing.name === "email" && get("email") ? "Please enter a valid email address." : "Please fill in your name, email and a few words about the project.", true);
+        say(missing.name === "email" && get("email") ? "Please enter a valid email address." : "Please fill in the fields marked required.", true);
         missing.focus();
         return;
       }
       if (get("_gotcha")) return;
       send.disabled = true;
-      say("Sending your enquiry.");
+      say("Sending.");
+      var body = {
+        name: get("name"), email: get("email"), phone: get("phone"),
+        service: get("project_type"), message: get("message"),
+        _gotcha: get("_gotcha"), elapsed: Date.now() - opened
+      };
+      /* The careers page sends an application, as the live careers form does. */
+      if (ask.getAttribute("data-form") === "application") {
+        body.form = "application";
+        body.role = get("role");
+        body.experience = get("experience");
+      }
       fetch(ask.getAttribute("action"), {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: get("name"), email: get("email"), phone: get("phone"),
-          service: get("project_type"), message: get("message"),
-          _gotcha: get("_gotcha"), elapsed: Date.now() - opened
-        })
+        body: JSON.stringify(body)
       }).then(function (r) {
         if (!r.ok) throw new Error("send failed");
-        say("Thanks. Your enquiry has been sent, and Luke will be in touch shortly.");
+        say(ask.getAttribute("data-success") || "Thanks. Your enquiry has been sent, and Luke will be in touch shortly.");
         ask.reset();
       }).catch(function () {
         say("That didn't send. Please email luke@sharpbricklaying.com.au or call 0431 052 354.", true);
       }).then(function () { send.disabled = false; });
+    });
+    /* "Apply for this role" fills in the role before the page moves to the form. */
+    [].forEach.call(document.querySelectorAll("a[data-role]"), function (link) {
+      link.addEventListener("click", function () {
+        var pick = ask.elements.role;
+        if (pick) pick.value = link.getAttribute("data-role");
+      });
     });
   }
 

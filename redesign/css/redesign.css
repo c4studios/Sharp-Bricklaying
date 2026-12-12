@@ -692,7 +692,42 @@ html { scrollbar-color: var(--ink) var(--ground-deep); }
 .guide__list dd { margin: 0; color: var(--muted); line-height: 1.6; }
 .guide__list a { color: var(--ink); overflow-wrap: anywhere; }
 
+/* ── Careers page: Luke's words, the roles as a ruled list, the application form ── */
+.crew-open { padding-top: clamp(40px, 7vw, 120px); }
+.crew-open__title { font-size: clamp(3.4rem, 10vw, 10.4rem); line-height: 0.92; letter-spacing: -0.025em; max-width: 10ch; margin: 0 0 clamp(40px, 5vw, 72px); }
+.crew-open__text { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 28px; }
+.crew-open__lead { grid-column: 1 / span 6; }
+.crew-open__lead p { margin: 0 0 0.7em; font-family: var(--serif); font-size: clamp(1.55rem, 2.3vw, 2.2rem); line-height: 1.18; letter-spacing: -0.01em; color: var(--ink); }
+.crew-open__more { grid-column: 8 / span 5; }
+.crew-open__more p { margin: 0 0 1.1em; line-height: 1.66; color: var(--muted); }
+.crew-open__booked { max-width: 26ch; margin: clamp(56px, 7vw, 112px) 0 28px; font-size: clamp(1.9rem, 3.4vw, 3.4rem); line-height: 1.1; letter-spacing: -0.012em; color: var(--ink); }
+.crew-shots { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; margin-top: clamp(96px, 12vw, 200px); }
+.crew-shots figure { margin: 0; }
+.crew-shots img { display: block; width: 100%; height: auto; }
+.crew-shots__wide { grid-column: 1 / span 8; }
+.crew-shots__small { grid-column: 9 / span 4; align-self: end; transform: translateY(18%); }
+.roles2 { margin-top: clamp(140px, 16vw, 260px); }
+.roles2__title { font-size: clamp(2.6rem, 5.4vw, 5.6rem); line-height: 1; letter-spacing: -0.02em; margin-bottom: clamp(32px, 4vw, 56px); }
+.roles2__list { list-style: none; margin: 0; padding: 0; }
+.roles2__role { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 20px; padding: clamp(28px, 3.4vw, 48px) 0; border-top: 1px solid var(--line); }
+.roles2__role:last-child { border-bottom: 1px solid var(--line); }
+.roles2__head { grid-column: 1 / span 5; }
+.roles2__head h3 { font-size: clamp(2rem, 3.4vw, 3.4rem); line-height: 1.02; letter-spacing: -0.015em; }
+.roles2__head p { margin: 10px 0 0; color: var(--muted); }
+.roles2__desc { grid-column: 6 / span 7; }
+.roles2__desc p { margin: 0 0 1em; line-height: 1.66; color: var(--muted); max-width: 62ch; }
+.roles2__reqs { margin: 0 0 1.4em; padding-left: 1.1em; color: var(--ink); line-height: 1.7; }
+.apply2 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: 48px; padding-top: clamp(140px, 16vw, 260px); padding-bottom: clamp(96px, 12vw, 180px); scroll-margin-top: 40px; }
+.apply2__lead { grid-column: 1 / span 5; }
+.apply2__title { font-size: clamp(2.6rem, 5.4vw, 5.6rem); line-height: 1; letter-spacing: -0.02em; margin-bottom: 24px; }
+.apply2__lead p { margin: 0; color: var(--muted); line-height: 1.6; max-width: 40ch; }
+.apply2__lead a { color: var(--ink); overflow-wrap: anywhere; }
+.apply2 .ask { grid-column: 7 / span 6; }
+.ask textarea::placeholder { color: var(--muted); opacity: 1; }
+
 @media (max-width: 899px) {
+  .crew-open__lead, .crew-open__more, .crew-shots__wide, .roles2__head, .roles2__desc, .apply2__lead, .apply2 .ask { grid-column: 1 / -1; }
+  .crew-shots__small { grid-column: 4 / -1; transform: none; margin-top: 16px; }
   .talk__direct, .ask, .guide__lead, .guide__list { grid-column: 1 / -1; }
   .ask__pair { grid-template-columns: 1fr; }
   .chap .chap__title, .chap .chap__fig, .chap .chap__body, .chap .chap__more { grid-column: 1 / -1; grid-row: auto; }
