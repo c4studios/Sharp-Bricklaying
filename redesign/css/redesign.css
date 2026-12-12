@@ -725,7 +725,36 @@ html { scrollbar-color: var(--ink) var(--ground-deep); }
 .apply2 .ask { grid-column: 7 / span 6; }
 .ask textarea::placeholder { color: var(--muted); opacity: 1; }
 
+/* ── Affiliates page: Luke's write-ups, each brand's photos as a strip of one height ── */
+.brands-open { padding-top: clamp(40px, 7vw, 120px); }
+.brands-open__title { font-size: clamp(3.4rem, 9.6vw, 10rem); line-height: 0.92; letter-spacing: -0.025em; max-width: 11ch; margin: 0; }
+.brand { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: clamp(32px, 4vw, 56px); margin-top: clamp(112px, 13vw, 220px); }
+.brand__logo { display: block; width: auto; height: auto; max-width: 150px; max-height: 92px; mix-blend-mode: multiply; margin-bottom: 24px; }
+.brand__name { font-size: clamp(2.3rem, 4.4vw, 4.6rem); line-height: 1; letter-spacing: -0.02em; }
+.brand__role { margin: 12px 0 0; color: var(--muted); }
+.brand__text p { margin: 0 0 1em; line-height: 1.66; color: var(--muted); max-width: 62ch; }
+.brand__text p:first-child:not(.brand__links) { font-family: var(--serif); font-size: clamp(1.45rem, 2.1vw, 2rem); line-height: 1.2; letter-spacing: -0.01em; color: var(--ink); }
+.brand__list { margin: 0 0 1.4em; padding-left: 1.1em; line-height: 1.7; color: var(--ink); }
+.brand .brand__links { display: flex; flex-wrap: wrap; gap: 12px 32px; margin: 1.4em 0 0; font-family: var(--body); font-size: 1rem; }
+.brand--a .brand__head { grid-column: 1 / span 4; }
+.brand--a .brand__text { grid-column: 6 / span 7; }
+.brand--b .brand__head { grid-column: 9 / span 4; grid-row: 1; }
+.brand--b .brand__text { grid-column: 1 / span 7; grid-row: 1; }
+.brand__shots { grid-column: 1 / span 10; display: flex; align-items: flex-start; gap: clamp(12px, 1.6vw, 24px); }
+.brand--b .brand__shots { grid-column: 3 / span 10; }
+/* Each photo's share of the row follows its shape, so the three come out one height. */
+.brand__shots picture { display: block; min-width: 0; flex: 1.5 1 0; }
+.brand__shots .shot--p { flex: 0.667 1 0; }
+.brand__shots img { display: block; width: 100%; height: auto; }
+/* A brand with no write-up yet (Cement Australia) keeps its link under its name. */
+.brand--bare .brand__head, .brand--bare .brand__text { grid-column: 1 / span 6; grid-row: auto; }
+.brand--bare .brand__links { margin-top: 0; }
+
 @media (max-width: 899px) {
+  .brand .brand__head, .brand .brand__text { grid-column: 1 / -1; grid-row: auto; }
+  .brand .brand__shots { grid-column: 1 / -1; flex-wrap: wrap; }
+  .brand__shots .shot--l { flex: 1 1 100%; }
+  .brand__shots .shot--p { flex: 1 1 calc(50% - 12px); }
   .crew-open__lead, .crew-open__more, .crew-shots__wide, .roles2__head, .roles2__desc, .apply2__lead, .apply2 .ask { grid-column: 1 / -1; }
   .crew-shots__small { grid-column: 4 / -1; transform: none; margin-top: 16px; }
   .talk__direct, .ask, .guide__lead, .guide__list { grid-column: 1 / -1; }
