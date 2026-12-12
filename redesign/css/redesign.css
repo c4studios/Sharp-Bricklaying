@@ -624,3 +624,34 @@ html { scrollbar-color: var(--ink) var(--ground-deep); }
 }
 .next svg { width: clamp(32px, 4vw, 64px); height: clamp(32px, 4vw, 64px); color: var(--ink); flex: none; transition: transform 0.5s var(--ease); }
 .next a:hover svg { transform: translateX(8px); }
+
+/* ── Services page: Luke's four sections, each laid out its own way ── */
+.svc-open { padding-top: clamp(40px, 7vw, 120px); }
+.svc-open__title { font-size: clamp(3.4rem, 9.4vw, 9.8rem); line-height: 0.92; letter-spacing: -0.025em; max-width: 11ch; margin: 0 0 clamp(28px, 3.4vw, 48px); }
+.svc-open__lede { max-width: 46ch; margin: 0; font-size: clamp(1.08rem, 1.4vw, 1.3rem); line-height: 1.55; color: var(--muted); }
+.chap { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; row-gap: clamp(28px, 3.6vw, 56px); margin-top: clamp(120px, 14vw, 240px); }
+.chap__title { font-size: clamp(2.5rem, 5vw, 5.4rem); line-height: 1; letter-spacing: -0.02em; max-width: 15ch; }
+.chap__fig { margin: 0; }
+.chap__fig img { display: block; width: 100%; height: auto; }
+.chap__fig figcaption { margin-top: 12px; font-size: 0.9rem; line-height: 1.5; color: var(--muted); max-width: 44ch; }
+.chap__body p { margin: 0 0 1.15em; font-size: clamp(1.02rem, 1.15vw, 1.12rem); line-height: 1.68; color: var(--muted); max-width: 60ch; }
+.chap__body p:first-child { font-family: var(--serif); font-size: clamp(1.55rem, 2.3vw, 2.2rem); line-height: 1.18; letter-spacing: -0.01em; color: var(--ink); }
+.chap__body p:last-child { margin-bottom: 0; }
+.chap--a .chap__title { grid-column: 1 / span 8; }
+.chap--a .chap__fig { grid-column: 1 / span 8; grid-row: 2; }
+.chap--a .chap__body { grid-column: 5 / span 7; grid-row: 3; }
+.chap--b .chap__title { grid-column: 1 / span 6; grid-row: 1; align-self: end; }
+.chap--b .chap__fig { grid-column: 8 / span 5; grid-row: 1 / span 2; }
+.chap--b .chap__body { grid-column: 2 / span 5; grid-row: 2; }
+.chap--c .chap__title { grid-column: 4 / span 9; }
+.chap--c .chap__fig { grid-column: 1 / span 4; grid-row: 2; margin-top: clamp(40px, 6vw, 96px); }
+.chap--c .chap__body { grid-column: 6 / span 6; grid-row: 2; }
+.chap--d { padding-bottom: clamp(24px, 4vw, 48px); }
+.chap--d .chap__title { grid-column: 1 / span 7; }
+.chap--d .chap__body { grid-column: 5 / span 7; }
+.chap--d .chap__more { grid-column: 5 / span 7; justify-self: start; }
+@media (max-width: 899px) {
+  .chap .chap__title, .chap .chap__fig, .chap .chap__body, .chap .chap__more { grid-column: 1 / -1; grid-row: auto; }
+  .chap--b .chap__fig { margin-left: 14%; }
+  .chap--c .chap__fig { margin: 0 14% 0 0; }
+}
