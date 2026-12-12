@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact | Sharp Bricklaying</title>
+  <meta name="description" content="Talk to Sharp Bricklaying about your Perth build. Send plans, timeframes and project details for a quote on new builds, extensions and architectural feature brickwork.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/images/favicon.ico">
+  <link rel="preload" as="font" type="font/woff2" href="/redesign/fonts/instrument-serif-400-latin.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/redesign/fonts/schibsted-grotesk-400-600-latin.woff2" crossorigin>
+  <link rel="stylesheet" href="/redesign/css/redesign.css">
+  <script src="/redesign/js/head.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top" data-open="false">
+  <div class="wrap top__bar">
+    <a class="top__logo" href="/redesign/" aria-label="Sharp Bricklaying home">
+      <img src="/redesign/img/sharp-logo-on-light.png" alt="Sharp Bricklaying" width="256" height="256">
+    </a>
+    <button class="top__menu" type="button" aria-expanded="false" aria-controls="site-nav"><span aria-hidden="true"></span>Menu</button>
+    <nav class="top__nav" id="site-nav" aria-label="Main">
+      <a href="/redesign/projects/">Projects</a>
+      <a href="/redesign/services/">Services</a>
+      <a href="/redesign/#about">About</a>
+      <a href="/articles/">Site Notes</a>
+      <a class="top__cta" href="/redesign/contact/" aria-current="page">Discuss your project</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="wrap talk" aria-labelledby="talk-title">
+    <h1 class="serif talk__title" id="talk-title">Let&rsquo;s discuss your next project</h1>
+    <p class="talk__lede">Whether your project is in planning or ready to commence, we welcome early enquiries. With our schedule often committed up to three months in advance, this allows us to properly plan, coordinate, and deliver each project to our standard while aligning with your proposed timeframe.</p>
+
+    <div class="talk__grid">
+      <div class="talk__direct">
+        <a class="talk__big" href="tel:+61431052354">0431 052 354</a>
+        <a class="talk__big talk__big--mail" href="mailto:luke@sharpbricklaying.com.au">luke@sharpbricklaying.com.au</a>
+        <p class="talk__where">Perth, Western Australia</p>
+        <p class="talk__social"><a href="https://www.instagram.com/sharpbricklaying" target="_blank" rel="noopener noreferrer">Instagram, @sharpbricklaying</a> <a href="https://www.facebook.com/sharpbricklaying/" target="_blank" rel="noopener noreferrer">Facebook</a></p>
+      </div>
+
+      <form class="ask" id="enquiry" action="/api/send-email" method="post" novalidate data-enquiry>
+        <input class="ask__trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="ask__row">
+          <label for="f-name">Name <span class="ask__req">(required)</span></label>
+          <input type="text" id="f-name" name="name" required autocomplete="name">
+        </div>
+        <div class="ask__pair">
+          <div class="ask__row">
+            <label for="f-email">Email <span class="ask__req">(required)</span></label>
+            <input type="email" id="f-email" name="email" required autocomplete="email">
+          </div>
+          <div class="ask__row">
+            <label for="f-phone">Phone</label>
+            <input type="tel" id="f-phone" name="phone" autocomplete="tel">
+          </div>
+        </div>
+        <div class="ask__row">
+          <label for="f-type">Project type</label>
+          <select id="f-type" name="project_type">
+            <option value="">Choose one</option>
+            <option value="New Home">New home</option>
+            <option value="Extension / Renovation">Extension or renovation</option>
+            <option value="Feature Wall">Feature wall</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+        <div class="ask__row">
+          <label for="f-message">Tell us about the project <span class="ask__req">(required)</span></label>
+          <textarea id="f-message" name="message" rows="5" required></textarea>
+        </div>
+        <button class="ask__send" type="submit">Send enquiry <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+        <p class="ask__status" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <section class="wrap guide" aria-labelledby="guide-title">
+    <div class="guide__lead">
+      <h2 class="serif guide__title" id="guide-title">Getting a useful quote back</h2>
+      <p>The more you can tell us up front, the faster we can come back with something worth reading. None of it is essential, so send what you have and we will work out the rest on the phone.</p>
+    </div>
+    <dl class="guide__list">
+      <div><dt>The suburb, and where the build is up to</dt><dd>Slab down, frame up, or still at the drawing stage. It tells us where the job sits against our schedule.</dd></div>
+      <div><dt>Plans or engineering drawings, if you have them</dt><dd>Email them straight through to <a href="mailto:luke@sharpbricklaying.com.au">luke@sharpbricklaying.com.au</a>. Anything readable helps, including a photo of a printed set.</dd></div>
+      <div><dt>The kind of brickwork involved</dt><dd>Face brick, breeze blocks, rendered, undecided? We can help you run through some options depending on your thoughts on design.</dd></div>
+      <div><dt>Roughly when you need a crew on site</dt><dd>Even a rough month helps. Our schedule is often committed up to three months in advance.</dd></div>
+    </dl>
+  </section>
+
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="foot__grid">
+      <div class="foot__brand">
+        <img class="foot__logo" src="/redesign/img/sharp-logo-on-dark.png" alt="Sharp Bricklaying" width="256" height="256" loading="lazy">
+        <img class="foot__badge" src="/images/memberships/mbawa-member-reversed.png" alt="Master Builders Western Australia member" width="176" height="56" loading="lazy">
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="/redesign/projects/">Projects</a></li>
+          <li><a href="/gallery/">Gallery</a></li>
+          <li><a href="/redesign/services/">Services</a></li>
+          <li><a href="/partners/">Affiliates</a></li>
+          <li><a href="/careers/">Careers</a></li>
+          <li><a href="/articles/">Site Notes</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <ul>
+          <li><a href="tel:+61431052354">0431 052 354</a></li>
+          <li><a href="mailto:luke@sharpbricklaying.com.au">Email Luke</a></li>
+          <li><a href="/redesign/contact/">Discuss your project</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Follow</h3>
+        <ul>
+          <li><a href="https://www.instagram.com/sharpbricklaying" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/sharpbricklaying/" rel="noopener">Facebook</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot__base">
+      <span>&copy; 2026 Sharp Bricklaying. Perth, Western Australia.</span>
+      <a href="/privacy.html">Privacy policy</a>
+    </div>
+    <p class="d foot__word" aria-hidden="true" data-emerge>Sharp</p>
+  </div>
+</footer>
+
+<script src="/redesign/js/redesign.js" defer></script>
+</body>
+</html>

@@ -341,4 +341,51 @@
     onResize.push(paint);
   });
 
+  /* ── Enquiry form: sends the same request as the live site's form (js/main.js) to /api/send-email ── */
+  var ask = document.querySelector("form[data-enquiry]");
+  if (ask) {
+    var opened = Date.now();
+    var status = ask.querySelector(".ask__status");
+    var send = ask.querySelector(".ask__send");
+    var say = function (msg, isError) {
+      status.textContent = msg;
+      status.classList.toggle("is-error", !!isError);
+    };
+    ask.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var f = new FormData(ask);
+      var get = function (k) { return (f.get(k) || "").toString().trim(); };
+      var missing = null;
+      ["name", "email", "message"].forEach(function (k) {
+        var el = ask.elements[k];
+        var bad = !get(k) || (k === "email" && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(get(k)));
+        el.setAttribute("aria-invalid", bad ? "true" : "false");
+        if (bad && !missing) missing = el;
+      });
+      if (missing) {
+        say(missing.name === "email" && get("email") ? "Please enter a valid email address." : "Please fill in your name, email and a few words about the project.", true);
+        missing.focus();
+        return;
+      }
+      if (get("_gotcha")) return;
+      send.disabled = true;
+      say("Sending your enquiry.");
+      fetch(ask.getAttribute("action"), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: get("name"), email: get("email"), phone: get("phone"),
+          service: get("project_type"), message: get("message"),
+          _gotcha: get("_gotcha"), elapsed: Date.now() - opened
+        })
+      }).then(function (r) {
+        if (!r.ok) throw new Error("send failed");
+        say("Thanks. Your enquiry has been sent, and Luke will be in touch shortly.");
+        ask.reset();
+      }).catch(function () {
+        say("That didn't send. Please email luke@sharpbricklaying.com.au or call 0431 052 354.", true);
+      }).then(function () { send.disabled = false; });
+    });
+  }
+
 })();
