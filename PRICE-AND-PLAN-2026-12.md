@@ -2,16 +2,18 @@
 
 Written 12 Dec 2026 for Caleb. Nothing here has gone to Luke. Every price is a line on C4's published rate card
 (`src/data/pricing.js` on GitHub main, read 12 Dec 2026) or in C4's published guide to what a website costs, and every
-payment is a row in the brain. A fresh reviewer checked each figure against both before you saw it.
+payment is a row in the brain. A fresh reviewer checked each rate card figure against both before you saw it. The care
+plan credit was added later on 12 Dec at your ask, and its sums were checked by script, not by a second reviewer.
 
 ## What I'd charge
 
-**The whole redesign for $3,750, paid once.** Invoiced when the new site is live and Luke is happy with it. No deposit.
+**The whole redesign for $2,025, paid once.** That's $3,750 from the rate card, less $1,725 for the nine months left on
+the care plan he's already paid for. Invoiced when the new site is live and Luke is happy with it. No deposit.
 
-The monthly way is $149 a month, plus $1,250 paid once it's finished. That monthly price includes hosting, which his
-care plan already pays for until next August, so paying once suits him better. There's also a smaller start at
-$2,350 for the home page, projects and contact. Doing the rest later at $250 a page brings that route to $4,100, so
-it costs him more in the end.
+The monthly way is $149 a month. The $1,725 covers the $1,250 of extra pages and effects, and the other $475 comes off
+his first payments. That monthly price includes hosting, which his care plan already pays for until next August, so
+paying once suits him better. There's also a smaller start for the home page, projects and contact: $2,350, or $625
+after the same $1,725. Doing the rest later at $250 a page brings that route to $2,375, so it costs him more in the end.
 
 Turnaround is about three weeks of work once his photos arrive. If he sends them by Wed 16 Dec, the new home page
 could be with him before Christmas and the whole site live by the end of January.
@@ -54,6 +56,35 @@ plan, as project pages, the way galleries do now. The monthly article carries on
 prices below don't charge for any of that again. The monthly prices include hosting, so on those he'd pay for hosting
 twice until next August.
 
+## The care plan credit
+
+You asked on 12 Dec for the price to account for the care plan Luke has already paid for, while keeping the line that
+a yearly plan isn't something a client can pull out of.
+
+**The sum.** He paid $2,300 for 12 months, so a month of the plan cost him $191.67. The plan started on 25 Aug. Three
+months have run (25 Aug to 24 Nov) and nine are left (25 Nov to 24 Aug 2027). Nine months at what he paid is $1,725,
+exactly nine twelfths of $2,300. I've used what he paid, not the $225 list price, which would have made it $2,025. The
+$400 he saved by paying the year up front stays his and isn't counted twice.
+
+| | Paid once | Monthly |
+|---|---|---|
+| The whole redesign, from the rate card | $3,750 | $149 a month for 34 months, plus $1,250 once finished |
+| Less the care plan credit | −$1,725 | The $1,250 is covered, and $475 comes off the first payments (three months free, then $121 for the fourth) |
+| **What Luke pays** | **$2,025** | **$4,591 over the 34 months** |
+| The smaller start, from the rate card | $2,350 | $99 a month for 31 months, plus $850 once finished |
+| Less the care plan credit | −$1,725 | The $850 is covered, and $875 comes off the first payments (eight months free, then $16 for the ninth) |
+| **What Luke pays** | **$625** | **$2,194 over the 31 months** |
+
+**How it keeps your line.** The plan isn't cancelled, refunded or paid back pro rata. It carries on to 24 Aug 2027 and
+looks after the new site from launch. The $1,725 is a discount on the redesign, sized from the plan, and the message
+calls it a one-off for this job because the redesign replaces the site the plan was set up around. Nothing in it
+offers money back on the plan, so it can't be read as a way out of a yearly contract.
+
+**What you're giving.** Because the plan keeps running, Luke doesn't actually lose those nine months. Hosting, the
+monthly article and new jobs carry on for the new site. So the $1,725 is a straight discount, and the build comes to
+$2,025 for about 15 working days, roughly $135 a day. If you meant the plan to stop at launch instead, that's the
+pulling-out you want to avoid, which is why I haven't drafted it that way.
+
 ## The options
 
 ### The whole redesign (recommended)
@@ -65,11 +96,14 @@ twice until next August.
 | His footage in the first screen, which is the opening he picked, and the footage band further down | Video background | $250 |
 | Slow reveals as you scroll, so each page flows as one piece | Basic animation pass | $300 |
 | SHARP behind the walls, and the same layered idea further through the site as he asked | Parallax effect | $300 |
-| **Total, paid once** | | **$3,750** |
+| **Total from the rate card** | | **$3,750** |
+| The care plan credit, one-off | | −$1,725 |
+| **What Luke pays, once** | | **$2,025** |
 
 **Monthly:** $149 a month, the Custom Website's published monthly price. He owns it after 34 months. Six-month
-minimum, then 30 days' notice. The rate card gives monthly prices for packages only, so I've put the $1,250 of extra
-pages and effects as one payment once the site is finished. Over the 34 months that's $5,066, plus the $1,250.
+minimum, then 30 days' notice. The rate card gives monthly prices for packages only, so the $1,250 of extra pages and
+effects is one payment once the site is finished, and the care plan credit covers it. The $475 left of the credit
+comes off his first payments. Over the 34 months he'd pay $4,591.
 
 ### A smaller start
 
@@ -79,15 +113,17 @@ pages and effects as one payment once the site is finished. Over the 34 months t
 | His footage in the first screen | Video background | $250 |
 | Slow reveals as you scroll | Basic animation pass | $300 |
 | SHARP behind the walls | Parallax effect | $300 |
-| **Total, paid once** | | **$2,350** |
+| **Total from the rate card** | | **$2,350** |
+| The care plan credit, one-off | | −$1,725 |
+| **What Luke pays, once** | | **$625** |
 
-**Monthly:** $99 a month, the Business Website's published monthly price, owned after 31 months, plus the $850 of
-effects paid once it's finished.
+**Monthly:** $99 a month, the Business Website's published monthly price, owned after 31 months. The credit covers
+the $850 of effects, and the $875 left comes off his first payments. Over the 31 months he'd pay $2,194.
 
 **The rest later:** C4's guide to what a website costs says "A new page added after launch, built to match, is $250,
 against $100 a page while we're building." So Services, Affiliates, Careers and Site Notes would be $250 each, and so
-would each of the three further project pages. That's $1,750 more, and $4,100 for the two steps together. Doing it
-all at once saves him $350 and gets him one more round of changes.
+would each of the three further project pages. That's $1,750 more, and $2,375 for the two steps together after the
+credit. Doing it all at once saves him $350 and gets him one more round of changes.
 
 ### Extras for later
 
@@ -198,10 +234,12 @@ it, but he hasn't said so.
 2. **His 11 Dec notes count as the brief.** The three rounds of changes start after he sees the next version, so his
    first set of notes doesn't use one up.
 3. **The hosting overlap on the monthly option is told to him plainly.** The message says paying once suits him
-   better because the care plan already covers hosting. The other way would be to take something off the monthly
-   price until next August, which would be a discount of your choosing. I haven't put one in.
-
-The first build was $500, so $3,750 may feel like a jump to him. The smaller start is there for that.
+   better because the care plan already covers hosting.
+4. **The credit is the same $1,725 whichever option he picks.** It comes from the plan, so it doesn't change with the
+   size of the job. That's why the smaller start drops to $625.
+5. **The message shows the $1,725 and says where it comes from.** Luke can see the sum, and it's named as a one-off
+   for this job. The other way is to quote $2,025 with no working shown, which says less about the plan but gives
+   him no reason for the number.
 
 ## The reply to Luke
 
@@ -215,17 +253,20 @@ Two WhatsApps, ready to paste once you've approved the figure.
 > your jobs, then services, contact, affiliates, careers and the articles. The big SHARP lettering behind the walls
 > carries on through the site, and you get three rounds of changes along the way.
 >
-> It's $3,750 paid once. Or $149 a month, plus $1,250 for the extra project pages and the effects, paid once it's
-> finished. There's no deposit either way. I only invoice once it's live and you're happy with it. The monthly price
-> includes hosting, which your care plan already covers until next August, so paying once works out better for you.
+> On its own it'd be $3,750. You've already paid for this year's care plan though, and nine months of it are still to
+> run on the site we're replacing. So I've taken off what you paid for those nine months, which is $1,725. That
+> brings it to $2,025, paid once. There's no deposit. I only invoice once it's live and you're happy with it.
 >
-> If you'd rather start smaller, I can do the home page, projects, contact and three project pages for $2,350, or $99
-> a month plus $850. The other pages would come later at $250 each, so doing it all at once ends up cheaper. Happy to
-> start small if that suits you better though.
+> That's a one-off for the redesign. Your care plan itself carries on as normal until 24 August. It hosts the new site
+> from the day it goes live, and new jobs and the monthly article still go up under it.
 >
-> Your care plan has covered new pages as we've gone, like careers and affiliates, and it carries on as it is. The new
-> site's hosted under it, and new jobs still go up as part of it, now as project pages. This one's a new design for
-> every page, which is why it's priced on its own.
+> If you'd rather pay monthly, it's $149 a month. The $1,725 covers the extra project pages and effects, and the rest
+> comes off your first few payments. The monthly price includes hosting though, which your care plan already covers,
+> so paying once works out better for you.
+>
+> If you'd rather start smaller, I can do the home page, projects, contact and three project pages. With the same
+> $1,725 off that's $625, or $99 a month. The other pages would come later at $250 each, so doing it all at once ends
+> up cheaper. Happy to start small if that suits you better though.
 >
 > Turnaround is about three weeks of work once I've got your photos. If you can send the Drive by Wednesday, I'd aim
 > to get the new home page to you before Christmas and have the whole site live by the end of January.
