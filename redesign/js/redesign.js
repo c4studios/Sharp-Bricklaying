@@ -43,22 +43,22 @@
   var top = document.querySelector(".top");
   var menu = document.querySelector(".top__menu");
   if (top && menu) {
-    menu.addEventListener("click", function () {
-      var open = top.getAttribute("data-open") === "true";
-      top.setAttribute("data-open", open ? "false" : "true");
-      menu.setAttribute("aria-expanded", open ? "false" : "true");
-    });
+    /* The button says what it will do: Menu while closed, Close while open. */
+    var word = menu.lastChild && menu.lastChild.nodeType === 3 ? menu.lastChild : null;
+    var setOpen = function (open) {
+      top.setAttribute("data-open", open ? "true" : "false");
+      menu.setAttribute("aria-expanded", open ? "true" : "false");
+      if (word) word.nodeValue = open ? "Close" : "Menu";
+      root.classList.toggle("menu-open", open);
+    };
+    menu.addEventListener("click", function () { setOpen(top.getAttribute("data-open") !== "true"); });
     /* A tap on a menu link (such as About, which stays on the page) closes the menu. */
     [].forEach.call(top.querySelectorAll("nav a"), function (a) {
-      a.addEventListener("click", function () {
-        top.setAttribute("data-open", "false");
-        menu.setAttribute("aria-expanded", "false");
-      });
+      a.addEventListener("click", function () { setOpen(false); });
     });
     document.addEventListener("keydown", function (e) {
       if (e.key === "Escape" && top.getAttribute("data-open") === "true") {
-        top.setAttribute("data-open", "false");
-        menu.setAttribute("aria-expanded", "false");
+        setOpen(false);
         menu.focus();
       }
     });

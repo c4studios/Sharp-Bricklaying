@@ -140,16 +140,21 @@ html { scrollbar-color: var(--ink) var(--ground-deep); }
 @media (max-width: 899px) {
   .top__logo img { height: 64px; }
   .top__nav { display: none; }
+  /* A quiet text button, like the rest of the header: no box round it. */
   .top__menu {
-    display: inline-flex; align-items: center; gap: 10px; background: none; border: 1px solid var(--ink);
-    color: var(--ink); font: 600 0.95rem/1 var(--body); padding: 12px 16px; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 12px; background: none; border: 0;
+    color: var(--ink); font: 600 1rem/1 var(--body); min-height: 44px; padding: 0 2px; cursor: pointer;
   }
-  .top__menu span { display: block; width: 18px; height: 2px; background: currentColor; box-shadow: 0 -6px 0 currentColor, 0 6px 0 currentColor; }
+  .top__menu span { display: block; width: 22px; height: 1.5px; background: currentColor; box-shadow: 0 -6px 0 currentColor, 0 6px 0 currentColor; transition: box-shadow 0.3s var(--ease); }
+  .top[data-open="true"] .top__menu span { display: none; }
+  /* Open, the menu covers the screen below the header, so the page doesn't run on underneath it. */
   .top[data-open="true"] .top__nav {
     display: flex; flex-direction: column; align-items: stretch; gap: 0;
     position: absolute; left: 0; right: 0; top: 100%; background: var(--ground);
-    padding: 8px var(--gutter) 24px; border-bottom: 1px solid var(--line);
+    height: calc(100svh - var(--top-h)); height: calc(100dvh - var(--top-h)); overflow-y: auto;
+    padding: 8px var(--gutter) 32px;
   }
+  .menu-open body { overflow: hidden; }
   .top[data-open="true"] .top__nav a { padding: 14px 0; font-family: var(--serif); font-weight: 400; font-size: 2rem; line-height: 1.1; color: var(--ink); }
   .top[data-open="true"] .top__nav a::after { display: none; }
   .top[data-open="true"] .top__nav .top__cta { margin: 12px 0 0; font-family: var(--body); font-weight: 600; font-size: 1.05rem; text-decoration: underline; }
@@ -522,6 +527,9 @@ html { scrollbar-color: var(--ink) var(--ground-deep); }
 .close__ways { display: flex; flex-wrap: wrap; gap: 14px 48px; padding-top: clamp(36px, 4vw, 56px); font-size: 1.05rem; }
 .close__ways a { text-decoration: none; background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 3px; }
 .close__ways span { color: var(--muted); }
+/* The gallery closes on Luke's own words: his question, then his line under it. */
+.close__quote:has(+ .close__lede) { margin-bottom: clamp(18px, 2vw, 28px); }
+.close__lede { max-width: 46ch; margin: 0 0 clamp(64px, 8vw, 128px); font-size: clamp(1.08rem, 1.4vw, 1.3rem); line-height: 1.55; color: var(--muted); }
 
 /* ---------------- Footer, ending on a large SHARP ---------------- */
 .foot { background: var(--ink-deep); color: var(--on-ink); padding: 64px 0 0; font-size: 0.95rem; overflow: hidden; }
@@ -551,10 +559,10 @@ html { scrollbar-color: var(--ink) var(--ground-deep); }
 .proj-open__face img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .spec { background: var(--brick); color: var(--on-brick); padding: clamp(22px, 2.8vw, 44px); display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
 .spec h2 { font-family: var(--serif); font-weight: 400; font-size: clamp(2.6rem, 4.4vw, 4.6rem); line-height: 0.96; letter-spacing: -0.015em; margin: 0; color: var(--on-brick); }
-.spec__kind { margin: 0 0 10px; font-size: 0.9rem; color: rgba(245, 236, 232, 0.9); }
+.spec__kind { margin: 0 0 10px; font-size: 0.9rem; color: var(--on-brick); }
 .spec dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 0 20px; }
 .spec dt, .spec dd { padding: 10px 0; border-top: 1px solid rgba(245, 236, 232, 0.28); }
-.spec dt { color: rgba(245, 236, 232, 0.9); }
+.spec dt { color: var(--on-brick); }
 .spec dd { margin: 0; font-weight: 500; }
 .proj-open__lead { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; margin-top: clamp(40px, 6vw, 88px); }
 .proj-open__lead p { margin: 0; }
@@ -851,7 +859,9 @@ h2.pgrid__name { margin: 0; font-weight: 400; }
 /* The job index: every job's name in the serif, like a contents page. The open one is underlined. */
 .gallery-job-tabs { scroll-margin-top: 24px; }
 .gallery-tabs-header { max-width: 60ch; margin-bottom: clamp(36px, 4.4vw, 64px); }
-.gallery-tab-list { display: flex; flex-wrap: wrap; gap: 14px clamp(20px, 2.6vw, 40px); padding: clamp(24px, 3vw, 40px) 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.gallery-tab-list { display: flex; flex-wrap: wrap; gap: 14px clamp(20px, 2.6vw, 40px); max-width: 1180px; }
+/* The Cottesloe group has no heading of Luke's, so its paragraph is set as the statement. */
+.gallery-group-meta > div:not(:has(h2)) .gallery-group-desc { font-family: var(--serif); font-size: clamp(1.5rem, 2.3vw, 2.2rem); line-height: 1.18; letter-spacing: -0.01em; color: var(--ink); max-width: 34ch; }
 .gallery-tab { appearance: none; background: none; border: 0; padding: 4px 0; margin: 0; cursor: pointer; text-align: left; color: var(--muted); display: inline-flex; align-items: baseline; gap: 8px; font: inherit; }
 .gallery-tab-title { font-family: var(--serif); font-size: clamp(1.35rem, 1.9vw, 1.85rem); line-height: 1.1; color: var(--ink); background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat; transition: background-size 0.6s var(--ease); padding-bottom: 2px; }
 .gallery-tab-suburb { font-size: 0.86rem; color: var(--muted); }
@@ -906,11 +916,11 @@ h2.pgrid__name { margin: 0; font-weight: 400; }
 body.lightbox-open { overflow: hidden; }
 .gallery-lightbox { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; padding: clamp(12px, 3vw, 40px); }
 .gallery-lightbox[hidden] { display: none; }
-.gallery-lightbox__backdrop { position: absolute; inset: 0; background: rgba(18, 48, 31, 0.96); }
+.gallery-lightbox__backdrop { position: absolute; inset: 0; background: var(--ink-deep); }
 .gallery-lightbox__dialog { position: relative; z-index: 1; width: min(1240px, 100%); display: flex; flex-direction: column; }
 .gallery-lightbox__close { appearance: none; align-self: flex-end; display: inline-flex; align-items: center; gap: 12px; min-height: 44px; margin-bottom: 10px; padding: 0 4px; border: 0; background: none; color: var(--on-ink); font: 600 1rem/1 var(--body); cursor: pointer; }
 .gallery-lightbox__close span { background: linear-gradient(currentColor, currentColor) 0 100% / 100% 1px no-repeat; padding-bottom: 4px; }
-.gallery-lightbox__close kbd { font: 400 0.8rem/1 var(--body); color: rgba(239, 235, 227, 0.72); border: 1px solid rgba(239, 235, 227, 0.3); padding: 4px 6px; }
+.gallery-lightbox__close kbd { display: none; }
 .gallery-lightbox__close:focus-visible, .gallery-lightbox__nav:focus-visible { outline: 2px solid var(--on-ink); outline-offset: 3px; }
 .gallery-lightbox__frame { position: relative; }
 .gallery-lightbox__frame-accent { display: none; }
