@@ -266,14 +266,24 @@
     var scene = document.querySelector(".depth");
     if (!scene || reduce) return;
     var sky = scene.querySelector(".depth__sky"), word = scene.querySelector(".depth__word");
+    // While the scene comes up the screen the word is lifted, and on wide screens that took it past the scene's
+    // top edge, where the paper cut it flat. So the lift stops short of the edge (room = how far it may rise),
+    // easing in to that stop instead of halting on it.
+    var room = 0;
+    function measure() { room = Math.max(0, word.offsetTop - Math.max(16, window.innerHeight * 0.04)); }
     function paint() {
       var r = scene.getBoundingClientRect();
       if (r.bottom < -100 || r.top > window.innerHeight + 100) return;
       var y = -r.top; // 0 when the top of the scene meets the top of the screen
+      var lift = y * 0.38, soft = Math.min(room * 0.5, 90);
+      if (soft < 1) lift = Math.max(lift, -room);
+      else if (lift < soft - room) lift = -room + soft * Math.exp((lift + room - soft) / soft);
       sky.style.transform = "translate3d(0," + (y * 0.55).toFixed(1) + "px,0)";
-      word.style.transform = "translate3d(0," + (y * 0.38).toFixed(1) + "px,0)";
+      word.style.transform = "translate3d(0," + lift.toFixed(1) + "px,0)";
     }
+    measure();
     paint();
+    onResize.push(measure);
     onScroll.push(paint);
   })();
 
