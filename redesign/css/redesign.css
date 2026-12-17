@@ -340,9 +340,11 @@ html { scrollbar-color: var(--ink) var(--ground-deep); }
 .js [data-reveal] { overflow: hidden; }
 .js [data-reveal] img { clip-path: inset(100% 0 0 0); transform: scale(1.08); transition: clip-path 1.2s cubic-bezier(0.65, 0, 0.35, 1), transform 1.6s var(--ease); }
 .js [data-reveal].is-in img { clip-path: inset(0 0 0 0); transform: none; }
-/* The frames' pale stone fill is only a stand-in while a photo loads. With the wipe running it showed as an empty
-   pale box before the photo came up into it, so the wipe starts from the bare page instead. */
-.js [data-reveal], .js [data-widen] { background: none; }
+/* The frames' pale stone fill is a stand-in while a photo loads. On the frame it showed as an empty pale box
+   before the photo wiped up into it, so it moves onto the photo itself: it is clipped with the photo and comes in
+   with the wipe, and a photo that is slow to load still has its stand-in. */
+.js .feat__frame, .js .pgrid__frame { background: none; }
+.js .feat__frame > img, .js .pgrid__frame > img:not(.pgrid__swatch) { background: var(--ground-deep); }
 /* The head script adds .no-run if the page script hasn't set up these reveals within 8 seconds. */
 .no-run [data-rise], .no-run [data-reveal] img { transform: none !important; opacity: 1 !important; clip-path: none !important; }
 @media (prefers-reduced-motion: reduce) {
