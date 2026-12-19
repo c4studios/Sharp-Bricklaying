@@ -596,6 +596,26 @@ html { scrollbar-color: var(--ink) var(--ground-deep); }
   .plates__text .plate, .plates__text p { grid-column: 1 / -1; }
   .plates__text p { margin-top: 20px; }
 }
+/* A tall photo with Luke's line on that brick beside it, and the same with the line first. */
+.plates__text--tall .plate { grid-column: 2 / span 5; }
+.plates__text--tall .plate img { aspect-ratio: 2 / 3; }
+.plates__text--tall p { grid-column: 8 / span 4; }
+.plates__text--flip .plate { grid-column: 6 / span 7; grid-row: 1; }
+.plates__text--flip p { grid-column: 1 / span 4; grid-row: 1; }
+.plates__text--tall p, .plates__text--flip p { font-family: var(--serif); font-size: clamp(1.4rem, 1.9vw, 1.95rem); line-height: 1.2; letter-spacing: -0.008em; color: var(--ink); max-width: 26ch; text-wrap: pretty; }
+/* The two finishes side by side: the brick faces of the two piers meet in the middle. */
+.finish { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: end; padding-top: clamp(40px, 6vw, 96px); }
+.finish__pair { grid-column: 1 / span 8; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(4px, 0.5vw, 8px); }
+.finish .plate img { height: auto; aspect-ratio: 2 / 3; }
+.finish figcaption { margin-top: 12px; font-size: 0.9rem; line-height: 1.4; color: var(--muted); }
+.finish__pair .plate:last-child figcaption { text-align: right; }
+.finish__note { grid-column: 9 / span 4; margin: 0; font-size: clamp(1.05rem, 1.4vw, 1.2rem); line-height: 1.55; color: var(--text); max-width: 38ch; }
+.finish__close { margin: clamp(48px, 7vw, 112px) 0 0; font-family: var(--serif); font-size: clamp(2rem, 4.4vw, 4.4rem); line-height: 1.06; letter-spacing: -0.015em; color: var(--ink); max-width: 24ch; text-wrap: balance; }
+@media (max-width: 759px) {
+  .plates__text--tall .plate, .plates__text--tall p, .plates__text--flip .plate, .plates__text--flip p { grid-column: 1 / -1; grid-row: auto; }
+  .finish__pair, .finish__note { grid-column: 1 / -1; }
+  .finish__note { margin-top: 24px; }
+}
 
 .next { padding-top: clamp(40px, 6vw, 72px); padding-bottom: clamp(40px, 6vw, 72px); }
 .next a { display: flex; justify-content: space-between; align-items: center; gap: 24px; text-decoration: none; }
